@@ -230,3 +230,4 @@ with open(NOTEBOOK_PATH, "w", encoding="utf-8") as f:
     nbf.write(nb, f)
 
 print(f"Created notebook at: {NOTEBOOK_PATH}")
+

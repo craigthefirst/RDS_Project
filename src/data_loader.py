@@ -147,17 +147,22 @@ def parse_genre_multi_labels(
         tuple[pd.DataFrame, list[str]]: Tuple of (DataFrame with genre features, list of top genre column names).
     """
     df = songs_df.copy()
-    genre_str = df["genre_ids"].astype(str).replace("nan", "")
+    # Convert genre_ids to clean string representation, handling NaNs
+    genre_series = df["genre_ids"].astype(str).replace({"nan": "", "<NA>": ""}).fillna("")
 
     # Count number of genres associated with each song
-    df["genre_count"] = genre_str.apply(lambda x: len(x.split("|")) if x != "" else 0)
+    df["genre_count"] = genre_series.apply(
+        lambda x: len(x.split("|")) if x and x != "nan" else 0
+    )
     df["is_multigenre"] = df["genre_count"] > 1
 
     # Extract primary (first) genre
-    df["primary_genre"] = genre_str.apply(lambda x: x.split("|")[0] if x != "" else "unknown")
+    df["primary_genre"] = genre_series.apply(
+        lambda x: x.split("|")[0] if x and x != "nan" else "unknown"
+    )
 
     # Count occurrences of individual genres across all songs
-    all_genres = [g for sublist in genre_str.str.split("|") for g in sublist if g]
+    all_genres = [g for sublist in genre_series.str.split("|") for g in sublist if g and g != "nan"]
     genre_freq = pd.Series(all_genres).value_counts()
     top_genres = genre_freq.head(top_n_genres).index.tolist()
 
@@ -165,7 +170,7 @@ def parse_genre_multi_labels(
     top_genre_cols = []
     for g in top_genres:
         col_name = f"genre_{g}"
-        df[col_name] = genre_str.apply(lambda s, target=g: int(target in s.split("|")))
+        df[col_name] = genre_series.apply(lambda s, target=g: int(target in s.split("|") if s else False))
         top_genre_cols.append(col_name)
 
     return df, top_genre_cols

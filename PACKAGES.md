@@ -33,7 +33,9 @@ pip install -r requirements.txt
 | **`numpy`** | `2.5.4` | Numerical array computations, vectorized statistics, and quantiles. |
 | **`scipy`** | `1.18.1` | Scientific and statistical distributions, fairness disparity tests. |
 | **`scikit-learn`** | `1.9.1` | Evaluation metrics (AUROC, subgroup ROC, demographic parity), preprocessing. |
-| **`lightgbm`** | `4.7.0` | Gradient-boosted decision tree framework used by winning solutions in WSDM KKBox challenge. |
+| **`lightgbm`** | `4.7.0` | Fast gradient-boosted decision tree framework for rapid baseline benchmarking. |
+| **`xgboost`** | `3.4.1` | Gradient boosting model used in the 3rd place winning solution ensemble. |
+| **`catboost`** | `1.2.10` | Categorical gradient boosting classifier used in the 3rd place solution ensemble. |
 | **`matplotlib`** | `3.11.2` | Base plotting library for charts, distributions, and fairness comparisons. |
 | **`seaborn`** | `0.13.2` | Statistical data visualizations (genre heatmaps, target distributions). |
 | **`ipykernel`** | `7.4.0` | Jupyter notebook kernel support for interactive preliminary data exploration. |
@@ -56,3 +58,4 @@ matplotlib==3.11.2
 seaborn==0.13.2
 ipykernel==7.4.0
 ```
+

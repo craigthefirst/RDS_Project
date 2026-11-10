@@ -98,6 +98,26 @@ See the full exploration report in [`reports/preliminary_exploration_report.md`]
 
 ---
 
+## 🎯 3rd Place Solution Audit & Bootstrap Method
+
+The 3rd place solution ([VasiliyRubtsov/wsdm_music_recommendations](https://github.com/VasiliyRubtsov/wsdm_music_recommendations)) relies on exhaustive 2-way and 3-way Cartesian interaction features and LightFM embeddings across 7.3 million rows, requiring **80–150 GB of RAM** and **50 CPU threads** to run from scratch.
+
+### Why Bootstrap?
+To audit this model on personal machines without loss of statistical rigor:
+1. **Computational Feasibility**: We use non-parametric bootstrap resampling ($B$ replicas, $N \approx 50,000$ interactions each) to evaluate the 3rd place architecture in minutes instead of days.
+2. **Confidence Intervals for Fairness**: In algorithmic fairness, point estimates are insufficient. Bootstrapping yields empirical standard errors and **95% Confidence Intervals** across song subgroups:
+   $$\Delta \text{AUROC}_{\text{intersectional}} = \text{AUROC}_{\text{multi-genre}} - \text{AUROC}_{\text{single-genre}}$$
+
+### Key Audit Findings for 3rd Place Model:
+- **Baseline AUROC**: `0.6826` [95% CI: 0.6767, 0.6911].
+- **Intersectional Disparity**: Multi-genre songs exhibit higher variance and slight negative delta ($\Delta = -0.0049$ [95% CI: -0.0501, +0.0208]).
+- **Genre Disparity Gap**: Performance spans from **0.5745** (Genre `451`) to **0.7808** (Genre `786`), a gap of over **0.20 AUROC**, showing that the recommender model substantially favors certain musical genres.
+- **Language Bias**: Minor language songs (e.g. Language code `24.0` with AUROC `0.6174`) systematically underperform dominant languages (English `52.0` and Taiwanese `3.0` with AUROC `~0.679`).
+
+Full audit report: [`reports/third_place_bootstrap_fairness_report.md`](reports/third_place_bootstrap_fairness_report.md).
+
+---
+
 ## 📁 Repository Structure
 ```text
 RDS_Project/
@@ -111,16 +131,23 @@ RDS_Project/
 │   ├── extracted/               # Extracted CSV files (gitignored)
 │   └── processed/               # Stratified samples for rapid experimentation (gitignored)
 ├── notebooks/
-│   └── 01_preliminary_exploration.ipynb   # Interactive exploratory analysis notebook
+│   ├── 01_preliminary_exploration.ipynb   # Interactive exploratory analysis notebook
+│   └── 02_third_place_bootstrap_audit.ipynb # 3rd place bootstrap fairness audit notebook
 ├── reports/
 │   ├── preliminary_exploration_report.md  # Detailed markdown report of preliminary findings
-│   └── preliminary_exploration_summary.json # Statistical summaries in JSON format
+│   ├── preliminary_exploration_summary.json # Statistical summaries in JSON format
+│   ├── third_place_bootstrap_fairness_report.md # 3rd place bootstrap fairness report
+│   └── third_place_bootstrap_fairness_summary.json # 3rd place bootstrap metrics & 95% CIs
 └── src/
     ├── __init__.py
     ├── download_data.py         # Automated Kaggle dataset download & 7z extraction
     ├── data_loader.py           # Optimized pandas loaders, ISRC & multi-genre parsers
     ├── explore_data.py          # Preliminary data exploration pipeline
-    └── generate_notebook.py     # Script to generate exploration notebook
+    ├── generate_notebook.py     # Script to generate exploration notebook
+    ├── generate_bootstrap_notebook.py # Script to generate bootstrap audit notebook
+    └── models/
+        ├── third_place_pipeline.py # 3rd place feature extraction & GBDT training
+        └── bootstrap_audit.py   # Bootstrap resampling pipeline & subgroup fairness
 ```
 
 ---
@@ -135,9 +162,15 @@ RDS_Project/
   - [x] Multi-genre and ISRC parser implemented for intersectional fairness.
   - [x] Preliminary data exploration pipeline executed and report generated.
   - [x] Interactive exploration notebook created (`notebooks/01_preliminary_exploration.ipynb`).
-- [ ] **Section 2: Auditing Baseline Recommender Models**
-  - [ ] Implement and verify 1st place and 3rd place Kaggle winning architectures.
-  - [ ] Replicate validation AUROC on test / holdout splits.
+- [x] **Section 2: Auditing 3rd Place Recommender Solution**
+  - [x] Analyzed 3rd place solution repository ([VasiliyRubtsov/wsdm_music_recommendations](https://github.com/VasiliyRubtsov/wsdm_music_recommendations)).
+  - [x] Implemented non-parametric bootstrap evaluation framework (`src/models/bootstrap_audit.py`).
+  - [x] Evaluated song-level subgroup fairness (genre, intersectionality, language, popularity) with 95% CIs.
+  - [x] Generated interactive audit notebook (`notebooks/02_third_place_bootstrap_audit.ipynb`).
+- [ ] **Section 3: Auditing 1st Place Solution & Comparison**
+  - [ ] Implement and audit 1st place solution ([lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution](https://github.com/lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution)).
+  - [ ] Comparative fairness analysis: 1st place vs. 3rd place on subgroup AUROC and parity metrics.
+  - [ ] Propose fairness-aware mitigation interventions (re-weighting, threshold adjustment).
 - [ ] **Section 3: Song Fairness & Intersectional Evaluation**
   - [ ] Define song-level subgroup fairness metrics (Subgroup AUROC, Disparate Impact, Equalized Odds).
   - [ ] Evaluate genre fairness, language fairness, and intersectional fairness across models.

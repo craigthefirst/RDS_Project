@@ -17,6 +17,9 @@ env/
 venv/
 .kaggle/
 
+# External cloned repositories
+external/
+
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
 
