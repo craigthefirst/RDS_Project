@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data directories and archives
+data/
+*.7z
+*.zip
+*.tar.gz
+*.csv
+
+# Environments & secrets
+.env
+.venv/
+env/
+venv/
+.kaggle/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# VS Code / IDE
+.vscode/
+.idea/
+

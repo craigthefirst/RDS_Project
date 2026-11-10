@@ -1,0 +1,185 @@
+{
+  "target_stats": {
+    "total_interactions": 500000,
+    "repeat_listen_count (1)": 362867,
+    "non_repeat_count (0)": 137133,
+    "repeat_listen_rate_pct": 72.57
+  },
+  "genre_stats": {
+    "catalog_total_songs": 2296320,
+    "single_genre_songs": 2029328,
+    "single_genre_pct": 88.37,
+    "multi_genre_songs": 172876,
+    "multi_genre_pct": 7.53,
+    "no_genre_songs": 94116,
+    "no_genre_pct": 4.1,
+    "target_rate_by_multigenre": [
+      {
+        "is_multigenre": false,
+        "count": 479500,
+        "mean": 72.54
+      },
+      {
+        "is_multigenre": true,
+        "count": 20494,
+        "mean": 73.47
+      }
+    ],
+    "top_genres_interaction_stats": [
+      {
+        "primary_genre": "465",
+        "count": 270315,
+        "mean": 72.98
+      },
+      {
+        "primary_genre": "458",
+        "count": 88689,
+        "mean": 75.42
+      },
+      {
+        "primary_genre": "1609",
+        "count": 22975,
+        "mean": 74.74
+      },
+      {
+        "primary_genre": "921",
+        "count": 21593,
+        "mean": 72.06
+      },
+      {
+        "primary_genre": "444",
+        "count": 19388,
+        "mean": 73.87
+      },
+      {
+        "primary_genre": "1259",
+        "count": 11491,
+        "mean": 71.27
+      },
+      {
+        "primary_genre": "2022",
+        "count": 9503,
+        "mean": 64.13
+      },
+      {
+        "primary_genre": "359",
+        "count": 7465,
+        "mean": 69.87
+      },
+      {
+        "primary_genre": "unknown",
+        "count": 7287,
+        "mean": 74.23
+      },
+      {
+        "primary_genre": "139",
+        "count": 5915,
+        "mean": 61.39
+      },
+      {
+        "primary_genre": "451",
+        "count": 3947,
+        "mean": 72.94
+      },
+      {
+        "primary_genre": "786",
+        "count": 3827,
+        "mean": 64.91
+      },
+      {
+        "primary_genre": "1616",
+        "count": 3766,
+        "mean": 84.2
+      },
+      {
+        "primary_genre": "2122",
+        "count": 3504,
+        "mean": 53.74
+      },
+      {
+        "primary_genre": "437",
+        "count": 2942,
+        "mean": 62.71
+      }
+    ]
+  },
+  "lang_stats": [
+    {
+      "language": 3.0,
+      "count": 283920,
+      "mean": 74.27,
+      "pct_of_interactions": 56.78
+    },
+    {
+      "language": 52.0,
+      "count": 123560,
+      "mean": 70.84,
+      "pct_of_interactions": 24.71
+    },
+    {
+      "language": 31.0,
+      "count": 44865,
+      "mean": 74.7,
+      "pct_of_interactions": 8.97
+    },
+    {
+      "language": -1.0,
+      "count": 17707,
+      "mean": 64.57,
+      "pct_of_interactions": 3.54
+    },
+    {
+      "language": 17.0,
+      "count": 13419,
+      "mean": 63.55,
+      "pct_of_interactions": 2.68
+    },
+    {
+      "language": 10.0,
+      "count": 11181,
+      "mean": 65.51,
+      "pct_of_interactions": 2.24
+    },
+    {
+      "language": 24.0,
+      "count": 4972,
+      "mean": 68.58,
+      "pct_of_interactions": 0.99
+    },
+    {
+      "language": 59.0,
+      "count": 220,
+      "mean": 70.45,
+      "pct_of_interactions": 0.04
+    },
+    {
+      "language": 45.0,
+      "count": 137,
+      "mean": 68.61,
+      "pct_of_interactions": 0.03
+    },
+    {
+      "language": NaN,
+      "count": 11,
+      "mean": 54.55,
+      "pct_of_interactions": 0.0
+    },
+    {
+      "language": 38.0,
+      "count": 8,
+      "mean": 37.5,
+      "pct_of_interactions": 0.0
+    }
+  ],
+  "popularity_stats": {
+    "unique_songs_in_sample": 77145,
+    "plays_quantiles": {
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 3.0,
+      "0.9": 9.0,
+      "0.99": 93.0
+    },
+    "top_1pct_songs_share_of_plays": 39.78
+  }
+}
