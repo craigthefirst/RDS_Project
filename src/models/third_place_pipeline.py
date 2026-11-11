@@ -11,9 +11,10 @@ from pathlib import Path
 from typing import Any, Optional
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import LabelEncoder
 import lightgbm as lgb
 from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import LabelEncoder
 
 # Ensure repository root is on sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
@@ -190,6 +191,34 @@ def extract_third_place_features(
     return X
 
 
+def extract_oof_third_place_features(
+    df_train: pd.DataFrame,
+    n_splits: int = 5,
+    random_state: int = 42,
+) -> pd.DataFrame:
+    """Compute out-of-fold 3rd-place features for a training dataframe without target leakage.
+
+    Args:
+        df_train (pd.DataFrame): Training interactions containing 'target' and group columns.
+        n_splits (int, optional): Number of cross-validation folds for out-of-fold encoding.
+        random_state (int, optional): Random seed for fold splitting.
+
+    Returns:
+        pd.DataFrame: Out-of-fold feature matrix aligned with df_train.index.
+    """
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+    oof_parts = []
+
+    for hist_idx, curr_idx in skf.split(df_train, df_train["target"]):
+        part = extract_third_place_features(
+            df_train.iloc[curr_idx],
+            df_train.iloc[hist_idx],
+        )
+        oof_parts.append(part)
+
+    return pd.concat(oof_parts, axis=0).reindex(df_train.index)
+
+
 def train_gradient_booster(
     X_train: pd.DataFrame,
     y_train: pd.Series,
@@ -200,6 +229,7 @@ def train_gradient_booster(
     max_depth: int = 6,
     num_leaves: int = 63,
     random_state: int = 42,
+    sample_weight: Optional[np.ndarray] = None,
 ) -> lgb.LGBMClassifier:
     """Train a gradient boosted decision tree classifier mimicking the 3rd place predictor.
 
@@ -213,6 +243,7 @@ def train_gradient_booster(
         max_depth (int, optional): Maximum tree depth. Defaults to 6.
         num_leaves (int, optional): Maximum tree leaves. Defaults to 63.
         random_state (int, optional): Seed for reproducibility. Defaults to 42.
+        sample_weight (np.ndarray, optional): Optional sample weights for cluster bootstrap draws.
 
     Returns:
         lgb.LGBMClassifier: Trained model.
@@ -226,6 +257,6 @@ def train_gradient_booster(
         n_jobs=-1,
         verbose=-1,
     )
-    model.fit(X_train, y_train)
+    model.fit(X_train, y_train, sample_weight=sample_weight)
     return model
 

@@ -102,17 +102,19 @@ See the full exploration report in [`reports/preliminary_exploration_report.md`]
 
 The 3rd place solution ([VasiliyRubtsov/wsdm_music_recommendations](https://github.com/VasiliyRubtsov/wsdm_music_recommendations)) relies on exhaustive 2-way and 3-way Cartesian interaction features and LightFM embeddings across 7.3 million rows, requiring **80–150 GB of RAM** and **50 CPU threads** to run from scratch.
 
-### Why Bootstrap?
+### Why User-Grouped Bootstrap?
 To audit this model on personal machines without loss of statistical rigor:
-1. **Computational Feasibility**: We use non-parametric bootstrap resampling ($B$ replicas, $N \approx 50,000$ interactions each) to evaluate the 3rd place architecture in minutes instead of days.
-2. **Confidence Intervals for Fairness**: In algorithmic fairness, point estimates are insufficient. Bootstrapping yields empirical standard errors and **95% Confidence Intervals** across song subgroups:
+1. **Cluster Independence (`msno`)**: Interactions from the same listener are correlated. We group the full 7.37M-row `train.csv` by user (`msno`) and draw **50 bootstrap replicas** (~10,000 training rows / ~50.6 users per draw) with replacement across all 28,170 eligible users (`>= 5` interactions).
+2. **Leak-Free Temporal & OOF Encoding**: Each drawn user's interactions are split chronologically (80% train / 20% val), with 5-fold out-of-fold target encoding inside the training split.
+3. **Confidence Intervals & Pooled OOS**: Bootstrapping yields empirical standard errors and **95% Confidence Intervals** across draws alongside pooled out-of-sample (~130k predictions) subgroup AUROC:
    $$\Delta \text{AUROC}_{\text{intersectional}} = \text{AUROC}_{\text{multi-genre}} - \text{AUROC}_{\text{single-genre}}$$
 
-### Key Audit Findings for 3rd Place Model:
-- **Baseline AUROC**: `0.6826` [95% CI: 0.6767, 0.6911].
-- **Intersectional Disparity**: Multi-genre songs exhibit higher variance and slight negative delta ($\Delta = -0.0049$ [95% CI: -0.0501, +0.0208]).
-- **Genre Disparity Gap**: Performance spans from **0.5745** (Genre `451`) to **0.7808** (Genre `786`), a gap of over **0.20 AUROC**, showing that the recommender model substantially favors certain musical genres.
-- **Language Bias**: Minor language songs (e.g. Language code `24.0` with AUROC `0.6174`) systematically underperform dominant languages (English `52.0` and Taiwanese `3.0` with AUROC `~0.679`).
+### Key Audit Findings (50 Draws × ~10k Rows, User-Grouped):
+- **Overall Ranking AUROC**: `0.6880` (`std = 0.0324`, 95% CI: `[0.6291, 0.7404]`).
+- **Average Draw Diagnostics**: `10,278` train rows, `2,595` val rows, `50.6` unique users, and `45.09%` validation song overlap with train (vs. `87.48%` in competition `test.csv`), which explains wider per-round CIs on low-frequency subgroups.
+- **Intersectional Disparity**: Single-genre AUROC `0.6876` `[0.6279, 0.7399]` vs. multi-genre AUROC `0.6943` `[0.5415, 0.8456]` ($\Delta = +0.0066$, 95% CI `[-0.1364, +0.1699]`).
+- **Pooled OOS Genre Disparities**: Across all 50 draws, dominant genre `465` achieves `0.7013` AUROC (`62,936` val rows) while genre `921` (`0.6359`, `8,517` rows) and `unknown` (`0.6414`, `2,443` rows) lag substantially.
+- **Pooled OOS Language Consistency**: Across pooled OOS predictions, major languages cluster closely (`3.0`: `0.6842`, `52.0`: `0.6879`, `31.0`: `0.6821`, `17.0`: `0.6887`, `10.0`: `0.6901`, `24.0`: `0.6803`), while per-round CIs on smaller languages (`24.0`: `[0.3571, 0.9773]`) reflect small per-draw sample counts.
 
 Full audit report: [`reports/third_place_bootstrap_fairness_report.md`](reports/third_place_bootstrap_fairness_report.md).
 
@@ -170,8 +172,5 @@ RDS_Project/
 - [ ] **Section 3: Auditing 1st Place Solution & Comparison**
   - [ ] Implement and audit 1st place solution ([lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution](https://github.com/lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution)).
   - [ ] Comparative fairness analysis: 1st place vs. 3rd place on subgroup AUROC and parity metrics.
-  - [ ] Propose fairness-aware mitigation interventions (re-weighting, threshold adjustment).
-- [ ] **Section 3: Song Fairness & Intersectional Evaluation**
   - [ ] Define song-level subgroup fairness metrics (Subgroup AUROC, Disparate Impact, Equalized Odds).
-  - [ ] Evaluate genre fairness, language fairness, and intersectional fairness across models.
-  - [ ] Propose and evaluate fairness-aware mitigation interventions.
+  - [ ] Propose fairness-aware mitigation interventions (re-weighting, threshold adjustment).
