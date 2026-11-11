@@ -41,6 +41,19 @@ from src.models.third_place_pipeline import (
 REPORTS_DIR = Path(__file__).resolve().parent.parent.parent / "reports"
 
 
+def _to_clean_str_array(series: pd.Series, fill_value: str = "unknown") -> np.ndarray:
+    """Convert a pandas Series to an object array of plain strings, replacing NAs.
+
+    Args:
+        series (pd.Series): Input Series that may contain pandas NA/float NaN values.
+        fill_value (str, optional): Replacement string for missing values. Defaults to "unknown".
+
+    Returns:
+        np.ndarray: Object array of pure Python strings safe for unique/sorting operations.
+    """
+    return np.array([fill_value if pd.isna(x) else str(x) for x in series], dtype=object)
+
+
 def compute_subgroup_auroc(
     y_true: np.ndarray,
     y_pred: np.ndarray,
@@ -61,8 +74,8 @@ def compute_subgroup_auroc(
         dict[str, float]: Dictionary mapping subgroup name to AUROC score.
     """
     scores = {}
-    sub_arr = subgroups.astype(str).values
-    for group in np.unique(sub_arr):
+    sub_arr = _to_clean_str_array(subgroups)
+    for group in pd.unique(sub_arr):
         mask = sub_arr == group
         if np.sum(mask) >= min_samples:
             sub_y = y_true[mask]
@@ -158,6 +171,10 @@ def sample_user_grouped_draw(
     ]:
         if col not in combined_encoded.columns:
             combined_encoded[col] = default
+
+    combined_encoded["is_multigenre"] = combined_encoded["is_multigenre"].fillna(False).astype(bool)
+    combined_encoded["primary_genre"] = _to_clean_str_array(combined_encoded["primary_genre"])
+    combined_encoded["raw_language"] = _to_clean_str_array(combined_encoded["raw_language"])
 
     sample_train = combined_encoded.iloc[:n_train].copy().reset_index(drop=True)
     sample_val = combined_encoded.iloc[n_train:].copy().reset_index(drop=True)
@@ -274,8 +291,8 @@ def run_single_bootstrap_round(
         "y_pred": preds,
         "weight": val_weights,
         "is_multigenre": is_multi,
-        "primary_genre": sample_val["primary_genre"].astype(str).values,
-        "raw_language": sample_val["raw_language"].astype(str).values,
+        "primary_genre": _to_clean_str_array(sample_val["primary_genre"]),
+        "raw_language": _to_clean_str_array(sample_val["raw_language"]),
     }
 
     return round_metrics, oos_preds
@@ -472,7 +489,7 @@ def write_bootstrap_fairness_report(
     if "pooled_genre_auroc" in summary:
         lines.extend([
             "",
-            "## 5. Pooled Out-of-Sample Subgroup AUROC (Across All 50 Draws)",
+            f"## 5. Pooled Out-of-Sample Subgroup AUROC (Across All {n_rounds} Draws)",
             "Pooling validation predictions across all draws allows evaluation of lower-frequency genres and languages:",
             "",
             "### Top Genres (Pooled OOS)",
@@ -497,8 +514,8 @@ def write_bootstrap_fairness_report(
 
 
 def run_bootstrap_audit(
-    n_rounds: int = 50,
-    sample_size: int = 10_000,
+    n_rounds: int = 40,
+    sample_size: int = 20_000,
     min_user_rows: int = 5,
     train_frac: float = 0.8,
     seed: int = 42,
@@ -506,8 +523,8 @@ def run_bootstrap_audit(
     """Execute user-grouped bootstrap auditing pipeline across the full train.csv dataset.
 
     Args:
-        n_rounds (int, optional): Number of bootstrap draws. Defaults to 50.
-        sample_size (int, optional): Target training rows per draw. Defaults to 10_000.
+        n_rounds (int, optional): Number of bootstrap draws. Defaults to 40.
+        sample_size (int, optional): Target training rows per draw. Defaults to 20_000.
         min_user_rows (int, optional): Minimum interactions required for user eligibility. Defaults to 5.
         train_frac (float, optional): Chronological fraction of each user's history used for training. Defaults to 0.8.
         seed (int, optional): Base random seed for reproducibility. Defaults to 42.
@@ -528,7 +545,7 @@ def run_bootstrap_audit(
     train_songs_set = set(train_df["song_id"].unique())
     songs_filtered = songs[songs["song_id"].isin(train_songs_set)].copy()
     songs_parsed, _ = parse_genre_multi_labels(songs_filtered, top_n_genres=10)
-    songs_parsed["raw_language"] = songs_filtered["language"].astype(str)
+    songs_parsed["raw_language"] = _to_clean_str_array(songs_filtered["language"])
 
     print("Grouping full train.csv interactions by user (msno)...")
     user_indices = train_df.groupby("msno", observed=True).indices
@@ -593,4 +610,4 @@ def run_bootstrap_audit(
 
 
 if __name__ == "__main__":
-    run_bootstrap_audit(n_rounds=50, sample_size=10_000)
+    run_bootstrap_audit(n_rounds=40, sample_size=20_000)

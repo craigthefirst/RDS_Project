@@ -104,17 +104,17 @@ The 3rd place solution ([VasiliyRubtsov/wsdm_music_recommendations](https://gith
 
 ### Why User-Grouped Bootstrap?
 To audit this model on personal machines without loss of statistical rigor:
-1. **Cluster Independence (`msno`)**: Interactions from the same listener are correlated. We group the full 7.37M-row `train.csv` by user (`msno`) and draw **50 bootstrap replicas** (~10,000 training rows / ~50.6 users per draw) with replacement across all 28,170 eligible users (`>= 5` interactions).
+1. **Cluster Independence (`msno`)**: Interactions from the same listener are correlated. We group the full 7.37M-row `train.csv` by user (`msno`) and draw **40 bootstrap replicas** (~20,000 training rows / ~99.2 users per draw) with replacement across all 28,170 eligible users (`>= 5` interactions).
 2. **Leak-Free Temporal & OOF Encoding**: Each drawn user's interactions are split chronologically (80% train / 20% val), with 5-fold out-of-fold target encoding inside the training split.
-3. **Confidence Intervals & Pooled OOS**: Bootstrapping yields empirical standard errors and **95% Confidence Intervals** across draws alongside pooled out-of-sample (~130k predictions) subgroup AUROC:
+3. **Confidence Intervals & Pooled OOS**: Bootstrapping yields empirical standard errors and **95% Confidence Intervals** across draws alongside pooled out-of-sample (~204k predictions) subgroup AUROC:
    $$\Delta \text{AUROC}_{\text{intersectional}} = \text{AUROC}_{\text{multi-genre}} - \text{AUROC}_{\text{single-genre}}$$
 
-### Key Audit Findings (50 Draws × ~10k Rows, User-Grouped):
-- **Overall Ranking AUROC**: `0.6880` (`std = 0.0324`, 95% CI: `[0.6291, 0.7404]`).
-- **Average Draw Diagnostics**: `10,278` train rows, `2,595` val rows, `50.6` unique users, and `45.09%` validation song overlap with train (vs. `87.48%` in competition `test.csv`), which explains wider per-round CIs on low-frequency subgroups.
-- **Intersectional Disparity**: Single-genre AUROC `0.6876` `[0.6279, 0.7399]` vs. multi-genre AUROC `0.6943` `[0.5415, 0.8456]` ($\Delta = +0.0066$, 95% CI `[-0.1364, +0.1699]`).
-- **Pooled OOS Genre Disparities**: Across all 50 draws, dominant genre `465` achieves `0.7013` AUROC (`62,936` val rows) while genre `921` (`0.6359`, `8,517` rows) and `unknown` (`0.6414`, `2,443` rows) lag substantially.
-- **Pooled OOS Language Consistency**: Across pooled OOS predictions, major languages cluster closely (`3.0`: `0.6842`, `52.0`: `0.6879`, `31.0`: `0.6821`, `17.0`: `0.6887`, `10.0`: `0.6901`, `24.0`: `0.6803`), while per-round CIs on smaller languages (`24.0`: `[0.3571, 0.9773]`) reflect small per-draw sample counts.
+### Key Audit Findings (40 Draws × ~20k Rows, User-Grouped):
+- **Overall Ranking AUROC**: `0.6930` (`std = 0.0234`, 95% CI: `[0.6482, 0.7299]`) — up from `0.6880` (`std = 0.0324`) at 10k rows/draw.
+- **Average Draw Diagnostics**: `20,249` train rows, `5,111` val rows, `99.2` unique users, and `55.49%` validation song overlap with train (up from `45.09%` at 10k rows/draw; `87.48%` in competition `test.csv`).
+- **Intersectional Disparity**: Single-genre AUROC `0.6927` `[0.6490, 0.7327]` vs. multi-genre AUROC `0.6981` `[0.6099, 0.7905]` ($\Delta = +0.0054$, 95% CI `[-0.0853, +0.1236]`, multi-genre std reduced 36% vs. 10k).
+- **Subgroup Coverage & Pooled OOS Genre Disparities**: All **11 primary genres** and all **7 primary languages** qualified in **40/40 rounds**. Across ~204k pooled predictions, genre `139` (`0.7170`), `444` (`0.7097`), `1259` (`0.7085`), and dominant `465` (`0.7038`, `99,964` rows) substantially outperform genre `921` (`0.6374`, `13,115` rows) and `unknown` (`0.6568`, `3,643` rows).
+- **Pooled OOS Language Metrics**: Major languages remain consistent (`3.0`: `0.6918`, `52.0`: `0.6903`, `31.0`: `0.6849`, `17.0`: `0.6811`), while smaller languages `10.0` (`0.7190`) and `24.0` (`0.7186`) improve substantially once draws reach ~20k rows.
 
 Full audit report: [`reports/third_place_bootstrap_fairness_report.md`](reports/third_place_bootstrap_fairness_report.md).
 
