@@ -145,11 +145,10 @@ RDS_Project/
     ├── download_data.py         # Automated Kaggle dataset download & 7z extraction
     ├── data_loader.py           # Optimized pandas loaders, ISRC & multi-genre parsers
     ├── explore_data.py          # Preliminary data exploration pipeline
-    ├── generate_notebook.py     # Script to generate exploration notebook
-    ├── generate_bootstrap_notebook.py # Script to generate bootstrap audit notebook
     └── models/
+        ├── __init__.py
         ├── third_place_pipeline.py # 3rd place feature extraction & GBDT training
-        └── bootstrap_audit.py   # Bootstrap resampling pipeline & subgroup fairness
+        └── bootstrap_audit.py   # User-grouped bootstrap resampling & subgroup fairness
 ```
 
 ---

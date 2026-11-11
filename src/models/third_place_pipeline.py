@@ -8,18 +8,15 @@ and gradient boosting architecture for memory-efficient and bootstrap-based fair
 
 import sys
 from pathlib import Path
-from typing import Any, Optional
+from typing import Optional
 import numpy as np
 import pandas as pd
 import lightgbm as lgb
-from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import LabelEncoder
 
 # Ensure repository root is on sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
-
-from src.data_loader import EXTRACTED_DIR, load_table
 
 
 def prepare_labeled_interactions(
@@ -222,8 +219,6 @@ def extract_oof_third_place_features(
 def train_gradient_booster(
     X_train: pd.DataFrame,
     y_train: pd.Series,
-    X_val: Optional[pd.DataFrame] = None,
-    y_val: Optional[pd.Series] = None,
     n_estimators: int = 150,
     learning_rate: float = 0.05,
     max_depth: int = 6,
@@ -236,8 +231,6 @@ def train_gradient_booster(
     Args:
         X_train (pd.DataFrame): Training feature matrix.
         y_train (pd.Series): Binary target labels.
-        X_val (pd.DataFrame, optional): Validation feature matrix.
-        y_val (pd.Series, optional): Validation target labels.
         n_estimators (int, optional): Number of boosting rounds. Defaults to 150.
         learning_rate (float, optional): Learning rate. Defaults to 0.05.
         max_depth (int, optional): Maximum tree depth. Defaults to 6.

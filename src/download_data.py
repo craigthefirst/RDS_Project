@@ -5,8 +5,6 @@ This script interacts with the Kaggle API to download the competition data
 and unpacks the compressed 7z archives for downstream data analysis.
 """
 
-import os
-import sys
 from pathlib import Path
 import py7zr
 from kaggle.api.kaggle_api_extended import KaggleApi

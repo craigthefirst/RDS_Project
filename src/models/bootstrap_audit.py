@@ -442,6 +442,7 @@ def write_bootstrap_fairness_report(
     ]
 
     def fmt_row(label: str, key: str, signed: bool = False) -> str:
+        """Format a single metric row for the markdown summary table."""
         if key not in summary:
             return f"| **{label}** | N/A | N/A | N/A | 0/{n_rounds} |"
         s = summary[key]
