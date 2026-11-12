@@ -127,11 +127,12 @@ The 1st place solution ([lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution]
 We ran a **40-draw paired user-grouped bootstrap audit** (`~20,000` train rows/draw) evaluating `1st_lgb`, `1st_nn` (PyTorch), `1st_ensemble`, and `3rd_place` on identical user draws:
 
 - **Overall Ranking AUROC**:
-  - `1st_ensemble`: **`0.7104 ± 0.0226`** (beats `3rd_place` `0.6930 ± 0.0234`, paired $\Delta = +0.0174$ `[−0.0066, +0.0395]`).
-  - `1st_lgb`: **`0.7081 ± 0.0241`** | `1st_nn`: **`0.6854 ± 0.0220`**.
-- **Genre Fairness**: `1st_ensemble` lifts disadvantaged genre `921` (`13,115` OOS rows) by **`+0.0315`** (`0.6374 -> 0.6686`), though genre `921` still lags dominant `465` (`0.7181`) by `0.0495` AUROC. On low-frequency genre `958`, `1st_nn` (`0.6164`) lags `1st_lgb` (`0.7049`).
-- **Intersectional Gap (Multi − Single)**: Near zero across models (`+0.0038` in `1st_ensemble`, `+0.0054` in `3rd_place`, `+0.0022` in `1st_nn`).
-- **Popularity & Language**: `1st_ensemble` gains slightly more on Head songs (`+0.0214`) than Long-Tail songs (`+0.0154`), and elevates Japanese (`17.0`) by **`+0.0324`** (`0.6811 -> 0.7160`).
+  - `1st_ensemble`: **`0.7098 ± 0.0219`** (beats `3rd_place` `0.6940 ± 0.0239`, paired $\Delta = +0.0159$ `[−0.0022, +0.0350]`).
+  - `1st_lgb`: **`0.7080 ± 0.0238`** | `1st_nn`: **`0.6845 ± 0.0199`**.
+- **Null Handling Policy**: Zero mean/median imputation — unseen 3rd-place target-encoded groups use the original `-1.0` sentinel, continuous features in LightGBM preserve native `NaN`s, and the PyTorch NN pairs `StandardScaler` (fitted on valid entries) with post-scaling `0.0` sentinels and binary missingness flags (`NULLABLE_NN_CONT_COLS`).
+- **Genre Fairness**: `1st_ensemble` lifts disadvantaged genre `921` (Soundtrack / OST, `13,115` OOS rows) by **`+0.0250`** (`0.6452 -> 0.6664`), though `921` still lags dominant `465` (Pop, `0.7169`) by `0.0505` AUROC. On sparse genre `958` (Classical), `1st_nn` (`0.6222`) lags `1st_lgb` (`0.7063`).
+- **Intersectional Gap (Multi − Single)**: Near zero across models (`+0.0044` in `1st_ensemble`, `+0.0044` in `3rd_place`, `+0.0014` in `1st_nn`).
+- **Popularity & Language**: `1st_ensemble` gains slightly more on Head songs (`+0.0189`) than Long-Tail songs (`+0.0148`), and elevates Japanese (`17.0`) by **`+0.0246`** (`0.6816 -> 0.7158`).
 - **Saved Row-Level Test Predictions**: All `204,457` held-out test rows across the 40 paired draws (including `y_true`, `pred_1st_lgb`, `pred_1st_nn`, `pred_1st_ens`, `pred_3rd`, `genre_ids`, `primary_genre`, `is_multigenre`, `language`, `language_name`, `primary_genre_name`, `genre_names`, `song_train_count`, `is_head_song`, `source_type`, `weight`) are persisted in [`reports/paired_test_predictions.csv.gz`](reports/paired_test_predictions.csv.gz) (`12.62 MB`, loads in `<0.3s`) for instant downstream fairness analysis without re-training.
 
 Full comparative report: [`reports/first_vs_third_place_fairness_report.md`](reports/first_vs_third_place_fairness_report.md).

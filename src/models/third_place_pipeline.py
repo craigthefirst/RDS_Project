@@ -97,7 +97,8 @@ def extract_group_target_mean(
         curr_key = df_current[group_cols].astype(str).agg("_".join, axis=1)
 
     mean_map = df_history.groupby(hist_key)["target"].mean()
-    return curr_key.map(mean_map).fillna(df_history["target"].mean()).astype(np.float32)
+    # Use original 3rd-place sentinel (-1.0) for unseen groups instead of mean imputation
+    return curr_key.map(mean_map).fillna(-1.0).astype(np.float32)
 
 
 def extract_group_frequency_count(
@@ -177,11 +178,11 @@ def extract_third_place_features(
         col_name = "count_" + "_".join(grp)
         X[col_name] = extract_group_frequency_count(df_history, df_current, grp)
 
-    # Base features
+    # Base features (pass raw values to let GBDT handle NaNs natively as in original 3rd-place code)
     if "song_length" in df_current.columns:
-        X["song_length"] = df_current["song_length"].fillna(0).astype(np.float32)
+        X["song_length"] = df_current["song_length"].astype(np.float32)
     if "bd" in df_current.columns:
-        X["bd"] = df_current["bd"].clip(0, 100).fillna(0).astype(np.float32)
+        X["bd"] = df_current["bd"].astype(np.float32)
     if "time" in df_current.columns:
         X["time"] = df_current["time"].astype(np.float32)
 

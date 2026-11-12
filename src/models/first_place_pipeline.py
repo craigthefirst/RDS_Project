@@ -268,8 +268,10 @@ def prepare_first_place_draw_tables(
         combined[col] = le.fit_transform(vals).astype(np.int32)
         vocab_sizes[col] = len(le.classes_)
 
-    # Numeric fallbacks
-    for ncol in ("song_length", "genre_id_cnt", "artist_cnt", "is_featured", "lyricist_cnt", "composer_cnt", "isrc_missing"):
+    # Numeric count/flag fallbacks (keep continuous attributes like song_length as NaN for GBDT)
+    if "song_length" in combined.columns:
+        combined["song_length"] = combined["song_length"].astype(np.float32)
+    for ncol in ("genre_id_cnt", "artist_cnt", "is_featured", "lyricist_cnt", "composer_cnt", "isrc_missing"):
         combined[ncol] = combined[ncol].fillna(0).astype(np.float32)
 
     df_train = combined.iloc[:n_train].copy().reset_index(drop=True)
@@ -502,15 +504,13 @@ def extract_first_place_features(
     X["artist_msno_cnt"] = np.log1p(df_current["msno"].map(artist_diversity).fillna(0)).astype(np.float32)
 
     user_len_mean = df_history.groupby("msno")["song_length"].mean()
-    X["msno_song_length_mean"] = df_current["msno"].map(user_len_mean).fillna(df_history["song_length"].mean()).astype(
-        np.float32
-    )
+    X["msno_song_length_mean"] = df_current["msno"].map(user_len_mean).astype(np.float32)
 
-    # Timestamp mean/std per user & song
+    # Timestamp mean/std per user (preserve NaN for unseen/single-play users)
     msno_t_mean = df_history.groupby("msno")["time"].mean()
-    msno_t_std = df_history.groupby("msno")["time"].std().fillna(0.0)
-    X["msno_timestamp_mean"] = df_current["msno"].map(msno_t_mean).fillna(df_history["time"].mean()).astype(np.float32)
-    X["msno_timestamp_std"] = df_current["msno"].map(msno_t_std).fillna(0.0).astype(np.float32)
+    msno_t_std = df_history.groupby("msno")["time"].std()
+    X["msno_timestamp_mean"] = df_current["msno"].map(msno_t_mean).astype(np.float32)
+    X["msno_timestamp_std"] = df_current["msno"].map(msno_t_std).astype(np.float32)
 
     # 3. Conditional preference probabilities (`experiments.py` & `cnt_log_process.py`)
     for attr in (
@@ -774,36 +774,57 @@ NN_CAT_COLS = [
 NN_GENRE_COLS = ["first_genre_id", "second_genre_id", "third_genre_id"]
 
 
+NULLABLE_NN_CONT_COLS = [
+    "isrc_yy",
+    "bd_clean",
+    "song_length",
+    "member_duration",
+    "msno_song_length_mean",
+    "msno_timestamp_mean",
+    "msno_timestamp_std",
+]
+
+
 def _prepare_nn_tensors(
     X: pd.DataFrame,
     scaler: Optional[StandardScaler] = None,
-    medians: Optional[pd.Series] = None,
     fit_scaler: bool = False,
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, StandardScaler, pd.Series, list[str]]:
-    """Split feature matrix into categorical, multi-genre, and scaled continuous tensors.
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, StandardScaler, list[str]]:
+    """Split feature matrix into categorical, multi-genre, and sentinel-encoded continuous tensors.
+
+    Avoids mean/median imputation: scales valid entries via StandardScaler (ignoring NaNs),
+    replaces missing entries with sentinel 0.0 post-scaling, and appends binary missingness
+    sentinel indicator flags for all nullable continuous features.
 
     Args:
         X (pd.DataFrame): Feature matrix produced by `extract_first_place_features`.
         scaler (StandardScaler, optional): Fitted scaler for continuous columns.
-        medians (pd.Series, optional): Training medians for continuous column imputation.
-        fit_scaler (bool, optional): Whether to fit a new StandardScaler and compute medians. Defaults to False.
+        fit_scaler (bool, optional): Whether to fit a new StandardScaler. Defaults to False.
 
     Returns:
-        tuple: (cat_tensor, genre_tensor, cont_tensor, scaler, medians, cont_cols)
+        tuple: (cat_tensor, genre_tensor, cont_tensor, scaler, cont_cols)
     """
     exclude = set(NN_CAT_COLS) | set(NN_GENRE_COLS) | {"composer_primary", "lyricist_primary"}
     cont_cols = [c for c in X.columns if c not in exclude]
 
-    cont_df = X[cont_cols].copy()
-    if fit_scaler or medians is None:
-        medians = cont_df.median(numeric_only=True).fillna(0.0)
-    cont_arr = cont_df.fillna(medians).fillna(0.0).to_numpy(dtype=np.float32)
+    cont_raw = X[cont_cols].to_numpy(dtype=np.float32)
+    # Explicit binary sentinel flags for nullable continuous columns (1.0 = missing, 0.0 = present)
+    missing_flags = np.column_stack(
+        [
+            np.isnan(X[c].to_numpy(dtype=np.float32)) if c in X.columns else np.ones(len(X), dtype=np.float32)
+            for c in NULLABLE_NN_CONT_COLS
+        ]
+    ).astype(np.float32)
 
     if fit_scaler or scaler is None:
         scaler = StandardScaler()
-        cont_arr = scaler.fit_transform(cont_arr).astype(np.float32)
+        cont_scaled = scaler.fit_transform(cont_raw).astype(np.float32)
     else:
-        cont_arr = scaler.transform(cont_arr).astype(np.float32)
+        cont_scaled = scaler.transform(cont_raw).astype(np.float32)
+
+    # Sentinel value 0.0 for NaN/unscalable slots paired with binary missingness flags above
+    cont_scaled = np.nan_to_num(cont_scaled, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
+    cont_combined = np.hstack([cont_scaled, missing_flags]).astype(np.float32)
 
     cat_arr = X[NN_CAT_COLS].fillna(0).to_numpy(dtype=np.int64)
     genre_arr = X[NN_GENRE_COLS].fillna(0).to_numpy(dtype=np.int64)
@@ -811,9 +832,8 @@ def _prepare_nn_tensors(
     return (
         torch.from_numpy(cat_arr),
         torch.from_numpy(genre_arr),
-        torch.from_numpy(cont_arr),
+        torch.from_numpy(cont_combined),
         scaler,
-        medians,
         cont_cols,
     )
 
@@ -846,9 +866,9 @@ def train_and_predict_first_place_nn(
         np.ndarray: Predicted probabilities on `X_val`.
     """
     torch.manual_seed(random_state)
-    cat_tr, gen_tr, cont_tr, scaler, medians, cont_cols = _prepare_nn_tensors(X_train, fit_scaler=True)
-    cat_va, gen_va, cont_va, _, _, _ = _prepare_nn_tensors(
-        X_val, scaler=scaler, medians=medians, fit_scaler=False
+    cat_tr, gen_tr, cont_tr, scaler, _ = _prepare_nn_tensors(X_train, fit_scaler=True)
+    cat_va, gen_va, cont_va, _, _ = _prepare_nn_tensors(
+        X_val, scaler=scaler, fit_scaler=False
     )
 
     y_tr_tensor = torch.from_numpy(y_train.to_numpy(dtype=np.float32))
@@ -859,7 +879,7 @@ def train_and_predict_first_place_nn(
     model = FirstPlaceEmbeddingNet(
         cat_vocab_sizes=cat_vocab_sizes,
         genre_vocab_size=vocab_sizes["genre"],
-        num_cont_features=len(cont_cols),
+        num_cont_features=cont_tr.shape[1],
     )
 
     dataset = TensorDataset(cat_tr, gen_tr, cont_tr, y_tr_tensor, w_tr_tensor)
