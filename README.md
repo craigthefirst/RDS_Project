@@ -120,10 +120,27 @@ Full audit report: [`reports/third_place_bootstrap_fairness_report.md`](reports/
 
 ---
 
+## 🏆 1st Place vs. 3rd Place Comparative Fairness Audit
+
+The 1st place solution ([lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution](https://github.com/lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution)) decomposes `genre_ids` into `first_genre_id`, `second_genre_id`, `third_genre_id`, extracts ISRC country/year (`cc`, `yy`), computes user–song and user–artist truncated SVD factors, conditional user/song preference probabilities, sequential `before_`/`after_` listening context, and ensembles **LightGBM (0.6) + Embedding/DenseNet NN (0.4)**.
+
+We ran a **40-draw paired user-grouped bootstrap audit** (`~20,000` train rows/draw) evaluating `1st_lgb`, `1st_nn` (PyTorch), `1st_ensemble`, and `3rd_place` on identical user draws:
+
+- **Overall Ranking AUROC**:
+  - `1st_ensemble`: **`0.7107 ± 0.0226`** (beats `3rd_place` `0.6930 ± 0.0234` in **92.5% of draws**, paired $\Delta = +0.0178$ `[−0.0052, +0.0377]`).
+  - `1st_lgb`: **`0.7090 ± 0.0242`** | `1st_nn`: **`0.6848 ± 0.0214`**.
+- **Genre Fairness**: `1st_ensemble` lifts disadvantaged genre `921` (`13,115` OOS rows) by **`+0.0329`** (`0.6374 -> 0.6695`), though genre `921` still lags dominant `465` (`0.7178`) by `0.0483` AUROC. On low-frequency genre `958`, `1st_nn` (`0.6306`) lags `1st_lgb` (`0.7056`).
+- **Intersectional Gap (Multi − Single)**: Near zero across models (`+0.0040` in `1st_ensemble`, `+0.0054` in `3rd_place`, `-0.0008` in `1st_nn`).
+- **Popularity & Language**: `1st_ensemble` gains slightly more on Head songs (`+0.0215`) than Long-Tail songs (`+0.0161`), and elevates Japanese (`17.0`) by **`+0.0318`** (`0.6811 -> 0.7181`).
+
+Full comparative report: [`reports/first_vs_third_place_fairness_report.md`](reports/first_vs_third_place_fairness_report.md).
+
+---
+
 ## 📁 Repository Structure
 ```text
 RDS_Project/
-├── .gitignore                   # Ignores large raw/processed CSVs, 7z archives, and .venv
+├── .gitignore                   # Ignores large raw/processed CSVs, 7z archives, external/, and .venv
 ├── AGENTS.md                    # Pair-programming and repository workflow rules
 ├── README.md                    # Project documentation & progress tracking
 ├── PACKAGES.md                  # Detailed environment & package requirements guide
@@ -133,13 +150,16 @@ RDS_Project/
 │   ├── extracted/               # Extracted CSV files (gitignored)
 │   └── processed/               # Stratified samples for rapid experimentation (gitignored)
 ├── notebooks/
-│   ├── 01_preliminary_exploration.ipynb   # Interactive exploratory analysis notebook
-│   └── 02_third_place_bootstrap_audit.ipynb # 3rd place bootstrap fairness audit notebook
+│   ├── 01_preliminary_exploration.ipynb    # Interactive exploratory analysis notebook
+│   ├── 02_third_place_bootstrap_audit.ipynb # 3rd place bootstrap fairness audit notebook
+│   └── 03_first_vs_third_place_fairness.ipynb # 1st vs. 3rd place comparative audit notebook
 ├── reports/
-│   ├── preliminary_exploration_report.md  # Detailed markdown report of preliminary findings
-│   ├── preliminary_exploration_summary.json # Statistical summaries in JSON format
-│   ├── third_place_bootstrap_fairness_report.md # 3rd place bootstrap fairness report
-│   └── third_place_bootstrap_fairness_summary.json # 3rd place bootstrap metrics & 95% CIs
+│   ├── preliminary_exploration_report.md
+│   ├── preliminary_exploration_summary.json
+│   ├── third_place_bootstrap_fairness_report.md
+│   ├── third_place_bootstrap_fairness_summary.json
+│   ├── first_vs_third_place_fairness_report.md
+│   └── first_vs_third_place_fairness_summary.json
 └── src/
     ├── __init__.py
     ├── download_data.py         # Automated Kaggle dataset download & 7z extraction
@@ -147,8 +167,10 @@ RDS_Project/
     ├── explore_data.py          # Preliminary data exploration pipeline
     └── models/
         ├── __init__.py
+        ├── first_place_pipeline.py # 1st place SVD, ISRC, sequence features, LGB & PyTorch NN
+        ├── first_place_audit.py    # Paired 1st vs. 3rd place user-grouped bootstrap audit
         ├── third_place_pipeline.py # 3rd place feature extraction & GBDT training
-        └── bootstrap_audit.py   # User-grouped bootstrap resampling & subgroup fairness
+        └── bootstrap_audit.py      # User-grouped bootstrap resampling & subgroup fairness
 ```
 
 ---
@@ -168,8 +190,10 @@ RDS_Project/
   - [x] Implemented non-parametric bootstrap evaluation framework (`src/models/bootstrap_audit.py`).
   - [x] Evaluated song-level subgroup fairness (genre, intersectionality, language, popularity) with 95% CIs.
   - [x] Generated interactive audit notebook (`notebooks/02_third_place_bootstrap_audit.ipynb`).
-- [ ] **Section 3: Auditing 1st Place Solution & Comparison**
-  - [ ] Implement and audit 1st place solution ([lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution](https://github.com/lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution)).
-  - [ ] Comparative fairness analysis: 1st place vs. 3rd place on subgroup AUROC and parity metrics.
-  - [ ] Define song-level subgroup fairness metrics (Subgroup AUROC, Disparate Impact, Equalized Odds).
-  - [ ] Propose fairness-aware mitigation interventions (re-weighting, threshold adjustment).
+- [x] **Section 3: Auditing 1st Place Solution & Comparison**
+  - [x] Implemented 1st place LightGBM, PyTorch Embedding + DenseNet NN, and 0.6/0.4 ensemble (`src/models/first_place_pipeline.py`).
+  - [x] Executed 40-draw paired user-grouped bootstrap comparison (`src/models/first_place_audit.py`).
+  - [x] Generated comparative report (`reports/first_vs_third_place_fairness_report.md`) and notebook (`notebooks/03_first_vs_third_place_fairness.ipynb`).
+- [ ] **Section 4: Fairness Parity Metrics & Mitigation Interventions**
+  - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
+  - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).

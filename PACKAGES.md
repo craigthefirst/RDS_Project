@@ -36,6 +36,7 @@ pip install -r requirements.txt
 | **`lightgbm`** | `4.7.0` | Fast gradient-boosted decision tree framework for rapid baseline benchmarking. |
 | **`xgboost`** | `3.4.1` | Gradient boosting model used in the 3rd place winning solution ensemble. |
 | **`catboost`** | `1.2.10` | Categorical gradient boosting classifier used in the 3rd place solution ensemble. |
+| **`torch`** | `2.15.0+cpu` | Deep learning framework used to replicate the 1st place embedding + DenseNet NN. |
 | **`matplotlib`** | `3.11.2` | Base plotting library for charts, distributions, and fairness comparisons. |
 | **`seaborn`** | `0.13.2` | Statistical data visualizations (genre heatmaps, target distributions). |
 | **`ipykernel`** | `7.4.0` | Jupyter notebook kernel support for interactive preliminary data exploration. |
@@ -54,6 +55,9 @@ numpy==2.5.4
 scipy==1.18.1
 scikit-learn==1.9.1
 lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+torch>=2.15.0
 matplotlib==3.11.2
 seaborn==0.13.2
 ipykernel==7.4.0

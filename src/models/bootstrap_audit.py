@@ -85,33 +85,26 @@ def compute_subgroup_auroc(
     return scores
 
 
-def sample_user_grouped_draw(
+def draw_user_grouped_raw_split(
     train_df: pd.DataFrame,
     user_indices: dict[Any, np.ndarray],
     eligible_users: np.ndarray,
-    songs_parsed: pd.DataFrame,
-    members_df: pd.DataFrame,
-    target_train_rows: int = 10_000,
+    target_train_rows: int = 20_000,
     train_frac: float = 0.8,
     rng: np.random.Generator | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray, np.ndarray, dict[str, Any]]:
-    """Sample whole users with replacement until cumulative training rows reach target_train_rows.
-
-    Splits each sampled user's interactions chronologically into training (first `train_frac`)
-    and validation (remaining `1 - train_frac`) while preserving cluster multiplicities as weights.
+    """Sample whole users with replacement and return unencoded train/val slices and weights.
 
     Args:
         train_df (pd.DataFrame): Full training dataframe ordered chronologically.
         user_indices (dict[Any, np.ndarray]): Mapping from user `msno` to row index arrays.
         eligible_users (np.ndarray): Array of user keys meeting minimum interaction threshold.
-        songs_parsed (pd.DataFrame): Pre-parsed song metadata table.
-        members_df (pd.DataFrame): User metadata table.
-        target_train_rows (int, optional): Target training rows per bootstrap draw. Defaults to 10_000.
+        target_train_rows (int, optional): Target training rows per bootstrap draw. Defaults to 20_000.
         train_frac (float, optional): Chronological fraction per user allocated to training. Defaults to 0.8.
         rng (np.random.Generator, optional): Random number generator for reproducibility.
 
     Returns:
-        tuple: (sample_train, sample_val, train_weights, val_weights, draw_meta)
+        tuple: (raw_train, raw_val, train_weights, val_weights, draw_meta)
     """
     if rng is None:
         rng = np.random.default_rng(42)
@@ -119,7 +112,6 @@ def sample_user_grouped_draw(
     drawn_counts: Counter = Counter()
     cum_train_rows = 0
 
-    # Sample whole users with replacement until target training row count is reached
     while cum_train_rows < target_train_rows:
         u = rng.choice(eligible_users)
         u_len = len(user_indices[u])
@@ -152,9 +144,53 @@ def sample_user_grouped_draw(
     raw_train = train_df.iloc[train_idx].copy()
     raw_val = train_df.iloc[val_idx].copy()
 
-    # Track raw song overlap before label encoding
     raw_train_songs = set(raw_train["song_id"].astype(str))
     val_song_overlap_pct = float(raw_val["song_id"].astype(str).isin(raw_train_songs).mean() * 100)
+
+    draw_meta = {
+        "n_unique_users": len(drawn_counts),
+        "n_user_draws": int(sum(drawn_counts.values())),
+        "n_train_rows": int(len(raw_train)),
+        "n_val_rows": int(len(raw_val)),
+        "n_unique_songs_train": int(len(raw_train_songs)),
+        "val_song_overlap_pct": round(val_song_overlap_pct, 2),
+    }
+    return raw_train, raw_val, train_weights, val_weights, draw_meta
+
+
+def sample_user_grouped_draw(
+    train_df: pd.DataFrame,
+    user_indices: dict[Any, np.ndarray],
+    eligible_users: np.ndarray,
+    songs_parsed: pd.DataFrame,
+    members_df: pd.DataFrame,
+    target_train_rows: int = 20_000,
+    train_frac: float = 0.8,
+    rng: np.random.Generator | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame, np.ndarray, np.ndarray, dict[str, Any]]:
+    """Sample whole users with replacement and return encoded 3rd-place train/val tables.
+
+    Args:
+        train_df (pd.DataFrame): Full training dataframe ordered chronologically.
+        user_indices (dict[Any, np.ndarray]): Mapping from user `msno` to row index arrays.
+        eligible_users (np.ndarray): Array of user keys meeting minimum interaction threshold.
+        songs_parsed (pd.DataFrame): Pre-parsed song metadata table.
+        members_df (pd.DataFrame): User metadata table.
+        target_train_rows (int, optional): Target training rows per bootstrap draw. Defaults to 20_000.
+        train_frac (float, optional): Chronological fraction per user allocated to training. Defaults to 0.8.
+        rng (np.random.Generator, optional): Random number generator for reproducibility.
+
+    Returns:
+        tuple: (sample_train, sample_val, train_weights, val_weights, draw_meta)
+    """
+    raw_train, raw_val, train_weights, val_weights, draw_meta = draw_user_grouped_raw_split(
+        train_df=train_df,
+        user_indices=user_indices,
+        eligible_users=eligible_users,
+        target_train_rows=target_train_rows,
+        train_frac=train_frac,
+        rng=rng,
+    )
 
     n_train = len(raw_train)
     combined_raw = pd.concat([raw_train, raw_val], axis=0, ignore_index=True)
@@ -178,63 +214,38 @@ def sample_user_grouped_draw(
 
     sample_train = combined_encoded.iloc[:n_train].copy().reset_index(drop=True)
     sample_val = combined_encoded.iloc[n_train:].copy().reset_index(drop=True)
-
-    draw_meta = {
-        "n_unique_users": len(drawn_counts),
-        "n_user_draws": int(sum(drawn_counts.values())),
-        "n_train_rows": int(n_train),
-        "n_val_rows": int(len(sample_val)),
-        "n_unique_songs_train": int(len(raw_train_songs)),
-        "val_song_overlap_pct": round(val_song_overlap_pct, 2),
-    }
     return sample_train, sample_val, train_weights, val_weights, draw_meta
 
 
-def run_single_bootstrap_round(
-    sample_train: pd.DataFrame,
-    sample_val: pd.DataFrame,
-    train_weights: np.ndarray,
+def evaluate_predictions_fairness(
+    y_val_arr: np.ndarray,
+    preds: np.ndarray,
     val_weights: np.ndarray,
+    is_multi: np.ndarray,
+    primary_genre: pd.Series,
+    raw_language: pd.Series,
+    is_head_song: np.ndarray,
     draw_meta: dict[str, Any],
     round_idx: int,
 ) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
-    """Train one replica model using leak-free OOF encodings and evaluate song-level fairness.
+    """Evaluate overall and song-level subgroup fairness metrics for a model's predictions.
 
     Args:
-        sample_train (pd.DataFrame): Training slice for this bootstrap round.
-        sample_val (pd.DataFrame): Validation slice for this bootstrap round.
-        train_weights (np.ndarray): User-cluster multiplicity weights for training rows.
-        val_weights (np.ndarray): User-cluster multiplicity weights for validation rows.
-        draw_meta (dict[str, Any]): Metadata describing draw counts and overlap.
-        round_idx (int): Current round index.
+        y_val_arr (np.ndarray): Binary ground truth targets.
+        preds (np.ndarray): Predicted repeat-listen probabilities.
+        val_weights (np.ndarray): User-cluster multiplicity weights.
+        is_multi (np.ndarray): Boolean mask indicating multi-genre songs.
+        primary_genre (pd.Series): Primary genre identifier series.
+        raw_language (pd.Series): Raw song language identifier series.
+        is_head_song (np.ndarray): Boolean mask indicating head (vs. long-tail) songs.
+        draw_meta (dict[str, Any]): Draw sampling metadata.
+        round_idx (int): Current bootstrap round index.
 
     Returns:
         tuple: (round_metrics_dict, round_oos_predictions_dict)
     """
-    # Leak-free out-of-fold feature extraction on unique interaction rows in sample_train
-    X_train = extract_oof_third_place_features(
-        sample_train, n_splits=5, random_state=42 + round_idx
-    )
-    y_train = sample_train["target"].astype(int)
-
-    X_val = extract_third_place_features(sample_val, sample_train)
-    y_val = sample_val["target"].astype(int)
-
-    model = train_gradient_booster(
-        X_train,
-        y_train,
-        n_estimators=120,
-        learning_rate=0.08,
-        random_state=42 + round_idx,
-        sample_weight=train_weights,
-    )
-
-    preds = model.predict_proba(X_val)[:, 1]
-    y_val_arr = y_val.values
     overall_auc = float(roc_auc_score(y_val_arr, preds, sample_weight=val_weights))
 
-    # Intersectional Fairness: Single vs Multi-genre AUROC
-    is_multi = sample_val["is_multigenre"].astype(bool).values
     auc_single = (
         float(roc_auc_score(y_val_arr[~is_multi], preds[~is_multi], sample_weight=val_weights[~is_multi]))
         if np.sum(~is_multi) > 0 and len(np.unique(y_val_arr[~is_multi])) > 1
@@ -252,16 +263,12 @@ def run_single_bootstrap_round(
     )
 
     genre_aucs = compute_subgroup_auroc(
-        y_val_arr, preds, sample_val["primary_genre"], min_samples=20, sample_weight=val_weights
+        y_val_arr, preds, primary_genre, min_samples=20, sample_weight=val_weights
     )
     lang_aucs = compute_subgroup_auroc(
-        y_val_arr, preds, sample_val["raw_language"], min_samples=20, sample_weight=val_weights
+        y_val_arr, preds, raw_language, min_samples=20, sample_weight=val_weights
     )
 
-    # Popularity fairness (Head vs Tail songs within round training history)
-    song_counts = sample_train["song_id"].value_counts()
-    median_count = song_counts.median() if len(song_counts) > 0 else 0
-    is_head_song = (sample_val["song_id"].map(song_counts).fillna(0) > median_count).values
     auc_head = (
         float(roc_auc_score(y_val_arr[is_head_song], preds[is_head_song], sample_weight=val_weights[is_head_song]))
         if np.sum(is_head_song) > 0 and len(np.unique(y_val_arr[is_head_song])) > 1
@@ -291,11 +298,70 @@ def run_single_bootstrap_round(
         "y_pred": preds,
         "weight": val_weights,
         "is_multigenre": is_multi,
-        "primary_genre": _to_clean_str_array(sample_val["primary_genre"]),
-        "raw_language": _to_clean_str_array(sample_val["raw_language"]),
+        "primary_genre": _to_clean_str_array(primary_genre),
+        "raw_language": _to_clean_str_array(raw_language),
     }
 
     return round_metrics, oos_preds
+
+
+def run_single_bootstrap_round(
+    sample_train: pd.DataFrame,
+    sample_val: pd.DataFrame,
+    train_weights: np.ndarray,
+    val_weights: np.ndarray,
+    draw_meta: dict[str, Any],
+    round_idx: int,
+) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
+    """Train one replica model using leak-free OOF encodings and evaluate song-level fairness.
+
+    Args:
+        sample_train (pd.DataFrame): Training slice for this bootstrap round.
+        sample_val (pd.DataFrame): Validation slice for this bootstrap round.
+        train_weights (np.ndarray): User-cluster multiplicity weights for training rows.
+        val_weights (np.ndarray): User-cluster multiplicity weights for validation rows.
+        draw_meta (dict[str, Any]): Metadata describing draw counts and overlap.
+        round_idx (int): Current round index.
+
+    Returns:
+        tuple: (round_metrics_dict, round_oos_predictions_dict)
+    """
+    X_train = extract_oof_third_place_features(
+        sample_train, n_splits=5, random_state=42 + round_idx
+    )
+    y_train = sample_train["target"].astype(int)
+
+    X_val = extract_third_place_features(sample_val, sample_train)
+    y_val = sample_val["target"].astype(int)
+
+    model = train_gradient_booster(
+        X_train,
+        y_train,
+        n_estimators=120,
+        learning_rate=0.08,
+        random_state=42 + round_idx,
+        sample_weight=train_weights,
+    )
+
+    preds = model.predict_proba(X_val)[:, 1]
+    y_val_arr = y_val.values
+    is_multi = sample_val["is_multigenre"].astype(bool).values
+
+    song_counts = sample_train["song_id"].value_counts()
+    median_count = song_counts.median() if len(song_counts) > 0 else 0
+    is_head_song = (sample_val["song_id"].map(song_counts).fillna(0) > median_count).values
+
+    return evaluate_predictions_fairness(
+        y_val_arr=y_val_arr,
+        preds=preds,
+        val_weights=val_weights,
+        is_multi=is_multi,
+        primary_genre=sample_val["primary_genre"],
+        raw_language=sample_val["raw_language"],
+        is_head_song=is_head_song,
+        draw_meta=draw_meta,
+        round_idx=round_idx,
+    )
 
 
 def aggregate_bootstrap_confidence_intervals(
