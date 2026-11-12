@@ -257,6 +257,7 @@ def run_paired_first_vs_third_audit(
     min_user_rows: int = 5,
     train_frac: float = 0.8,
     seed: int = 42,
+    save_predictions: bool = True,
 ) -> dict[str, Any]:
     """Run a paired user-grouped bootstrap audit comparing 1st-place and 3rd-place solutions.
 
@@ -266,6 +267,8 @@ def run_paired_first_vs_third_audit(
         min_user_rows (int, optional): Minimum interactions per user. Defaults to 5.
         train_frac (float, optional): Chronological train split fraction per user. Defaults to 0.8.
         seed (int, optional): Random seed (matches `bootstrap_audit.py` draws). Defaults to 42.
+        save_predictions (bool, optional): Whether to save row-level test predictions to
+            `reports/paired_test_predictions.csv.gz`. Defaults to True.
 
     Returns:
         dict[str, Any]: Dictionary containing summaries for all 4 models and paired differences.
@@ -289,6 +292,11 @@ def run_paired_first_vs_third_audit(
 
     songs_1st = preprocess_first_place_song_metadata(songs_filtered, extra_filtered)
 
+    # Raw lookup maps for saving human-readable genre strings & counts per test row
+    songs_unique = songs_3rd.drop_duplicates("song_id").set_index("song_id")
+    raw_genre_map = songs_unique["genre_ids"]
+    raw_gcnt_map = songs_unique["genre_count"]
+
     print("Grouping full train.csv interactions by user (msno)...")
     user_indices = train_df.groupby("msno", observed=True).indices
     eligible_users = np.array([u for u, idx in user_indices.items() if len(idx) >= min_user_rows])
@@ -298,6 +306,7 @@ def run_paired_first_vs_third_audit(
     model_names = ("1st_lgb", "1st_nn", "1st_ensemble", "3rd_place")
     rounds_by_model: dict[str, list[dict[str, Any]]] = {m: [] for m in model_names}
     oos_by_model: dict[str, list[dict[str, np.ndarray]]] = {m: [] for m in model_names}
+    row_pred_parts: list[pd.DataFrame] = []
 
     for b in range(1, n_rounds + 1):
         raw_train, raw_val, train_w, val_w, meta = draw_user_grouped_raw_split(
@@ -388,6 +397,33 @@ def run_paired_first_vs_third_audit(
             rounds_by_model[mname].append(m_res)
             oos_by_model[mname].append(oos_res)
 
+        if save_predictions:
+            raw_train_song_cnts = raw_train["song_id"].astype(str).value_counts()
+            song_train_cnt = raw_val["song_id"].astype(str).map(raw_train_song_cnts).fillna(0).to_numpy(dtype=np.int32)
+            row_pred_parts.append(
+                pd.DataFrame(
+                    {
+                        "round": np.full(len(raw_val), b, dtype=np.int16),
+                        "msno": _to_clean_str_array(raw_val["msno"]),
+                        "song_id": _to_clean_str_array(raw_val["song_id"]),
+                        "source_type": _to_clean_str_array(raw_val["source_type"]),
+                        "genre_ids": _to_clean_str_array(raw_val["song_id"].map(raw_genre_map)),
+                        "primary_genre": _to_clean_str_array(primary_genre),
+                        "genre_count": raw_val["song_id"].map(raw_gcnt_map).fillna(0).to_numpy(dtype=np.int16),
+                        "is_multigenre": is_multi.astype(bool),
+                        "language": _to_clean_str_array(raw_language),
+                        "song_train_count": song_train_cnt,
+                        "is_head_song": is_head_song.astype(bool),
+                        "weight": val_w.astype(np.float32),
+                        "y_true": y_val_arr.astype(np.int8),
+                        "pred_1st_lgb": preds_1st_lgb.astype(np.float32),
+                        "pred_1st_nn": preds_1st_nn.astype(np.float32),
+                        "pred_1st_ens": preds_1st_ens.astype(np.float32),
+                        "pred_3rd": preds_3rd.astype(np.float32),
+                    }
+                )
+            )
+
         if b % 5 == 0 or b == 1 or b == n_rounds:
             print(
                 f"[Draw {b:2d}/{n_rounds}] Rows={meta['n_train_rows']:,}/{meta['n_val_rows']:,} | "
@@ -420,6 +456,13 @@ def run_paired_first_vs_third_audit(
     json_path = REPORTS_DIR / "first_vs_third_place_fairness_summary.json"
     json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"Comparative JSON summary saved to {json_path} (total elapsed: {time.time() - t_start:.1f}s)")
+
+    if save_predictions and row_pred_parts:
+        preds_df = pd.concat(row_pred_parts, axis=0, ignore_index=True)
+        preds_path = REPORTS_DIR / "paired_test_predictions.csv.gz"
+        preds_df.to_csv(preds_path, index=False, compression="gzip")
+        size_mb = preds_path.stat().st_size / (1024 * 1024)
+        print(f"Row-level test predictions saved to {preds_path} ({len(preds_df):,} rows, {size_mb:.2f} MB)")
 
     return payload
 

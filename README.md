@@ -127,11 +127,12 @@ The 1st place solution ([lystdo/Codes-for-WSDM-CUP-Music-Rec-1st-place-solution]
 We ran a **40-draw paired user-grouped bootstrap audit** (`~20,000` train rows/draw) evaluating `1st_lgb`, `1st_nn` (PyTorch), `1st_ensemble`, and `3rd_place` on identical user draws:
 
 - **Overall Ranking AUROC**:
-  - `1st_ensemble`: **`0.7107 ± 0.0226`** (beats `3rd_place` `0.6930 ± 0.0234` in **92.5% of draws**, paired $\Delta = +0.0178$ `[−0.0052, +0.0377]`).
-  - `1st_lgb`: **`0.7090 ± 0.0242`** | `1st_nn`: **`0.6848 ± 0.0214`**.
-- **Genre Fairness**: `1st_ensemble` lifts disadvantaged genre `921` (`13,115` OOS rows) by **`+0.0329`** (`0.6374 -> 0.6695`), though genre `921` still lags dominant `465` (`0.7178`) by `0.0483` AUROC. On low-frequency genre `958`, `1st_nn` (`0.6306`) lags `1st_lgb` (`0.7056`).
-- **Intersectional Gap (Multi − Single)**: Near zero across models (`+0.0040` in `1st_ensemble`, `+0.0054` in `3rd_place`, `-0.0008` in `1st_nn`).
-- **Popularity & Language**: `1st_ensemble` gains slightly more on Head songs (`+0.0215`) than Long-Tail songs (`+0.0161`), and elevates Japanese (`17.0`) by **`+0.0318`** (`0.6811 -> 0.7181`).
+  - `1st_ensemble`: **`0.7104 ± 0.0226`** (beats `3rd_place` `0.6930 ± 0.0234`, paired $\Delta = +0.0174$ `[−0.0066, +0.0395]`).
+  - `1st_lgb`: **`0.7081 ± 0.0241`** | `1st_nn`: **`0.6854 ± 0.0220`**.
+- **Genre Fairness**: `1st_ensemble` lifts disadvantaged genre `921` (`13,115` OOS rows) by **`+0.0315`** (`0.6374 -> 0.6686`), though genre `921` still lags dominant `465` (`0.7181`) by `0.0495` AUROC. On low-frequency genre `958`, `1st_nn` (`0.6164`) lags `1st_lgb` (`0.7049`).
+- **Intersectional Gap (Multi − Single)**: Near zero across models (`+0.0038` in `1st_ensemble`, `+0.0054` in `3rd_place`, `+0.0022` in `1st_nn`).
+- **Popularity & Language**: `1st_ensemble` gains slightly more on Head songs (`+0.0214`) than Long-Tail songs (`+0.0154`), and elevates Japanese (`17.0`) by **`+0.0324`** (`0.6811 -> 0.7160`).
+- **Saved Row-Level Test Predictions**: All `204,457` held-out test rows across the 40 paired draws (including `y_true`, `pred_1st_lgb`, `pred_1st_nn`, `pred_1st_ens`, `pred_3rd`, `genre_ids`, `primary_genre`, `is_multigenre`, `language`, `song_train_count`, `is_head_song`, `source_type`, `weight`) are persisted in [`reports/paired_test_predictions.csv.gz`](reports/paired_test_predictions.csv.gz) (`12.17 MB`, loads in `<0.3s`) for instant downstream fairness analysis without re-training.
 
 Full comparative report: [`reports/first_vs_third_place_fairness_report.md`](reports/first_vs_third_place_fairness_report.md).
 
@@ -159,7 +160,8 @@ RDS_Project/
 │   ├── third_place_bootstrap_fairness_report.md
 │   ├── third_place_bootstrap_fairness_summary.json
 │   ├── first_vs_third_place_fairness_report.md
-│   └── first_vs_third_place_fairness_summary.json
+│   ├── first_vs_third_place_fairness_summary.json
+│   └── paired_test_predictions.csv.gz     # 204,457 row-level paired test predictions (12.17 MB)
 └── src/
     ├── __init__.py
     ├── download_data.py         # Automated Kaggle dataset download & 7z extraction
