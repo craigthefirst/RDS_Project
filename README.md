@@ -155,6 +155,7 @@ Full evidence table: [`reports/semantic_id_mapping.md`](reports/semantic_id_mapp
 RDS_Project/
 ├── .gitignore                   # Ignores large raw/processed CSVs, 7z archives, external/, and .venv
 ├── AGENTS.md                    # Pair-programming and repository workflow rules
+├── PART2.md                     # Part 2 analysis: data collection, feature profiling, and system outputs
 ├── README.md                    # Project documentation & progress tracking
 ├── PACKAGES.md                  # Detailed environment & package requirements guide
 ├── requirements.txt             # Pinned package versions
@@ -211,6 +212,12 @@ RDS_Project/
   - [x] Implemented 1st place LightGBM, PyTorch Embedding + DenseNet NN, and 0.6/0.4 ensemble (`src/models/first_place_pipeline.py`).
   - [x] Executed 40-draw paired user-grouped bootstrap comparison (`src/models/first_place_audit.py`).
   - [x] Generated comparative report (`reports/first_vs_third_place_fairness_report.md`) and notebook (`notebooks/03_first_vs_third_place_fairness.ipynb`).
+- [x] **Part 2 Deliverable: ADS Data Profiling, Feature Statistics & Output Analysis**
+  - [x] Authored comprehensive Part 2 report (`PART2.md`).
+  - [x] Documented KKBox data source, collection timeframe, observation unit, and 30-day repeat-listening target.
+  - [x] Formatted tabular feature profiles across all 5 tables (`train.csv`, `test.csv`, `songs.csv`, `members.csv`, `song_extra_info.csv`) including nulls, sentinels, and value distributions.
+  - [x] Computed pairwise Pearson correlations and Cramér's V associations with target, identifying playback context and temporal drift.
+  - [x] Analyzed continuous probability system outputs ($\hat{p} \in [0, 1]$), empirical distributions, ensembling effects, and ranking vs. thresholded interpretations.
 - [ ] **Section 4: Fairness Parity Metrics & Mitigation Interventions**
   - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
