@@ -132,9 +132,20 @@ We ran a **40-draw paired user-grouped bootstrap audit** (`~20,000` train rows/d
 - **Genre Fairness**: `1st_ensemble` lifts disadvantaged genre `921` (`13,115` OOS rows) by **`+0.0315`** (`0.6374 -> 0.6686`), though genre `921` still lags dominant `465` (`0.7181`) by `0.0495` AUROC. On low-frequency genre `958`, `1st_nn` (`0.6164`) lags `1st_lgb` (`0.7049`).
 - **Intersectional Gap (Multi − Single)**: Near zero across models (`+0.0038` in `1st_ensemble`, `+0.0054` in `3rd_place`, `+0.0022` in `1st_nn`).
 - **Popularity & Language**: `1st_ensemble` gains slightly more on Head songs (`+0.0214`) than Long-Tail songs (`+0.0154`), and elevates Japanese (`17.0`) by **`+0.0324`** (`0.6811 -> 0.7160`).
-- **Saved Row-Level Test Predictions**: All `204,457` held-out test rows across the 40 paired draws (including `y_true`, `pred_1st_lgb`, `pred_1st_nn`, `pred_1st_ens`, `pred_3rd`, `genre_ids`, `primary_genre`, `is_multigenre`, `language`, `song_train_count`, `is_head_song`, `source_type`, `weight`) are persisted in [`reports/paired_test_predictions.csv.gz`](reports/paired_test_predictions.csv.gz) (`12.17 MB`, loads in `<0.3s`) for instant downstream fairness analysis without re-training.
+- **Saved Row-Level Test Predictions**: All `204,457` held-out test rows across the 40 paired draws (including `y_true`, `pred_1st_lgb`, `pred_1st_nn`, `pred_1st_ens`, `pred_3rd`, `genre_ids`, `primary_genre`, `is_multigenre`, `language`, `language_name`, `primary_genre_name`, `genre_names`, `song_train_count`, `is_head_song`, `source_type`, `weight`) are persisted in [`reports/paired_test_predictions.csv.gz`](reports/paired_test_predictions.csv.gz) (`12.62 MB`, loads in `<0.3s`) for instant downstream fairness analysis without re-training.
 
 Full comparative report: [`reports/first_vs_third_place_fairness_report.md`](reports/first_vs_third_place_fairness_report.md).
+
+---
+
+## 🏷️ Semantic Recovery of Genre & Language IDs
+
+Because KKBox anonymized `language` and `genre_ids`, [`src/semantics.py`](src/semantics.py) empirically recovers human-readable labels using ISRC country codes (`song_extra_info.csv`), Unicode title script distributions, and artist rosters (`songs.csv`):
+
+- **Languages**: `3.0` → **Mandarin**, `52.0` → **English**, `31.0` → **Korean**, `17.0` → **Japanese**, `10.0` → **Taiwanese Hokkien** (`TW` ISRCs, Jody Jiang), `24.0` → **Cantonese** (`HK` ISRCs, Eason Chan / Beyond), `-1.0` → **Instrumental / Unspecified**, `59.0` → **SEA Regional Chinese**, `45.0` → **Thai**.
+- **Key Genres**: `465` → **Pop**, `458` → **Mandopop**, `921` → **Soundtrack / OST** (`Various Artists` compilations — explaining why `921` consistently lags in artist-driven collaborative filtering), `1609` → **Electronic / Dance**, `444` → **K-Pop**, `1259` → **Hip-Hop / Rap**, `2022` → **Rock**, `359` → **Alternative / Indie**, `139` → **R&B / Soul**, `2122` → **Jazz / Easy Listening**, `786` → **New Age / Instrumental**, `958` → **Classical**, `437` → **J-Pop**, `451` → **Cantopop**, `2157` → **Taiwanese Hokkien Pop**, `1011` → **Country**.
+
+Full evidence table: [`reports/semantic_id_mapping.md`](reports/semantic_id_mapping.md).
 
 ---
 
@@ -161,12 +172,15 @@ RDS_Project/
 │   ├── third_place_bootstrap_fairness_summary.json
 │   ├── first_vs_third_place_fairness_report.md
 │   ├── first_vs_third_place_fairness_summary.json
-│   └── paired_test_predictions.csv.gz     # 204,457 row-level paired test predictions (12.17 MB)
+│   ├── paired_test_predictions.csv.gz     # 204,457 row-level paired test predictions (12.62 MB)
+│   ├── semantic_id_mapping.md             # Empirical semantic labels for genre & language IDs
+│   └── semantic_id_mapping.json           # Structured semantic evidence (ISRCs, artists, scripts)
 └── src/
     ├── __init__.py
     ├── download_data.py         # Automated Kaggle dataset download & 7z extraction
     ├── data_loader.py           # Optimized pandas loaders, ISRC & multi-genre parsers
     ├── explore_data.py          # Preliminary data exploration pipeline
+    ├── semantics.py             # Genre & language ID semantic decoder and evidence builder
     └── models/
         ├── __init__.py
         ├── first_place_pipeline.py # 1st place SVD, ISRC, sequence features, LGB & PyTorch NN

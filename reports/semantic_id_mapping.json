@@ -1,0 +1,652 @@
+{
+  "languages": [
+    {
+      "code": "3.0",
+      "semantic_label": "Mandarin",
+      "catalog_songs": 106295,
+      "oos_plays": 110945,
+      "top_isrc_countries": {
+        "TW": 53141,
+        "HK": 11802,
+        "CN": 4358
+      },
+      "scripts": {
+        "latin_pct": 50.8,
+        "cjk_pct": 49.2,
+        "kana_pct": 0.0,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "周杰倫 (Jay Chou)",
+        "五月天 (Mayday)",
+        "田馥甄 (Hebe)",
+        "Various Artists"
+      ]
+    },
+    {
+      "code": "52.0",
+      "semantic_label": "English",
+      "catalog_songs": 1336694,
+      "oos_plays": 50317,
+      "top_isrc_countries": {
+        "US": 479179,
+        "GB": 212426,
+        "DE": 133536
+      },
+      "scripts": {
+        "latin_pct": 98.1,
+        "cjk_pct": 1.9,
+        "kana_pct": 0.0,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "Various Artists",
+        "Ed Sheeran",
+        "Maroon 5",
+        "The Chainsmokers"
+      ]
+    },
+    {
+      "code": "31.0",
+      "semantic_label": "Korean",
+      "catalog_songs": 39201,
+      "oos_plays": 20063,
+      "top_isrc_countries": {
+        "KR": 28714,
+        "GB": 2483,
+        "TW": 1594
+      },
+      "scripts": {
+        "latin_pct": 94.8,
+        "cjk_pct": 4.2,
+        "kana_pct": 0.0,
+        "hangul_pct": 1.1
+      },
+      "top_artists": [
+        "Various Artists",
+        "BIGBANG",
+        "BANGTAN BOYS",
+        "TWICE"
+      ]
+    },
+    {
+      "code": "-1.0",
+      "semantic_label": "Instrumental / Unspecified",
+      "catalog_songs": 639467,
+      "oos_plays": 8739,
+      "top_isrc_countries": {
+        "US": 169941,
+        "GB": 95450,
+        "DE": 60297
+      },
+      "scripts": {
+        "latin_pct": 82.2,
+        "cjk_pct": 16.6,
+        "kana_pct": 1.2,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "Various Artists",
+        "David Guetta",
+        "Yiruma",
+        "Kevin Kern"
+      ]
+    },
+    {
+      "code": "17.0",
+      "semantic_label": "Japanese",
+      "catalog_songs": 92518,
+      "oos_plays": 6694,
+      "top_isrc_countries": {
+        "JP": 79068,
+        "TC": 8253,
+        "HK": 605
+      },
+      "scripts": {
+        "latin_pct": 77.5,
+        "cjk_pct": 16.1,
+        "kana_pct": 6.4,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "Hoshino Gen (星野源)",
+        "RADWIMPS",
+        "ONE OK ROCK",
+        "ジブリサウンドトラック"
+      ]
+    },
+    {
+      "code": "10.0",
+      "semantic_label": "Taiwanese Hokkien",
+      "catalog_songs": 15482,
+      "oos_plays": 5334,
+      "top_isrc_countries": {
+        "TW": 6285,
+        "MT": 47,
+        "TM": 38
+      },
+      "scripts": {
+        "latin_pct": 19.2,
+        "cjk_pct": 80.8,
+        "kana_pct": 0.0,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "江蕙 (Jody Jiang)",
+        "翁立友",
+        "詹雅雯",
+        "蕭煌奇 (Ricky Hsiao)"
+      ]
+    },
+    {
+      "code": "24.0",
+      "semantic_label": "Cantonese",
+      "catalog_songs": 41744,
+      "oos_plays": 2143,
+      "top_isrc_countries": {
+        "HK": 38316,
+        "TW": 819,
+        "MY": 211
+      },
+      "scripts": {
+        "latin_pct": 31.8,
+        "cjk_pct": 68.2,
+        "kana_pct": 0.0,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "陳奕迅 (Eason Chan)",
+        "Beyond",
+        "張學友 (Jacky Cheung)",
+        "G.E.M.鄧紫棋"
+      ]
+    },
+    {
+      "code": "59.0",
+      "semantic_label": "SEA Regional Chinese",
+      "catalog_songs": 8098,
+      "oos_plays": 164,
+      "top_isrc_countries": {
+        "MY": 6216,
+        "ID": 1644,
+        "FR": 90
+      },
+      "scripts": {
+        "latin_pct": 33.2,
+        "cjk_pct": 66.8,
+        "kana_pct": 0.0,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "林淑容",
+        "風格童星组合",
+        "顏秋霞| 曹堅明| 張疊文",
+        "風格童星組合"
+      ]
+    },
+    {
+      "code": "45.0",
+      "semantic_label": "Thai",
+      "catalog_songs": 14435,
+      "oos_plays": 55,
+      "top_isrc_countries": {
+        "TH": 14357,
+        "FR": 26,
+        "JP": 13
+      },
+      "scripts": {
+        "latin_pct": 100.0,
+        "cjk_pct": 0.0,
+        "kana_pct": 0.0,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "รวมศิลปิน",
+        "ชิน ชินวุฒ (Chin Chinawut)",
+        "ทเวนตี้ ไฟร์ เอาเออะ (25 hours)",
+        "Inspirative"
+      ]
+    },
+    {
+      "code": "38.0",
+      "semantic_label": "Hindi / Indian",
+      "catalog_songs": 2385,
+      "oos_plays": 1,
+      "top_isrc_countries": {
+        "IN": 1800,
+        "US": 227,
+        "GB": 218
+      },
+      "scripts": {
+        "latin_pct": 100.0,
+        "cjk_pct": 0.0,
+        "kana_pct": 0.0,
+        "hangul_pct": 0.0
+      },
+      "top_artists": [
+        "The Cast of 'We Will Rock You'"
+      ]
+    }
+  ],
+  "genres": [
+    {
+      "genre_id": "465",
+      "semantic_label": "Pop",
+      "oos_plays": 100759,
+      "unique_active_songs": 25243,
+      "top_languages": {
+        "Mandarin (3.0)": 65056,
+        "English (52.0)": 21704
+      },
+      "top_isrc_countries": {
+        "TW": 55257,
+        "US": 12506,
+        "GB": 5853
+      },
+      "top_artists": [
+        "五月天 (Mayday)",
+        "林俊傑 (JJ Lin)",
+        "Various Artists",
+        "玖壹壹"
+      ]
+    },
+    {
+      "genre_id": "458",
+      "semantic_label": "Mandopop",
+      "oos_plays": 37642,
+      "unique_active_songs": 3285,
+      "top_languages": {
+        "Mandarin (3.0)": 37291,
+        "Taiwanese Hokkien (10.0)": 173
+      },
+      "top_isrc_countries": {
+        "TW": 32367,
+        "HK": 1720,
+        "CN": 1377
+      },
+      "top_artists": [
+        "周杰倫 (Jay Chou)",
+        "田馥甄 (Hebe)",
+        "Eric 周興哲",
+        "aMEI (張惠妹)"
+      ]
+    },
+    {
+      "genre_id": "921",
+      "semantic_label": "Soundtrack / OST",
+      "oos_plays": 13361,
+      "unique_active_songs": 2605,
+      "top_languages": {
+        "Korean (31.0)": 5618,
+        "Mandarin (3.0)": 3731
+      },
+      "top_isrc_countries": {
+        "TW": 6606,
+        "US": 3365,
+        "KR": 1377
+      },
+      "top_artists": [
+        "Various Artists",
+        "Soyou",
+        "蕭敬騰 (Jam Hsiao)",
+        "Crush"
+      ]
+    },
+    {
+      "genre_id": "1609",
+      "semantic_label": "Electronic / Dance",
+      "oos_plays": 10307,
+      "unique_active_songs": 2909,
+      "top_languages": {
+        "English (52.0)": 8112,
+        "Instrumental / Unspecified (-1.0)": 1527
+      },
+      "top_isrc_countries": {
+        "US": 2976,
+        "GB": 2355,
+        "NL": 684
+      },
+      "top_artists": [
+        "The Chainsmokers",
+        "Alan Walker",
+        "Calvin Harris",
+        "Tiësto"
+      ]
+    },
+    {
+      "genre_id": "444",
+      "semantic_label": "K-Pop",
+      "oos_plays": 8366,
+      "unique_active_songs": 1685,
+      "top_languages": {
+        "Korean (31.0)": 8276,
+        "English (52.0)": 75
+      },
+      "top_isrc_countries": {
+        "KR": 6221,
+        "US": 927,
+        "TW": 698
+      },
+      "top_artists": [
+        "BIGBANG",
+        "BANGTAN BOYS",
+        "TWICE",
+        "AOA"
+      ]
+    },
+    {
+      "genre_id": "1259",
+      "semantic_label": "Hip-Hop / Rap",
+      "oos_plays": 7645,
+      "unique_active_songs": 1849,
+      "top_languages": {
+        "English (52.0)": 4214,
+        "Mandarin (3.0)": 2198
+      },
+      "top_isrc_countries": {
+        "US": 3319,
+        "TW": 1276,
+        "KR": 632
+      },
+      "top_artists": [
+        "玖壹壹",
+        "BIGBANG",
+        "頑童MJ116",
+        "Flo Rida"
+      ]
+    },
+    {
+      "genre_id": "2022",
+      "semantic_label": "Rock",
+      "oos_plays": 5408,
+      "unique_active_songs": 2231,
+      "top_languages": {
+        "English (52.0)": 3337,
+        "Japanese (17.0)": 1051
+      },
+      "top_isrc_countries": {
+        "US": 2618,
+        "JP": 1065,
+        "TW": 701
+      },
+      "top_artists": [
+        "ONE OK ROCK",
+        "RADWIMPS",
+        "John Mayer",
+        "棉花糖 (katncandix2)"
+      ]
+    },
+    {
+      "genre_id": "unknown",
+      "semantic_label": "Unknown / Unassigned",
+      "oos_plays": 3643,
+      "unique_active_songs": 778,
+      "top_languages": {
+        "Mandarin (3.0)": 2828,
+        "English (52.0)": 301
+      },
+      "top_isrc_countries": {
+        "TW": 2374,
+        "HK": 338,
+        "CN": 229
+      },
+      "top_artists": [
+        "八三夭 (The Last Day of Summer 831)",
+        "G.E.M.鄧紫棋",
+        "郭靜 (Claire Kuo)",
+        "Various Artists"
+      ]
+    },
+    {
+      "genre_id": "359",
+      "semantic_label": "Alternative / Indie",
+      "oos_plays": 3561,
+      "unique_active_songs": 1184,
+      "top_languages": {
+        "English (52.0)": 3504,
+        "Instrumental / Unspecified (-1.0)": 37
+      },
+      "top_isrc_countries": {
+        "US": 1868,
+        "GB": 1094,
+        "UK": 331
+      },
+      "top_artists": [
+        "The xx",
+        "Coldplay",
+        "Halsey",
+        "twenty one pilots"
+      ]
+    },
+    {
+      "genre_id": "139",
+      "semantic_label": "R&B / Soul",
+      "oos_plays": 2616,
+      "unique_active_songs": 997,
+      "top_languages": {
+        "English (52.0)": 2159,
+        "Korean (31.0)": 178
+      },
+      "top_isrc_countries": {
+        "US": 2070,
+        "JP": 205,
+        "KR": 144
+      },
+      "top_artists": [
+        "The Weeknd",
+        "José James",
+        "Usher",
+        "Kehlani"
+      ]
+    },
+    {
+      "genre_id": "2122",
+      "semantic_label": "Jazz / Easy Listening",
+      "oos_plays": 2366,
+      "unique_active_songs": 1408,
+      "top_languages": {
+        "English (52.0)": 1200,
+        "Instrumental / Unspecified (-1.0)": 927
+      },
+      "top_isrc_countries": {
+        "US": 831,
+        "JP": 371,
+        "CN": 130
+      },
+      "top_artists": [
+        "Lisa Ono (小野リサ)",
+        "証聲音樂圖書館 ECHO MUSIC",
+        "詹小櫟",
+        "Kenny G"
+      ]
+    },
+    {
+      "genre_id": "786",
+      "semantic_label": "New Age / Instrumental",
+      "oos_plays": 1963,
+      "unique_active_songs": 1324,
+      "top_languages": {
+        "Instrumental / Unspecified (-1.0)": 1747,
+        "Korean (31.0)": 88
+      },
+      "top_isrc_countries": {
+        "TW": 527,
+        "US": 82,
+        "JP": 62
+      },
+      "top_artists": [
+        "宮崎駿映畫名曲集",
+        "Yiruma",
+        "Dreaming",
+        "噓，龍貓睡著了"
+      ]
+    },
+    {
+      "genre_id": "958",
+      "semantic_label": "Classical",
+      "oos_plays": 1855,
+      "unique_active_songs": 1431,
+      "top_languages": {
+        "Instrumental / Unspecified (-1.0)": 1657,
+        "English (52.0)": 196
+      },
+      "top_isrc_countries": {
+        "GB": 600,
+        "US": 404,
+        "DE": 187
+      },
+      "top_artists": [
+        "Johann Sebastian Bach",
+        "Various Artists",
+        "寶寶睡眠音樂",
+        "Yo-Yo Ma"
+      ]
+    },
+    {
+      "genre_id": "437",
+      "semantic_label": "J-Pop",
+      "oos_plays": 1777,
+      "unique_active_songs": 767,
+      "top_languages": {
+        "Japanese (17.0)": 1728,
+        "English (52.0)": 38
+      },
+      "top_isrc_countries": {
+        "JP": 1671,
+        "TC": 79,
+        "US": 10
+      },
+      "top_artists": [
+        "Hoshino Gen (星野源)",
+        "Aimer",
+        "Lisa Ono (小野リサ)",
+        "PIKOTARO (ピコ太郎)"
+      ]
+    },
+    {
+      "genre_id": "451",
+      "semantic_label": "Cantopop",
+      "oos_plays": 1549,
+      "unique_active_songs": 474,
+      "top_languages": {
+        "Mandarin (3.0)": 841,
+        "Cantonese (24.0)": 669
+      },
+      "top_isrc_countries": {
+        "HK": 1370,
+        "TW": 164,
+        "US": 15
+      },
+      "top_artists": [
+        "陳奕迅 (Eason Chan)",
+        "張學友 (Jacky Cheung)",
+        "王菲 (Faye Wong)",
+        "Beyond"
+      ]
+    },
+    {
+      "genre_id": "1616",
+      "semantic_label": "Dance-Pop / Tropical House",
+      "oos_plays": 1148,
+      "unique_active_songs": 190,
+      "top_languages": {
+        "English (52.0)": 1073,
+        "Instrumental / Unspecified (-1.0)": 75
+      },
+      "top_isrc_countries": {
+        "NO": 431,
+        "SE": 264,
+        "NL": 250
+      },
+      "top_artists": [
+        "Alan Walker",
+        "Martin Garrix| Dua Lipa",
+        "Kygo",
+        "Martin Garrix| Bebe Rexha"
+      ]
+    },
+    {
+      "genre_id": "2157",
+      "semantic_label": "Taiwanese Hokkien Pop",
+      "oos_plays": 1030,
+      "unique_active_songs": 271,
+      "top_languages": {
+        "Taiwanese Hokkien (10.0)": 995,
+        "Mandarin (3.0)": 34
+      },
+      "top_isrc_countries": {
+        "TW": 1007,
+        "MY": 1
+      },
+      "top_artists": [
+        "喬幼",
+        "黃妃",
+        "賴銘偉",
+        "李千娜 (Nana Lee)"
+      ]
+    },
+    {
+      "genre_id": "1011",
+      "semantic_label": "Country",
+      "oos_plays": 924,
+      "unique_active_songs": 251,
+      "top_languages": {
+        "English (52.0)": 917,
+        "Korean (31.0)": 7
+      },
+      "top_isrc_countries": {
+        "US": 834,
+        "GB": 46,
+        "QM": 37
+      },
+      "top_artists": [
+        "Taylor Swift",
+        "Lady Antebellum",
+        "Blake Shelton",
+        "Thomas Rhett"
+      ]
+    },
+    {
+      "genre_id": "109",
+      "semantic_label": "Urban / Contemporary R&B",
+      "oos_plays": 890,
+      "unique_active_songs": 354,
+      "top_languages": {
+        "English (52.0)": 531,
+        "Japanese (17.0)": 152
+      },
+      "top_isrc_countries": {
+        "US": 467,
+        "JP": 198,
+        "KR": 100
+      },
+      "top_artists": [
+        "Usher",
+        "MISIA",
+        "吳亦凡 (Kris Wu)",
+        "Che'Nelle"
+      ]
+    },
+    {
+      "genre_id": "947",
+      "semantic_label": "Piano / Ambient",
+      "oos_plays": 867,
+      "unique_active_songs": 628,
+      "top_languages": {
+        "Instrumental / Unspecified (-1.0)": 781,
+        "English (52.0)": 56
+      },
+      "top_isrc_countries": {
+        "TW": 196,
+        "JP": 51,
+        "KR": 43
+      },
+      "top_artists": [
+        "噓，龍貓睡著了",
+        "証聲音樂圖書館 ECHO MUSIC",
+        "李欣芸 (CinCin Lee)",
+        "Dreaming"
+      ]
+    }
+  ]
+}

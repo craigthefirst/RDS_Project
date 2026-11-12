@@ -24,6 +24,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.data_loader import load_table, parse_genre_multi_labels
+from src.semantics import annotate_predictions_with_semantics
 from src.models.bootstrap_audit import (
     REPORTS_DIR,
     _to_clean_str_array,
@@ -458,7 +459,7 @@ def run_paired_first_vs_third_audit(
     print(f"Comparative JSON summary saved to {json_path} (total elapsed: {time.time() - t_start:.1f}s)")
 
     if save_predictions and row_pred_parts:
-        preds_df = pd.concat(row_pred_parts, axis=0, ignore_index=True)
+        preds_df = annotate_predictions_with_semantics(pd.concat(row_pred_parts, axis=0, ignore_index=True))
         preds_path = REPORTS_DIR / "paired_test_predictions.csv.gz"
         preds_df.to_csv(preds_path, index=False, compression="gzip")
         size_mb = preds_path.stat().st_size / (1024 * 1024)
