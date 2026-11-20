@@ -202,7 +202,7 @@ RDS_Project/
   - [x] Optimized data loader module created with docstrings.
   - [x] Multi-genre and ISRC parser implemented for intersectional fairness.
   - [x] Preliminary data exploration pipeline executed and report generated.
-  - [x] Interactive exploration notebook created (`notebooks/01_preliminary_exploration.ipynb`).
+  - [x] Interactive exploration notebook created (`notebooks/01_preliminary_exploration.ipynb`) with correlation matrices and semantic language/genre distributions.
 - [x] **Section 2: Auditing 3rd Place Recommender Solution**
   - [x] Analyzed 3rd place solution repository ([VasiliyRubtsov/wsdm_music_recommendations](https://github.com/VasiliyRubtsov/wsdm_music_recommendations)).
   - [x] Implemented non-parametric bootstrap evaluation framework (`src/models/bootstrap_audit.py`).
