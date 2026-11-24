@@ -4,7 +4,10 @@ __pycache__/
 *$py.class
 
 # Data directories and archives
-data/
+data/*
+!data/processed/
+data/processed/*
+!data/processed/train_sample_100k.csv.gz
 *.7z
 *.zip
 *.tar.gz
