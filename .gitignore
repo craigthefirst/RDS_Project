@@ -8,6 +8,8 @@ data/*
 !data/processed/
 data/processed/*
 !data/processed/train_sample_100k.csv.gz
+!data/processed/bootstrap_test_set/
+!data/processed/bootstrap_test_set/**
 *.7z
 *.zip
 *.tar.gz

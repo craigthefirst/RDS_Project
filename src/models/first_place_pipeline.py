@@ -848,7 +848,8 @@ def train_and_predict_first_place_nn(
     batch_size: int = 512,
     lr: float = 1.5e-3,
     random_state: int = 42,
-) -> np.ndarray:
+    return_model: bool = False,
+) -> np.ndarray | tuple[np.ndarray, dict[str, Any]]:
     """Train the PyTorch 1st-place embedding neural network and return validation probabilities.
 
     Args:
@@ -861,12 +862,16 @@ def train_and_predict_first_place_nn(
         batch_size (int, optional): Mini-batch size. Defaults to 512.
         lr (float, optional): Learning rate. Defaults to 1.5e-3.
         random_state (int, optional): Random seed. Defaults to 42.
+        return_model (bool, optional): If True, also return a checkpoint dict containing
+            `model_state`, `scaler`, `vocab_sizes`, `num_cont_features`, and `cont_cols`.
+            Defaults to False.
 
     Returns:
-        np.ndarray: Predicted probabilities on `X_val`.
+        np.ndarray | tuple[np.ndarray, dict[str, Any]]: Predicted probabilities on `X_val`,
+            or `(probs, checkpoint_dict)` when `return_model=True`.
     """
     torch.manual_seed(random_state)
-    cat_tr, gen_tr, cont_tr, scaler, _ = _prepare_nn_tensors(X_train, fit_scaler=True)
+    cat_tr, gen_tr, cont_tr, scaler, cont_cols = _prepare_nn_tensors(X_train, fit_scaler=True)
     cat_va, gen_va, cont_va, _, _ = _prepare_nn_tensors(
         X_val, scaler=scaler, fit_scaler=False
     )
@@ -906,4 +911,13 @@ def train_and_predict_first_place_nn(
         val_logits = model(cat_va, gen_va, cont_va)
         probs = torch.sigmoid(val_logits).cpu().numpy()
 
+    if return_model:
+        checkpoint = {
+            "model_state": model.state_dict(),
+            "scaler": scaler,
+            "vocab_sizes": vocab_sizes,
+            "num_cont_features": int(cont_tr.shape[1]),
+            "cont_cols": cont_cols,
+        }
+        return probs, checkpoint
     return probs

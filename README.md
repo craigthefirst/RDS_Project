@@ -162,12 +162,14 @@ RDS_Project/
 ├── data/
 │   ├── raw/                     # Downloaded .7z Kaggle archives (gitignored)
 │   ├── extracted/               # Extracted CSV files (gitignored)
-│   └── processed/               # Stratified samples for rapid experimentation (gitignored)
+│   └── processed/               # Stratified 100k sample + 40 saved bootstrap test feature splits (`bootstrap_test_set/`)
+├── models/
+│   └── bootstrap_draws/         # Saved 40-draw weights (`lgb_1st.joblib`, `nn_1st.pt`, `lgb_3rd.joblib`)
 ├── notebooks/
 │   ├── 01_preliminary_exploration.ipynb    # Interactive exploratory analysis notebook
 │   ├── 02_third_place_bootstrap_audit.ipynb # 3rd place bootstrap fairness audit notebook
 │   ├── 03_first_vs_third_place_fairness.ipynb # 1st vs. 3rd place comparative audit notebook
-│   └── 04_shap_language_genre_explanations.ipynb # Executed TreeSHAP language & genre attribution report
+│   └── 04_shap_language_genre_explanations.ipynb # Executed bootstrap TreeSHAP language & genre attribution report
 ├── reports/
 │   ├── preliminary_exploration_report.md
 │   ├── preliminary_exploration_summary.json
@@ -176,7 +178,8 @@ RDS_Project/
 │   ├── first_vs_third_place_fairness_report.md
 │   ├── first_vs_third_place_fairness_summary.json
 │   ├── paired_test_predictions.csv.gz     # 204,457 row-level paired test predictions (12.62 MB)
-│   ├── shap_test_explainability_summary.json # Aggregated TreeSHAP language & genre sums (100k test rows)
+│   ├── shap_test_explainability_summary.json      # Unlabeled test.csv TreeSHAP sums (100k rows)
+│   ├── shap_bootstrap_explainability_summary.json # 40-draw AUROC-aligned TreeSHAP + 95% CIs (204,457 rows)
 │   ├── semantic_id_mapping.md             # Empirical semantic labels for genre & language IDs
 │   └── semantic_id_mapping.json           # Structured semantic evidence (ISRCs, artists, scripts)
 └── src/
@@ -222,9 +225,10 @@ RDS_Project/
   - [x] Computed pairwise Pearson correlations and Cramér's V associations with target, identifying playback context and temporal drift.
   - [x] Analyzed continuous probability system outputs ($\hat{p} \in [0, 1]$), empirical distributions, ensembling effects, and ranking vs. thresholded interpretations.
 - [x] **Section 4A: Local Shapley (TreeSHAP) Explainability for Language & Genre**
-  - [x] Implemented exact TreeSHAP explainability pipeline (`src/models/shap_explainability.py`) across `100,000` test-set listenings for `1st_lgb` and `3rd_place`.
-  - [x] Verified exact Shapley additivity (`max_additivity_error <= 1.33e-14`) and decomposed direct categorical splits vs. historical affinity/count signals.
-  - [x] Reported summed & per-listening SHAP results with semantic labels and multi-genre slot breakdowns in executed notebook [`notebooks/04_shap_language_genre_explanations.ipynb`](notebooks/04_shap_language_genre_explanations.ipynb).
+  - [x] Implemented exact TreeSHAP explainability pipeline (`src/models/shap_explainability.py`) across both unlabeled `test.csv` (`100k` rows) and the exact **40-draw user-grouped AUROC bootstrap** (`seed=42`, `204,457` OOS rows).
+  - [x] Persisted all 40 bootstrap draws' model weights (`models/bootstrap_draws/round_01..40/` for `1st_lgb`, `1st_nn`, `3rd_place`) and featurized test sets (`data/processed/bootstrap_test_set/round_01..40/`) to eliminate cold-start retraining.
+  - [x] Verified exact Shapley additivity (`max_additivity_error <= 2.93e-14`), checkpoint reload parity (`<= 5.9e-8`), and 95% bootstrap confidence intervals across semantic languages and genres.
+  - [x] Reported summed/mean SHAP results, multi-genre slot breakdowns, and AUROC alignment in executed notebook [`notebooks/04_shap_language_genre_explanations.ipynb`](notebooks/04_shap_language_genre_explanations.ipynb).
 - [ ] **Section 4B: Fairness Parity Metrics & Mitigation Interventions**
   - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
