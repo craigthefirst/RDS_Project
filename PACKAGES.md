@@ -40,6 +40,7 @@ pip install -r requirements.txt
 | **`matplotlib`** | `3.11.2` | Base plotting library for charts, distributions, and fairness comparisons. |
 | **`seaborn`** | `0.13.2` | Statistical data visualizations (genre heatmaps, target distributions). |
 | **`ipykernel`** | `7.4.0` | Jupyter notebook kernel support for interactive preliminary data exploration. |
+| **`shap`** | `0.54.1` | Exact TreeSHAP local feature attributions for genre & language explainability. |
 
 ---
 
@@ -61,5 +62,6 @@ torch>=2.15.0
 matplotlib==3.11.2
 seaborn==0.13.2
 ipykernel==7.4.0
+shap==0.54.1
 ```
 

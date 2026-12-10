@@ -1,0 +1,1393 @@
+{
+  "metadata": {
+    "train_rows": 368871,
+    "test_rows_explained": 100000,
+    "train_stride": 20,
+    "test_user_overlap_pct": 91.52,
+    "test_song_overlap_pct": 75.57,
+    "elapsed_seconds": 254.5
+  },
+  "models": {
+    "1st_lgb": {
+      "expected_value_log_odds": 0.020686,
+      "mean_pred_prob": 0.394766,
+      "max_additivity_error": 1.021405182655144e-14,
+      "feature_groups": {
+        "lang_direct": [
+          "language_clean"
+        ],
+        "lang_history": [
+          "msno_language_clean_prob"
+        ],
+        "lang_all": [
+          "language_clean",
+          "msno_language_clean_prob"
+        ],
+        "genre_direct": [
+          "first_genre_id",
+          "second_genre_id",
+          "third_genre_id"
+        ],
+        "genre_history": [
+          "genre_id_cnt",
+          "genre_rec_cnt",
+          "msno_first_genre_id_prob"
+        ],
+        "genre_all": [
+          "first_genre_id",
+          "second_genre_id",
+          "third_genre_id",
+          "genre_id_cnt",
+          "genre_rec_cnt",
+          "msno_first_genre_id_prob"
+        ]
+      },
+      "language_shap": [
+        {
+          "semantic_label": "Mandarin (3.0)",
+          "n_listenings": 51227,
+          "sum_signed_shap": 598.703225,
+          "sum_abs_shap": 2875.682404,
+          "mean_signed_shap": 0.011687,
+          "mean_abs_shap": 0.056136,
+          "mean_pred_prob": 0.421339,
+          "sum_direct_signed": -174.611664,
+          "sum_direct_abs": 176.045009,
+          "mean_direct_signed": -0.003409,
+          "sum_history_signed": 773.314889,
+          "sum_history_abs": 2999.077783,
+          "mean_history_signed": 0.015096,
+          "share_pct": 51.227
+        },
+        {
+          "semantic_label": "English (52.0)",
+          "n_listenings": 27853,
+          "sum_signed_shap": -860.508214,
+          "sum_abs_shap": 1786.619968,
+          "mean_signed_shap": -0.030895,
+          "mean_abs_shap": 0.064145,
+          "mean_pred_prob": 0.370422,
+          "sum_direct_signed": -101.750128,
+          "sum_direct_abs": 101.946685,
+          "mean_direct_signed": -0.003653,
+          "sum_history_signed": -758.758086,
+          "sum_history_abs": 1796.049711,
+          "mean_history_signed": -0.027242,
+          "share_pct": 27.853
+        },
+        {
+          "semantic_label": "Korean (31.0)",
+          "n_listenings": 9299,
+          "sum_signed_shap": -600.729386,
+          "sum_abs_shap": 991.487123,
+          "mean_signed_shap": -0.064602,
+          "mean_abs_shap": 0.106623,
+          "mean_pred_prob": 0.399537,
+          "sum_direct_signed": 218.497054,
+          "sum_direct_abs": 219.211476,
+          "mean_direct_signed": 0.023497,
+          "sum_history_signed": -819.22644,
+          "sum_history_abs": 1014.149547,
+          "mean_history_signed": -0.088098,
+          "share_pct": 9.299
+        },
+        {
+          "semantic_label": "Instrumental / Unspecified (-1.0)",
+          "n_listenings": 4680,
+          "sum_signed_shap": -388.502014,
+          "sum_abs_shap": 505.283267,
+          "mean_signed_shap": -0.083013,
+          "mean_abs_shap": 0.107967,
+          "mean_pred_prob": 0.323129,
+          "sum_direct_signed": 90.935078,
+          "sum_direct_abs": 91.17958,
+          "mean_direct_signed": 0.019431,
+          "sum_history_signed": -479.437093,
+          "sum_history_abs": 532.131696,
+          "mean_history_signed": -0.102444,
+          "share_pct": 4.68
+        },
+        {
+          "semantic_label": "Japanese (17.0)",
+          "n_listenings": 3228,
+          "sum_signed_shap": -357.477219,
+          "sum_abs_shap": 388.774359,
+          "mean_signed_shap": -0.110743,
+          "mean_abs_shap": 0.120438,
+          "mean_pred_prob": 0.322865,
+          "sum_direct_signed": -7.163669,
+          "sum_direct_abs": 7.45516,
+          "mean_direct_signed": -0.002219,
+          "sum_history_signed": -350.313549,
+          "sum_history_abs": 384.753232,
+          "mean_history_signed": -0.108523,
+          "share_pct": 3.228
+        },
+        {
+          "semantic_label": "Taiwanese Hokkien (10.0)",
+          "n_listenings": 2328,
+          "sum_signed_shap": -199.729675,
+          "sum_abs_shap": 269.644568,
+          "mean_signed_shap": -0.085795,
+          "mean_abs_shap": 0.115827,
+          "mean_pred_prob": 0.360145,
+          "sum_direct_signed": 44.640398,
+          "sum_direct_abs": 45.184371,
+          "mean_direct_signed": 0.019175,
+          "sum_history_signed": -244.370073,
+          "sum_history_abs": 281.891738,
+          "mean_history_signed": -0.10497,
+          "share_pct": 2.328
+        },
+        {
+          "semantic_label": "Cantonese (24.0)",
+          "n_listenings": 1305,
+          "sum_signed_shap": -159.501951,
+          "sum_abs_shap": 166.794967,
+          "mean_signed_shap": -0.122224,
+          "mean_abs_shap": 0.127812,
+          "mean_pred_prob": 0.335663,
+          "sum_direct_signed": 13.594071,
+          "sum_direct_abs": 13.638555,
+          "mean_direct_signed": 0.010417,
+          "sum_history_signed": -173.096021,
+          "sum_history_abs": 176.807645,
+          "mean_history_signed": -0.132641,
+          "share_pct": 1.305
+        },
+        {
+          "semantic_label": "SEA Regional Chinese (59.0)",
+          "n_listenings": 45,
+          "sum_signed_shap": -4.986798,
+          "sum_abs_shap": 5.518305,
+          "mean_signed_shap": -0.110818,
+          "mean_abs_shap": 0.122629,
+          "mean_pred_prob": 0.378809,
+          "sum_direct_signed": 0.693889,
+          "sum_direct_abs": 0.693889,
+          "mean_direct_signed": 0.01542,
+          "sum_history_signed": -5.680688,
+          "sum_history_abs": 6.000003,
+          "mean_history_signed": -0.126238,
+          "share_pct": 0.045
+        },
+        {
+          "semantic_label": "Thai (45.0)",
+          "n_listenings": 28,
+          "sum_signed_shap": -3.447164,
+          "sum_abs_shap": 3.515489,
+          "mean_signed_shap": -0.123113,
+          "mean_abs_shap": 0.125553,
+          "mean_pred_prob": 0.359712,
+          "sum_direct_signed": 0.455952,
+          "sum_direct_abs": 0.455952,
+          "mean_direct_signed": 0.016284,
+          "sum_history_signed": -3.903116,
+          "sum_history_abs": 3.953723,
+          "mean_history_signed": -0.139397,
+          "share_pct": 0.028
+        },
+        {
+          "semantic_label": "Hindi / Indian (38.0)",
+          "n_listenings": 6,
+          "sum_signed_shap": -0.978509,
+          "sum_abs_shap": 0.978509,
+          "mean_signed_shap": -0.163085,
+          "mean_abs_shap": 0.163085,
+          "mean_pred_prob": 0.262944,
+          "sum_direct_signed": 0.062498,
+          "sum_direct_abs": 0.062498,
+          "mean_direct_signed": 0.010416,
+          "sum_history_signed": -1.041006,
+          "sum_history_abs": 1.041006,
+          "mean_history_signed": -0.173501,
+          "share_pct": 0.006
+        },
+        {
+          "semantic_label": "Unknown",
+          "n_listenings": 1,
+          "sum_signed_shap": 0.105841,
+          "sum_abs_shap": 0.105841,
+          "mean_signed_shap": 0.105841,
+          "mean_abs_shap": 0.105841,
+          "mean_pred_prob": 0.390948,
+          "sum_direct_signed": 0.035505,
+          "sum_direct_abs": 0.035505,
+          "mean_direct_signed": 0.035505,
+          "sum_history_signed": 0.070335,
+          "sum_history_abs": 0.070335,
+          "mean_history_signed": 0.070335,
+          "share_pct": 0.001
+        }
+      ],
+      "primary_genre_shap": [
+        {
+          "semantic_label": "Pop (465)",
+          "n_listenings": 48847,
+          "sum_signed_shap": 87.639875,
+          "sum_abs_shap": 467.783317,
+          "mean_signed_shap": 0.001794,
+          "mean_abs_shap": 0.009577,
+          "mean_pred_prob": 0.40427,
+          "sum_direct_signed": -98.105772,
+          "sum_direct_abs": 98.211774,
+          "mean_direct_signed": -0.002008,
+          "sum_history_signed": 185.745647,
+          "sum_history_abs": 539.79295,
+          "mean_history_signed": 0.003803,
+          "share_pct": 48.847
+        },
+        {
+          "semantic_label": "Mandopop (458)",
+          "n_listenings": 14844,
+          "sum_signed_shap": -38.643862,
+          "sum_abs_shap": 190.02576,
+          "mean_signed_shap": -0.002603,
+          "mean_abs_shap": 0.012802,
+          "mean_pred_prob": 0.435485,
+          "sum_direct_signed": -38.530486,
+          "sum_direct_abs": 38.558432,
+          "mean_direct_signed": -0.002596,
+          "sum_history_signed": -0.113376,
+          "sum_history_abs": 211.827961,
+          "mean_history_signed": -8e-06,
+          "share_pct": 14.844
+        },
+        {
+          "semantic_label": "Soundtrack / OST (921)",
+          "n_listenings": 8340,
+          "sum_signed_shap": -126.255353,
+          "sum_abs_shap": 179.077169,
+          "mean_signed_shap": -0.015139,
+          "mean_abs_shap": 0.021472,
+          "mean_pred_prob": 0.395421,
+          "sum_direct_signed": -14.993295,
+          "sum_direct_abs": 20.832802,
+          "mean_direct_signed": -0.001798,
+          "sum_history_signed": -111.262057,
+          "sum_history_abs": 181.650528,
+          "mean_history_signed": -0.013341,
+          "share_pct": 8.34
+        },
+        {
+          "semantic_label": "Electronic / Dance (1609)",
+          "n_listenings": 4786,
+          "sum_signed_shap": -67.041387,
+          "sum_abs_shap": 98.634243,
+          "mean_signed_shap": -0.014008,
+          "mean_abs_shap": 0.020609,
+          "mean_pred_prob": 0.370632,
+          "sum_direct_signed": -10.86009,
+          "sum_direct_abs": 11.957903,
+          "mean_direct_signed": -0.002269,
+          "sum_history_signed": -56.181297,
+          "sum_history_abs": 100.198627,
+          "mean_history_signed": -0.011739,
+          "share_pct": 4.786
+        },
+        {
+          "semantic_label": "K-Pop (444)",
+          "n_listenings": 3844,
+          "sum_signed_shap": -39.679626,
+          "sum_abs_shap": 89.766198,
+          "mean_signed_shap": -0.010322,
+          "mean_abs_shap": 0.023352,
+          "mean_pred_prob": 0.379215,
+          "sum_direct_signed": 5.851057,
+          "sum_direct_abs": 8.632111,
+          "mean_direct_signed": 0.001522,
+          "sum_history_signed": -45.530684,
+          "sum_history_abs": 85.35553,
+          "mean_history_signed": -0.011845,
+          "share_pct": 3.844
+        },
+        {
+          "semantic_label": "Hip-Hop / Rap (1259)",
+          "n_listenings": 2457,
+          "sum_signed_shap": -39.987623,
+          "sum_abs_shap": 50.743842,
+          "mean_signed_shap": -0.016275,
+          "mean_abs_shap": 0.020653,
+          "mean_pred_prob": 0.374594,
+          "sum_direct_signed": -3.988862,
+          "sum_direct_abs": 5.419401,
+          "mean_direct_signed": -0.001623,
+          "sum_history_signed": -35.998761,
+          "sum_history_abs": 50.469682,
+          "mean_history_signed": -0.014652,
+          "share_pct": 2.457
+        },
+        {
+          "semantic_label": "Rock (2022)",
+          "n_listenings": 2180,
+          "sum_signed_shap": -45.676836,
+          "sum_abs_shap": 51.83928,
+          "mean_signed_shap": -0.020953,
+          "mean_abs_shap": 0.023779,
+          "mean_pred_prob": 0.351319,
+          "sum_direct_signed": -8.132151,
+          "sum_direct_abs": 8.135845,
+          "mean_direct_signed": -0.00373,
+          "sum_history_signed": -37.544685,
+          "sum_history_abs": 49.581486,
+          "mean_history_signed": -0.017222,
+          "share_pct": 2.18
+        },
+        {
+          "semantic_label": "Alternative / Indie (359)",
+          "n_listenings": 1811,
+          "sum_signed_shap": -23.521913,
+          "sum_abs_shap": 42.436952,
+          "mean_signed_shap": -0.012988,
+          "mean_abs_shap": 0.023433,
+          "mean_pred_prob": 0.354255,
+          "sum_direct_signed": 16.559627,
+          "sum_direct_abs": 16.562175,
+          "mean_direct_signed": 0.009144,
+          "sum_history_signed": -40.081541,
+          "sum_history_abs": 47.588418,
+          "mean_history_signed": -0.022132,
+          "share_pct": 1.811
+        },
+        {
+          "semantic_label": "R&B / Soul (139)",
+          "n_listenings": 1680,
+          "sum_signed_shap": -40.045347,
+          "sum_abs_shap": 46.109846,
+          "mean_signed_shap": -0.023837,
+          "mean_abs_shap": 0.027446,
+          "mean_pred_prob": 0.32278,
+          "sum_direct_signed": 1.51405,
+          "sum_direct_abs": 3.340252,
+          "mean_direct_signed": 0.000901,
+          "sum_history_signed": -41.559397,
+          "sum_history_abs": 46.46855,
+          "mean_history_signed": -0.024738,
+          "share_pct": 1.68
+        },
+        {
+          "semantic_label": "Unknown / Unassigned",
+          "n_listenings": 1640,
+          "sum_signed_shap": -33.155755,
+          "sum_abs_shap": 39.100124,
+          "mean_signed_shap": -0.020217,
+          "mean_abs_shap": 0.023842,
+          "mean_pred_prob": 0.374327,
+          "sum_direct_signed": 4.612139,
+          "sum_direct_abs": 5.079051,
+          "mean_direct_signed": 0.002812,
+          "sum_history_signed": -37.767894,
+          "sum_history_abs": 42.030989,
+          "mean_history_signed": -0.023029,
+          "share_pct": 1.64
+        },
+        {
+          "semantic_label": "Jazz / Easy Listening (2122)",
+          "n_listenings": 1185,
+          "sum_signed_shap": -7.93651,
+          "sum_abs_shap": 26.951037,
+          "mean_signed_shap": -0.006697,
+          "mean_abs_shap": 0.022743,
+          "mean_pred_prob": 0.28867,
+          "sum_direct_signed": 7.653754,
+          "sum_direct_abs": 7.706591,
+          "mean_direct_signed": 0.006459,
+          "sum_history_signed": -15.590264,
+          "sum_history_abs": 25.757444,
+          "mean_history_signed": -0.013156,
+          "share_pct": 1.185
+        },
+        {
+          "semantic_label": "Cantopop (451)",
+          "n_listenings": 1011,
+          "sum_signed_shap": -24.014657,
+          "sum_abs_shap": 26.006031,
+          "mean_signed_shap": -0.023753,
+          "mean_abs_shap": 0.025723,
+          "mean_pred_prob": 0.373832,
+          "sum_direct_signed": 0.935618,
+          "sum_direct_abs": 2.229367,
+          "mean_direct_signed": 0.000925,
+          "sum_history_signed": -24.950275,
+          "sum_history_abs": 26.623565,
+          "mean_history_signed": -0.024679,
+          "share_pct": 1.011
+        },
+        {
+          "semantic_label": "J-Pop (437)",
+          "n_listenings": 955,
+          "sum_signed_shap": -20.642113,
+          "sum_abs_shap": 26.749174,
+          "mean_signed_shap": -0.021615,
+          "mean_abs_shap": 0.02801,
+          "mean_pred_prob": 0.30704,
+          "sum_direct_signed": 2.76714,
+          "sum_direct_abs": 3.199661,
+          "mean_direct_signed": 0.002898,
+          "sum_history_signed": -23.409253,
+          "sum_history_abs": 28.128355,
+          "mean_history_signed": -0.024512,
+          "share_pct": 0.955
+        },
+        {
+          "semantic_label": "New Age / Instrumental (786)",
+          "n_listenings": 952,
+          "sum_signed_shap": 3.840707,
+          "sum_abs_shap": 21.840259,
+          "mean_signed_shap": 0.004034,
+          "mean_abs_shap": 0.022941,
+          "mean_pred_prob": 0.347156,
+          "sum_direct_signed": 22.084441,
+          "sum_direct_abs": 22.085141,
+          "mean_direct_signed": 0.023198,
+          "sum_history_signed": -18.243734,
+          "sum_history_abs": 24.980143,
+          "mean_history_signed": -0.019164,
+          "share_pct": 0.952
+        },
+        {
+          "semantic_label": "Classical (958)",
+          "n_listenings": 917,
+          "sum_signed_shap": -12.987605,
+          "sum_abs_shap": 22.019723,
+          "mean_signed_shap": -0.014163,
+          "mean_abs_shap": 0.024013,
+          "mean_pred_prob": 0.289789,
+          "sum_direct_signed": 4.618223,
+          "sum_direct_abs": 5.060976,
+          "mean_direct_signed": 0.005036,
+          "sum_history_signed": -17.605828,
+          "sum_history_abs": 23.441815,
+          "mean_history_signed": -0.019199,
+          "share_pct": 0.917
+        },
+        {
+          "semantic_label": "Dance-Pop / Tropical House (1616)",
+          "n_listenings": 749,
+          "sum_signed_shap": -14.675143,
+          "sum_abs_shap": 15.459408,
+          "mean_signed_shap": -0.019593,
+          "mean_abs_shap": 0.02064,
+          "mean_pred_prob": 0.491697,
+          "sum_direct_signed": -1.448022,
+          "sum_direct_abs": 1.564702,
+          "mean_direct_signed": -0.001933,
+          "sum_history_signed": -13.227121,
+          "sum_history_abs": 14.591085,
+          "mean_history_signed": -0.01766,
+          "share_pct": 0.749
+        },
+        {
+          "semantic_label": "Taiwanese Hokkien Pop (2157)",
+          "n_listenings": 453,
+          "sum_signed_shap": -6.249926,
+          "sum_abs_shap": 11.358181,
+          "mean_signed_shap": -0.013797,
+          "mean_abs_shap": 0.025073,
+          "mean_pred_prob": 0.34074,
+          "sum_direct_signed": 5.352396,
+          "sum_direct_abs": 5.359142,
+          "mean_direct_signed": 0.011815,
+          "sum_history_signed": -11.602322,
+          "sum_history_abs": 13.708143,
+          "mean_history_signed": -0.025612,
+          "share_pct": 0.453
+        },
+        {
+          "semantic_label": "Country (1011)",
+          "n_listenings": 420,
+          "sum_signed_shap": -10.930482,
+          "sum_abs_shap": 11.644699,
+          "mean_signed_shap": -0.026025,
+          "mean_abs_shap": 0.027725,
+          "mean_pred_prob": 0.362785,
+          "sum_direct_signed": 1.044445,
+          "sum_direct_abs": 1.159673,
+          "mean_direct_signed": 0.002487,
+          "sum_history_signed": -11.974928,
+          "sum_history_abs": 12.539678,
+          "mean_history_signed": -0.028512,
+          "share_pct": 0.42
+        },
+        {
+          "semantic_label": "Genre 726",
+          "n_listenings": 412,
+          "sum_signed_shap": 1.660753,
+          "sum_abs_shap": 8.598741,
+          "mean_signed_shap": 0.004031,
+          "mean_abs_shap": 0.020871,
+          "mean_pred_prob": 0.369336,
+          "sum_direct_signed": 10.240199,
+          "sum_direct_abs": 10.240199,
+          "mean_direct_signed": 0.024855,
+          "sum_history_signed": -8.579445,
+          "sum_history_abs": 11.070241,
+          "mean_history_signed": -0.020824,
+          "share_pct": 0.412
+        },
+        {
+          "semantic_label": "Piano / Ambient (947)",
+          "n_listenings": 213,
+          "sum_signed_shap": 0.244207,
+          "sum_abs_shap": 3.696402,
+          "mean_signed_shap": 0.001147,
+          "mean_abs_shap": 0.017354,
+          "mean_pred_prob": 0.366629,
+          "sum_direct_signed": 4.837586,
+          "sum_direct_abs": 4.837586,
+          "mean_direct_signed": 0.022712,
+          "sum_history_signed": -4.593378,
+          "sum_history_abs": 5.417857,
+          "mean_history_signed": -0.021565,
+          "share_pct": 0.213
+        }
+      ],
+      "multigenre_slot_shap": [
+        {
+          "semantic_genre": "Pop (465)",
+          "slot_occurrences": 49341,
+          "sum_signed_shap": -98.105772,
+          "sum_abs_shap": 98.211774,
+          "mean_signed_shap": -0.001988,
+          "mean_abs_shap": 0.00199
+        },
+        {
+          "semantic_genre": "Mandopop (458)",
+          "slot_occurrences": 15483,
+          "sum_signed_shap": -38.530486,
+          "sum_abs_shap": 38.558432,
+          "mean_signed_shap": -0.002489,
+          "mean_abs_shap": 0.00249
+        },
+        {
+          "semantic_genre": "Soundtrack / OST (921)",
+          "slot_occurrences": 8492,
+          "sum_signed_shap": -14.993295,
+          "sum_abs_shap": 20.832802,
+          "mean_signed_shap": -0.001766,
+          "mean_abs_shap": 0.002453
+        },
+        {
+          "semantic_genre": "Electronic / Dance (1609)",
+          "slot_occurrences": 5251,
+          "sum_signed_shap": -10.86009,
+          "sum_abs_shap": 11.957903,
+          "mean_signed_shap": -0.002068,
+          "mean_abs_shap": 0.002277
+        },
+        {
+          "semantic_genre": "K-Pop (444)",
+          "slot_occurrences": 4111,
+          "sum_signed_shap": 5.851057,
+          "sum_abs_shap": 8.632111,
+          "mean_signed_shap": 0.001423,
+          "mean_abs_shap": 0.0021
+        },
+        {
+          "semantic_genre": "Hip-Hop / Rap (1259)",
+          "slot_occurrences": 3046,
+          "sum_signed_shap": -3.988862,
+          "sum_abs_shap": 5.419401,
+          "mean_signed_shap": -0.00131,
+          "mean_abs_shap": 0.001779
+        },
+        {
+          "semantic_genre": "Rock (2022)",
+          "slot_occurrences": 2348,
+          "sum_signed_shap": -8.132151,
+          "sum_abs_shap": 8.135845,
+          "mean_signed_shap": -0.003463,
+          "mean_abs_shap": 0.003465
+        },
+        {
+          "semantic_genre": "Alternative / Indie (359)",
+          "slot_occurrences": 1912,
+          "sum_signed_shap": 16.559627,
+          "sum_abs_shap": 16.562175,
+          "mean_signed_shap": 0.008661,
+          "mean_abs_shap": 0.008662
+        },
+        {
+          "semantic_genre": "R&B / Soul (139)",
+          "slot_occurrences": 1806,
+          "sum_signed_shap": 1.51405,
+          "sum_abs_shap": 3.340252,
+          "mean_signed_shap": 0.000838,
+          "mean_abs_shap": 0.00185
+        },
+        {
+          "semantic_genre": "Unknown / Unassigned",
+          "slot_occurrences": 1640,
+          "sum_signed_shap": 4.612139,
+          "sum_abs_shap": 5.079051,
+          "mean_signed_shap": 0.002812,
+          "mean_abs_shap": 0.003097
+        },
+        {
+          "semantic_genre": "Jazz / Easy Listening (2122)",
+          "slot_occurrences": 1250,
+          "sum_signed_shap": 7.653754,
+          "sum_abs_shap": 7.706591,
+          "mean_signed_shap": 0.006123,
+          "mean_abs_shap": 0.006165
+        },
+        {
+          "semantic_genre": "Cantopop (451)",
+          "slot_occurrences": 1011,
+          "sum_signed_shap": 0.935618,
+          "sum_abs_shap": 2.229367,
+          "mean_signed_shap": 0.000925,
+          "mean_abs_shap": 0.002205
+        },
+        {
+          "semantic_genre": "New Age / Instrumental (786)",
+          "slot_occurrences": 1010,
+          "sum_signed_shap": 22.084441,
+          "sum_abs_shap": 22.085141,
+          "mean_signed_shap": 0.021866,
+          "mean_abs_shap": 0.021866
+        },
+        {
+          "semantic_genre": "Classical (958)",
+          "slot_occurrences": 960,
+          "sum_signed_shap": 4.618223,
+          "sum_abs_shap": 5.060976,
+          "mean_signed_shap": 0.004811,
+          "mean_abs_shap": 0.005272
+        },
+        {
+          "semantic_genre": "J-Pop (437)",
+          "slot_occurrences": 955,
+          "sum_signed_shap": 2.76714,
+          "sum_abs_shap": 3.199661,
+          "mean_signed_shap": 0.002898,
+          "mean_abs_shap": 0.00335
+        },
+        {
+          "semantic_genre": "Urban / Contemporary R&B (109)",
+          "slot_occurrences": 803,
+          "sum_signed_shap": 0.543558,
+          "sum_abs_shap": 0.543558,
+          "mean_signed_shap": 0.000677,
+          "mean_abs_shap": 0.000677
+        },
+        {
+          "semantic_genre": "Dance-Pop / Tropical House (1616)",
+          "slot_occurrences": 749,
+          "sum_signed_shap": -1.448022,
+          "sum_abs_shap": 1.564702,
+          "mean_signed_shap": -0.001933,
+          "mean_abs_shap": 0.002089
+        },
+        {
+          "semantic_genre": "Country (1011)",
+          "slot_occurrences": 526,
+          "sum_signed_shap": 1.044445,
+          "sum_abs_shap": 1.159673,
+          "mean_signed_shap": 0.001986,
+          "mean_abs_shap": 0.002205
+        },
+        {
+          "semantic_genre": "Piano / Ambient (947)",
+          "slot_occurrences": 513,
+          "sum_signed_shap": 4.837586,
+          "sum_abs_shap": 4.837586,
+          "mean_signed_shap": 0.00943,
+          "mean_abs_shap": 0.00943
+        },
+        {
+          "semantic_genre": "Genre 726",
+          "slot_occurrences": 481,
+          "sum_signed_shap": 10.240199,
+          "sum_abs_shap": 10.240199,
+          "mean_signed_shap": 0.021289,
+          "mean_abs_shap": 0.021289
+        }
+      ],
+      "multigenre_flag_shap": [
+        {
+          "semantic_label": "Single-Genre",
+          "n_listenings": 95146,
+          "sum_signed_shap": -447.813039,
+          "sum_abs_shap": 1393.686983,
+          "mean_signed_shap": -0.004707,
+          "mean_abs_shap": 0.014648,
+          "mean_pred_prob": 0.396231,
+          "sum_direct_signed": -78.661394,
+          "sum_direct_abs": 277.982856,
+          "mean_direct_signed": -0.000827,
+          "sum_history_signed": -369.151645,
+          "sum_history_abs": 1509.052995,
+          "mean_history_signed": -0.00388,
+          "share_pct": 95.146
+        },
+        {
+          "semantic_label": "Multi-Genre (>=2)",
+          "n_listenings": 4854,
+          "sum_signed_shap": -65.785469,
+          "sum_abs_shap": 100.932203,
+          "mean_signed_shap": -0.013553,
+          "mean_abs_shap": 0.020794,
+          "mean_pred_prob": 0.36604,
+          "sum_direct_signed": 5.99677,
+          "sum_direct_abs": 21.733575,
+          "mean_direct_signed": 0.001235,
+          "sum_history_signed": -71.782239,
+          "sum_history_abs": 106.806873,
+          "mean_history_signed": -0.014788,
+          "share_pct": 4.854
+        }
+      ],
+      "global_top_features": [
+        {
+          "feature": "source_type",
+          "sum_abs_shap": 25261.3656,
+          "mean_abs_shap": 0.252614,
+          "sum_signed_shap": -6615.9062,
+          "mean_signed_shap": -0.066159
+        },
+        {
+          "feature": "time",
+          "sum_abs_shap": 22223.7192,
+          "mean_abs_shap": 0.222237,
+          "sum_signed_shap": -22223.7192,
+          "mean_signed_shap": -0.222237
+        },
+        {
+          "feature": "song_rec_cnt",
+          "sum_abs_shap": 16231.7843,
+          "mean_abs_shap": 0.162318,
+          "sum_signed_shap": -3957.085,
+          "mean_signed_shap": -0.039571
+        },
+        {
+          "feature": "source_screen_name",
+          "sum_abs_shap": 14182.8364,
+          "mean_abs_shap": 0.141828,
+          "sum_signed_shap": -1203.1897,
+          "mean_signed_shap": -0.012032
+        },
+        {
+          "feature": "msno",
+          "sum_abs_shap": 13378.1775,
+          "mean_abs_shap": 0.133782,
+          "sum_signed_shap": -1458.3147,
+          "mean_signed_shap": -0.014583
+        },
+        {
+          "feature": "source_system_tab",
+          "sum_abs_shap": 11139.7811,
+          "mean_abs_shap": 0.111398,
+          "sum_signed_shap": -1427.5378,
+          "mean_signed_shap": -0.014275
+        },
+        {
+          "feature": "song_embeddings_dot",
+          "sum_abs_shap": 9431.0618,
+          "mean_abs_shap": 0.094311,
+          "sum_signed_shap": -4303.1054,
+          "mean_signed_shap": -0.043031
+        },
+        {
+          "feature": "msno_language_clean_prob",
+          "sum_abs_shap": 7195.9264,
+          "mean_abs_shap": 0.071959,
+          "sum_signed_shap": -2062.4408,
+          "mean_signed_shap": -0.020624
+        },
+        {
+          "feature": "song_id",
+          "sum_abs_shap": 5990.8789,
+          "mean_abs_shap": 0.059909,
+          "sum_signed_shap": -923.5661,
+          "mean_signed_shap": -0.009236
+        },
+        {
+          "feature": "msno_artist_primary_prob",
+          "sum_abs_shap": 5662.6171,
+          "mean_abs_shap": 0.056626,
+          "sum_signed_shap": -1742.0495,
+          "mean_signed_shap": -0.01742
+        },
+        {
+          "feature": "after_time_diff",
+          "sum_abs_shap": 5469.3897,
+          "mean_abs_shap": 0.054694,
+          "sum_signed_shap": -857.8867,
+          "mean_signed_shap": -0.008579
+        },
+        {
+          "feature": "artist_primary",
+          "sum_abs_shap": 4205.612,
+          "mean_abs_shap": 0.042056,
+          "sum_signed_shap": -223.0066,
+          "mean_signed_shap": -0.00223
+        },
+        {
+          "feature": "composer_primary",
+          "sum_abs_shap": 3307.3512,
+          "mean_abs_shap": 0.033074,
+          "sum_signed_shap": -48.8599,
+          "mean_signed_shap": -0.000489
+        },
+        {
+          "feature": "msno_timestamp_mean",
+          "sum_abs_shap": 2710.7808,
+          "mean_abs_shap": 0.027108,
+          "sum_signed_shap": -978.8674,
+          "mean_signed_shap": -0.009789
+        },
+        {
+          "feature": "after_type_same",
+          "sum_abs_shap": 2199.6371,
+          "mean_abs_shap": 0.021996,
+          "sum_signed_shap": 345.6006,
+          "mean_signed_shap": 0.003456
+        },
+        {
+          "feature": "song_source_system_tab_prob",
+          "sum_abs_shap": 2198.9154,
+          "mean_abs_shap": 0.021989,
+          "sum_signed_shap": -544.2288,
+          "mean_signed_shap": -0.005442
+        },
+        {
+          "feature": "msno_source_type_prob",
+          "sum_abs_shap": 1809.6763,
+          "mean_abs_shap": 0.018097,
+          "sum_signed_shap": -732.4244,
+          "mean_signed_shap": -0.007324
+        },
+        {
+          "feature": "msno_rec_cnt",
+          "sum_abs_shap": 1719.919,
+          "mean_abs_shap": 0.017199,
+          "sum_signed_shap": -39.8619,
+          "mean_signed_shap": -0.000399
+        },
+        {
+          "feature": "msno_first_genre_id_prob",
+          "sum_abs_shap": 1610.8645,
+          "mean_abs_shap": 0.016109,
+          "sum_signed_shap": -437.3861,
+          "mean_signed_shap": -0.004374
+        },
+        {
+          "feature": "msno_timestamp_std",
+          "sum_abs_shap": 1584.7866,
+          "mean_abs_shap": 0.015848,
+          "sum_signed_shap": -668.7985,
+          "mean_signed_shap": -0.006688
+        },
+        {
+          "feature": "lyricist_primary",
+          "sum_abs_shap": 1498.2869,
+          "mean_abs_shap": 0.014983,
+          "sum_signed_shap": -60.0801,
+          "mean_signed_shap": -0.000601
+        },
+        {
+          "feature": "song_till_now_cnt",
+          "sum_abs_shap": 1434.6761,
+          "mean_abs_shap": 0.014347,
+          "sum_signed_shap": 892.0142,
+          "mean_signed_shap": 0.00892
+        },
+        {
+          "feature": "after_artist_same",
+          "sum_abs_shap": 1283.7592,
+          "mean_abs_shap": 0.012838,
+          "sum_signed_shap": 462.6324,
+          "mean_signed_shap": 0.004626
+        },
+        {
+          "feature": "artist_embeddings_dot",
+          "sum_abs_shap": 1201.3686,
+          "mean_abs_shap": 0.012014,
+          "sum_signed_shap": -298.381,
+          "mean_signed_shap": -0.002984
+        },
+        {
+          "feature": "member_duration",
+          "sum_abs_shap": 1057.2778,
+          "mean_abs_shap": 0.010573,
+          "sum_signed_shap": 17.6671,
+          "mean_signed_shap": 0.000177
+        }
+      ]
+    },
+    "3rd_place": {
+      "expected_value_log_odds": 0.05025,
+      "mean_pred_prob": 0.365878,
+      "max_additivity_error": 1.3322676295501878e-14,
+      "feature_groups": {
+        "lang_all": [
+          "mean_language",
+          "mean_msno_language"
+        ],
+        "genre_all": [
+          "mean_genre_ids",
+          "mean_msno_genre_ids",
+          "count_genre_ids"
+        ]
+      },
+      "language_shap": [
+        {
+          "semantic_label": "Mandarin (3.0)",
+          "n_listenings": 51227,
+          "sum_signed_shap": -723.68152,
+          "sum_abs_shap": 6977.382931,
+          "mean_signed_shap": -0.014127,
+          "mean_abs_shap": 0.136205,
+          "mean_pred_prob": 0.38798,
+          "share_pct": 51.227
+        },
+        {
+          "semantic_label": "English (52.0)",
+          "n_listenings": 27853,
+          "sum_signed_shap": -1043.131787,
+          "sum_abs_shap": 4306.311209,
+          "mean_signed_shap": -0.037451,
+          "mean_abs_shap": 0.154609,
+          "mean_pred_prob": 0.347936,
+          "share_pct": 27.853
+        },
+        {
+          "semantic_label": "Korean (31.0)",
+          "n_listenings": 9299,
+          "sum_signed_shap": -219.793227,
+          "sum_abs_shap": 1743.48256,
+          "mean_signed_shap": -0.023636,
+          "mean_abs_shap": 0.187491,
+          "mean_pred_prob": 0.37607,
+          "share_pct": 9.299
+        },
+        {
+          "semantic_label": "Instrumental / Unspecified (-1.0)",
+          "n_listenings": 4680,
+          "sum_signed_shap": -394.135056,
+          "sum_abs_shap": 852.356353,
+          "mean_signed_shap": -0.084217,
+          "mean_abs_shap": 0.182127,
+          "mean_pred_prob": 0.294567,
+          "share_pct": 4.68
+        },
+        {
+          "semantic_label": "Japanese (17.0)",
+          "n_listenings": 3228,
+          "sum_signed_shap": -289.833725,
+          "sum_abs_shap": 588.442365,
+          "mean_signed_shap": -0.089787,
+          "mean_abs_shap": 0.182293,
+          "mean_pred_prob": 0.299545,
+          "share_pct": 3.228
+        },
+        {
+          "semantic_label": "Taiwanese Hokkien (10.0)",
+          "n_listenings": 2328,
+          "sum_signed_shap": -190.214498,
+          "sum_abs_shap": 429.368494,
+          "mean_signed_shap": -0.081707,
+          "mean_abs_shap": 0.184437,
+          "mean_pred_prob": 0.326999,
+          "share_pct": 2.328
+        },
+        {
+          "semantic_label": "Cantonese (24.0)",
+          "n_listenings": 1305,
+          "sum_signed_shap": -200.227113,
+          "sum_abs_shap": 274.035256,
+          "mean_signed_shap": -0.153431,
+          "mean_abs_shap": 0.209989,
+          "mean_pred_prob": 0.30064,
+          "share_pct": 1.305
+        },
+        {
+          "semantic_label": "SEA Regional Chinese (59.0)",
+          "n_listenings": 45,
+          "sum_signed_shap": -7.095998,
+          "sum_abs_shap": 9.813784,
+          "mean_signed_shap": -0.157689,
+          "mean_abs_shap": 0.218084,
+          "mean_pred_prob": 0.337879,
+          "share_pct": 0.045
+        },
+        {
+          "semantic_label": "Thai (45.0)",
+          "n_listenings": 28,
+          "sum_signed_shap": -2.514136,
+          "sum_abs_shap": 5.988368,
+          "mean_signed_shap": -0.089791,
+          "mean_abs_shap": 0.21387,
+          "mean_pred_prob": 0.307295,
+          "share_pct": 0.028
+        },
+        {
+          "semantic_label": "Hindi / Indian (38.0)",
+          "n_listenings": 6,
+          "sum_signed_shap": -1.286041,
+          "sum_abs_shap": 1.286041,
+          "mean_signed_shap": -0.21434,
+          "mean_abs_shap": 0.21434,
+          "mean_pred_prob": 0.231135,
+          "share_pct": 0.006
+        },
+        {
+          "semantic_label": "Unknown",
+          "n_listenings": 1,
+          "sum_signed_shap": -0.231426,
+          "sum_abs_shap": 0.231426,
+          "mean_signed_shap": -0.231426,
+          "mean_abs_shap": 0.231426,
+          "mean_pred_prob": 0.269712,
+          "share_pct": 0.001
+        }
+      ],
+      "primary_genre_shap": [
+        {
+          "semantic_label": "Pop (465)",
+          "n_listenings": 48847,
+          "sum_signed_shap": -1870.589361,
+          "sum_abs_shap": 3278.523828,
+          "mean_signed_shap": -0.038295,
+          "mean_abs_shap": 0.067118,
+          "mean_pred_prob": 0.370549,
+          "share_pct": 48.847
+        },
+        {
+          "semantic_label": "Mandopop (458)",
+          "n_listenings": 14844,
+          "sum_signed_shap": 50.844948,
+          "sum_abs_shap": 978.732038,
+          "mean_signed_shap": 0.003425,
+          "mean_abs_shap": 0.065935,
+          "mean_pred_prob": 0.410995,
+          "share_pct": 14.844
+        },
+        {
+          "semantic_label": "Soundtrack / OST (921)",
+          "n_listenings": 8340,
+          "sum_signed_shap": 36.05125,
+          "sum_abs_shap": 653.659179,
+          "mean_signed_shap": 0.004323,
+          "mean_abs_shap": 0.078376,
+          "mean_pred_prob": 0.369267,
+          "share_pct": 8.34
+        },
+        {
+          "semantic_label": "Electronic / Dance (1609)",
+          "n_listenings": 4786,
+          "sum_signed_shap": 1.024482,
+          "sum_abs_shap": 400.951276,
+          "mean_signed_shap": 0.000214,
+          "mean_abs_shap": 0.083776,
+          "mean_pred_prob": 0.360168,
+          "share_pct": 4.786
+        },
+        {
+          "semantic_label": "K-Pop (444)",
+          "n_listenings": 3844,
+          "sum_signed_shap": 63.368772,
+          "sum_abs_shap": 386.17634,
+          "mean_signed_shap": 0.016485,
+          "mean_abs_shap": 0.100462,
+          "mean_pred_prob": 0.367768,
+          "share_pct": 3.844
+        },
+        {
+          "semantic_label": "Hip-Hop / Rap (1259)",
+          "n_listenings": 2457,
+          "sum_signed_shap": -65.083022,
+          "sum_abs_shap": 267.730378,
+          "mean_signed_shap": -0.026489,
+          "mean_abs_shap": 0.108966,
+          "mean_pred_prob": 0.354266,
+          "share_pct": 2.457
+        },
+        {
+          "semantic_label": "Rock (2022)",
+          "n_listenings": 2180,
+          "sum_signed_shap": -81.387227,
+          "sum_abs_shap": 243.479463,
+          "mean_signed_shap": -0.037334,
+          "mean_abs_shap": 0.111688,
+          "mean_pred_prob": 0.323152,
+          "share_pct": 2.18
+        },
+        {
+          "semantic_label": "Alternative / Indie (359)",
+          "n_listenings": 1811,
+          "sum_signed_shap": -71.849973,
+          "sum_abs_shap": 194.714571,
+          "mean_signed_shap": -0.039674,
+          "mean_abs_shap": 0.107518,
+          "mean_pred_prob": 0.335757,
+          "share_pct": 1.811
+        },
+        {
+          "semantic_label": "R&B / Soul (139)",
+          "n_listenings": 1680,
+          "sum_signed_shap": -113.795326,
+          "sum_abs_shap": 195.054092,
+          "mean_signed_shap": -0.067735,
+          "mean_abs_shap": 0.116104,
+          "mean_pred_prob": 0.304224,
+          "share_pct": 1.68
+        },
+        {
+          "semantic_label": "Unknown / Unassigned",
+          "n_listenings": 1640,
+          "sum_signed_shap": -64.469277,
+          "sum_abs_shap": 156.697306,
+          "mean_signed_shap": -0.039311,
+          "mean_abs_shap": 0.095547,
+          "mean_pred_prob": 0.345642,
+          "share_pct": 1.64
+        },
+        {
+          "semantic_label": "Jazz / Easy Listening (2122)",
+          "n_listenings": 1185,
+          "sum_signed_shap": -36.804506,
+          "sum_abs_shap": 143.432685,
+          "mean_signed_shap": -0.031059,
+          "mean_abs_shap": 0.12104,
+          "mean_pred_prob": 0.258337,
+          "share_pct": 1.185
+        },
+        {
+          "semantic_label": "Cantopop (451)",
+          "n_listenings": 1011,
+          "sum_signed_shap": -35.621589,
+          "sum_abs_shap": 75.761216,
+          "mean_signed_shap": -0.035234,
+          "mean_abs_shap": 0.074937,
+          "mean_pred_prob": 0.334243,
+          "share_pct": 1.011
+        },
+        {
+          "semantic_label": "J-Pop (437)",
+          "n_listenings": 955,
+          "sum_signed_shap": -52.794518,
+          "sum_abs_shap": 110.810433,
+          "mean_signed_shap": -0.055282,
+          "mean_abs_shap": 0.116032,
+          "mean_pred_prob": 0.282623,
+          "share_pct": 0.955
+        },
+        {
+          "semantic_label": "New Age / Instrumental (786)",
+          "n_listenings": 952,
+          "sum_signed_shap": -13.616982,
+          "sum_abs_shap": 97.738176,
+          "mean_signed_shap": -0.014304,
+          "mean_abs_shap": 0.102666,
+          "mean_pred_prob": 0.312193,
+          "share_pct": 0.952
+        },
+        {
+          "semantic_label": "Classical (958)",
+          "n_listenings": 917,
+          "sum_signed_shap": -50.137666,
+          "sum_abs_shap": 108.703704,
+          "mean_signed_shap": -0.054676,
+          "mean_abs_shap": 0.118543,
+          "mean_pred_prob": 0.256931,
+          "share_pct": 0.917
+        },
+        {
+          "semantic_label": "Dance-Pop / Tropical House (1616)",
+          "n_listenings": 749,
+          "sum_signed_shap": -19.950438,
+          "sum_abs_shap": 48.030572,
+          "mean_signed_shap": -0.026636,
+          "mean_abs_shap": 0.064126,
+          "mean_pred_prob": 0.413393,
+          "share_pct": 0.749
+        },
+        {
+          "semantic_label": "Taiwanese Hokkien Pop (2157)",
+          "n_listenings": 453,
+          "sum_signed_shap": -10.741558,
+          "sum_abs_shap": 54.483468,
+          "mean_signed_shap": -0.023712,
+          "mean_abs_shap": 0.120273,
+          "mean_pred_prob": 0.322752,
+          "share_pct": 0.453
+        },
+        {
+          "semantic_label": "Country (1011)",
+          "n_listenings": 420,
+          "sum_signed_shap": -31.407732,
+          "sum_abs_shap": 46.011655,
+          "mean_signed_shap": -0.07478,
+          "mean_abs_shap": 0.109552,
+          "mean_pred_prob": 0.333071,
+          "share_pct": 0.42
+        },
+        {
+          "semantic_label": "Genre 726",
+          "n_listenings": 412,
+          "sum_signed_shap": 13.869833,
+          "sum_abs_shap": 34.429934,
+          "mean_signed_shap": 0.033665,
+          "mean_abs_shap": 0.083568,
+          "mean_pred_prob": 0.334397,
+          "share_pct": 0.412
+        },
+        {
+          "semantic_label": "Piano / Ambient (947)",
+          "n_listenings": 213,
+          "sum_signed_shap": 11.550392,
+          "sum_abs_shap": 17.712677,
+          "mean_signed_shap": 0.054227,
+          "mean_abs_shap": 0.083158,
+          "mean_pred_prob": 0.339655,
+          "share_pct": 0.213
+        }
+      ],
+      "multigenre_flag_shap": [
+        {
+          "semantic_label": "Single-Genre",
+          "n_listenings": 95146,
+          "sum_signed_shap": -2224.650916,
+          "sum_abs_shap": 7305.539249,
+          "mean_signed_shap": -0.023381,
+          "mean_abs_shap": 0.076782,
+          "mean_pred_prob": 0.367342,
+          "share_pct": 95.146
+        },
+        {
+          "semantic_label": "Multi-Genre (>=2)",
+          "n_listenings": 4854,
+          "sum_signed_shap": -284.777814,
+          "sum_abs_shap": 448.789888,
+          "mean_signed_shap": -0.058669,
+          "mean_abs_shap": 0.092458,
+          "mean_pred_prob": 0.337179,
+          "share_pct": 4.854
+        }
+      ],
+      "global_top_features": [
+        {
+          "feature": "mean_msno_source_type",
+          "sum_abs_shap": 44995.8432,
+          "mean_abs_shap": 0.449958,
+          "sum_signed_shap": -10448.0842,
+          "mean_signed_shap": -0.104481
+        },
+        {
+          "feature": "time",
+          "sum_abs_shap": 35608.1046,
+          "mean_abs_shap": 0.356081,
+          "sum_signed_shap": -35608.1046,
+          "mean_signed_shap": -0.356081
+        },
+        {
+          "feature": "mean_source_type",
+          "sum_abs_shap": 26232.151,
+          "mean_abs_shap": 0.262322,
+          "sum_signed_shap": -6163.2152,
+          "mean_signed_shap": -0.061632
+        },
+        {
+          "feature": "count_song_id",
+          "sum_abs_shap": 25310.9844,
+          "mean_abs_shap": 0.25311,
+          "sum_signed_shap": -6185.2773,
+          "mean_signed_shap": -0.061853
+        },
+        {
+          "feature": "mean_msno_language",
+          "sum_abs_shap": 15392.8165,
+          "mean_abs_shap": 0.153928,
+          "sum_signed_shap": -2993.1161,
+          "mean_signed_shap": -0.029931
+        },
+        {
+          "feature": "mean_msno_artist_name",
+          "sum_abs_shap": 9162.3464,
+          "mean_abs_shap": 0.091623,
+          "sum_signed_shap": -2548.2811,
+          "mean_signed_shap": -0.025483
+        },
+        {
+          "feature": "mean_song_id",
+          "sum_abs_shap": 8055.6616,
+          "mean_abs_shap": 0.080557,
+          "sum_signed_shap": -1641.4829,
+          "mean_signed_shap": -0.016415
+        },
+        {
+          "feature": "mean_msno_genre_ids",
+          "sum_abs_shap": 8033.5552,
+          "mean_abs_shap": 0.080336,
+          "sum_signed_shap": -1937.2589,
+          "mean_signed_shap": -0.019373
+        },
+        {
+          "feature": "count_msno",
+          "sum_abs_shap": 7694.7292,
+          "mean_abs_shap": 0.076947,
+          "sum_signed_shap": 1300.8771,
+          "mean_signed_shap": 0.013009
+        },
+        {
+          "feature": "count_artist_name",
+          "sum_abs_shap": 5483.7487,
+          "mean_abs_shap": 0.054837,
+          "sum_signed_shap": -273.1209,
+          "mean_signed_shap": -0.002731
+        },
+        {
+          "feature": "count_genre_ids",
+          "sum_abs_shap": 4078.8986,
+          "mean_abs_shap": 0.040789,
+          "sum_signed_shap": -598.0309,
+          "mean_signed_shap": -0.00598
+        },
+        {
+          "feature": "mean_msno",
+          "sum_abs_shap": 4018.797,
+          "mean_abs_shap": 0.040188,
+          "sum_signed_shap": -442.8596,
+          "mean_signed_shap": -0.004429
+        },
+        {
+          "feature": "mean_artist_name",
+          "sum_abs_shap": 2694.416,
+          "mean_abs_shap": 0.026944,
+          "sum_signed_shap": -162.5187,
+          "mean_signed_shap": -0.001625
+        },
+        {
+          "feature": "mean_language",
+          "sum_abs_shap": 1596.3469,
+          "mean_abs_shap": 0.015963,
+          "sum_signed_shap": -79.0285,
+          "mean_signed_shap": -0.00079
+        },
+        {
+          "feature": "bd",
+          "sum_abs_shap": 1413.0282,
+          "mean_abs_shap": 0.01413,
+          "sum_signed_shap": -19.1231,
+          "mean_signed_shap": -0.000191
+        },
+        {
+          "feature": "song_length",
+          "sum_abs_shap": 1356.7913,
+          "mean_abs_shap": 0.013568,
+          "sum_signed_shap": -5.0788,
+          "mean_signed_shap": -5.1e-05
+        },
+        {
+          "feature": "mean_genre_ids",
+          "sum_abs_shap": 582.2858,
+          "mean_abs_shap": 0.005823,
+          "sum_signed_shap": 25.8611,
+          "mean_signed_shap": 0.000259
+        }
+      ]
+    }
+  }
+}
