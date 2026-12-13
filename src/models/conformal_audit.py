@@ -124,8 +124,8 @@ def evaluate_conformal_prediction_sets(
         q_hat (float): Calibrated nonconformity quantile threshold.
 
     Returns:
-        dict[str, float]: Empirical coverage, mean set size, singleton/ambiguity/empty rates,
-            and singleton accuracy.
+        dict[str, float]: Empirical coverage, mean set size, quantile efficiency (mean_set_size / empirical_coverage),
+            singleton/ambiguity/empty rates, and singleton accuracy.
     """
     if len(y_true) == 0:
         return {}
@@ -135,14 +135,19 @@ def evaluate_conformal_prediction_sets(
     set_sizes = include_1.astype(np.int8) + include_0.astype(np.int8)
     covered = np.where(y_true == 1, include_1, include_0)
 
+    emp_cov = float(np.mean(covered))
+    mean_size = float(np.mean(set_sizes))
+    quantile_eff = float(mean_size / emp_cov) if emp_cov > 0.0 else float("nan")
+
     singleton_mask = set_sizes == 1
     singleton_acc = float(np.mean(covered[singleton_mask])) if np.any(singleton_mask) else float("nan")
 
     return {
         "n_test": int(len(y_true)),
         "quantile_q": float(q_hat) if np.isfinite(q_hat) else None,
-        "empirical_coverage": float(np.mean(covered)),
-        "mean_set_size": float(np.mean(set_sizes)),
+        "empirical_coverage": emp_cov,
+        "mean_set_size": mean_size,
+        "quantile_efficiency": quantile_eff,
         "singleton_rate": float(np.mean(singleton_mask)),
         "ambiguity_rate": float(np.mean(set_sizes == 2)),
         "empty_rate": float(np.mean(set_sizes == 0)),
@@ -299,7 +304,7 @@ def run_conformal_efficiency_audit(
                 te_inc0 = np.zeros(len(test_idx), dtype=bool)
                 valid_mask = np.zeros(len(test_idx), dtype=bool)
 
-                covs_m, sizes_m, covs_g, sizes_g = [], [], [], []
+                covs_m, sizes_m, effs_m, covs_g, sizes_g, effs_g = [], [], [], [], [], []
                 for g in g_list:
                     cal_mask = g_cal == g
                     te_mask = g_te == g
@@ -321,26 +326,35 @@ def run_conformal_efficiency_audit(
 
                     covs_m.append(m_res["empirical_coverage"])
                     sizes_m.append(m_res["mean_set_size"])
+                    effs_m.append(m_res["quantile_efficiency"])
                     covs_g.append(g_res["empirical_coverage"])
                     sizes_g.append(g_res["mean_set_size"])
+                    effs_g.append(g_res["quantile_efficiency"])
 
                 if np.any(valid_mask):
                     m_sizes = te_inc1[valid_mask].astype(np.int8) + te_inc0[valid_mask].astype(np.int8)
                     m_cov = np.where(y_te[valid_mask] == 1, te_inc1[valid_mask], te_inc0[valid_mask])
+                    m_overall_cov = float(np.mean(m_cov))
+                    m_overall_size = float(np.mean(m_sizes))
+                    m_overall_eff = float(m_overall_size / m_overall_cov) if m_overall_cov > 0.0 else float("nan")
                     overall_records[mname][pname].append(
                         {
-                            "mondrian_overall_coverage": float(np.mean(m_cov)),
-                            "mondrian_overall_mean_set_size": float(np.mean(m_sizes)),
+                            "mondrian_overall_coverage": m_overall_cov,
+                            "mondrian_overall_mean_set_size": m_overall_size,
+                            "mondrian_overall_efficiency": m_overall_eff,
                             "mondrian_overall_singleton_rate": float(np.mean(m_sizes == 1)),
                             "mondrian_overall_ambiguity_rate": float(np.mean(m_sizes == 2)),
                             "mondrian_overall_empty_rate": float(np.mean(m_sizes == 0)),
                             "mondrian_max_cov_dev_from_target": float(np.max(np.abs(np.array(covs_m) - (1.0 - alpha)))),
-                            "mondrian_efficiency_gap": float(np.max(sizes_m) - np.min(sizes_m)),
+                            "mondrian_efficiency_gap": float(np.nanmax(effs_m) - np.nanmin(effs_m)),
+                            "mondrian_set_size_gap": float(np.max(sizes_m) - np.min(sizes_m)),
                             "global_overall_coverage": global_overall["empirical_coverage"],
                             "global_overall_mean_set_size": global_overall["mean_set_size"],
+                            "global_overall_efficiency": global_overall["quantile_efficiency"],
                             "global_overall_singleton_rate": global_overall["singleton_rate"],
                             "global_max_cov_dev_from_target": float(np.max(np.abs(np.array(covs_g) - (1.0 - alpha)))),
-                            "global_efficiency_gap": float(np.max(sizes_g) - np.min(sizes_g)),
+                            "global_efficiency_gap": float(np.nanmax(effs_g) - np.nanmin(effs_g)),
+                            "global_set_size_gap": float(np.max(sizes_g) - np.min(sizes_g)),
                         }
                     )
 

@@ -12,7 +12,7 @@
     "cal_users_per_split": 1857,
     "test_users_per_split": 1857,
     "seed": 42,
-    "elapsed_seconds": 36.42
+    "elapsed_seconds": 37.13
   },
   "models": {
     "1st_ensemble": {
@@ -31,6 +31,12 @@
               "std": 0.010701,
               "ci_lower": 1.542817,
               "ci_upper": 1.583055
+            },
+            "mondrian_overall_efficiency": {
+              "mean": 1.733679,
+              "std": 0.006337,
+              "ci_lower": 1.720986,
+              "ci_upper": 1.744544
             },
             "mondrian_overall_singleton_rate": {
               "mean": 0.439701,
@@ -57,6 +63,12 @@
               "ci_upper": 0.060938
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.141401,
+              "std": 0.025511,
+              "ci_lower": 0.095807,
+              "ci_upper": 0.195524
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.15633,
               "std": 0.045507,
               "ci_lower": 0.073637,
@@ -74,6 +86,12 @@
               "ci_lower": 1.542774,
               "ci_upper": 1.582924
             },
+            "global_overall_efficiency": {
+              "mean": 1.732341,
+              "std": 0.006191,
+              "ci_lower": 1.721128,
+              "ci_upper": 1.742879
+            },
             "global_overall_singleton_rate": {
               "mean": 0.440743,
               "std": 0.010454,
@@ -87,6 +105,12 @@
               "ci_upper": 0.053325
             },
             "global_efficiency_gap": {
+              "mean": 0.153413,
+              "std": 0.022014,
+              "ci_lower": 0.112558,
+              "ci_upper": 0.19801
+            },
+            "global_set_size_gap": {
               "mean": 0.162735,
               "std": 0.019504,
               "ci_lower": 0.133059,
@@ -123,6 +147,12 @@
                   "std": 0.010824,
                   "ci_lower": 1.556795,
                   "ci_upper": 1.600644
+                },
+                "quantile_efficiency": {
+                  "mean": 1.751767,
+                  "std": 0.006947,
+                  "ci_lower": 1.738881,
+                  "ci_upper": 1.764516
                 },
                 "singleton_rate": {
                   "mean": 0.423514,
@@ -193,6 +223,12 @@
                   "ci_lower": 1.570283,
                   "ci_upper": 1.614977
                 },
+                "quantile_efficiency": {
+                  "mean": 1.758025,
+                  "std": 0.007373,
+                  "ci_lower": 1.743601,
+                  "ci_upper": 1.771879
+                },
                 "singleton_rate": {
                   "mean": 0.40976,
                   "std": 0.010611,
@@ -260,6 +296,12 @@
                   "std": 0.018155,
                   "ci_lower": 1.505063,
                   "ci_upper": 1.572639
+                },
+                "quantile_efficiency": {
+                  "mean": 1.705294,
+                  "std": 0.011637,
+                  "ci_lower": 1.683604,
+                  "ci_upper": 1.727822
                 },
                 "singleton_rate": {
                   "mean": 0.464558,
@@ -330,6 +372,12 @@
                   "ci_lower": 1.498672,
                   "ci_upper": 1.553361
                 },
+                "quantile_efficiency": {
+                  "mean": 1.699646,
+                  "std": 0.01195,
+                  "ci_lower": 1.674874,
+                  "ci_upper": 1.724395
+                },
                 "singleton_rate": {
                   "mean": 0.475767,
                   "std": 0.013755,
@@ -397,6 +445,12 @@
                   "std": 0.024956,
                   "ci_lower": 1.543315,
                   "ci_upper": 1.634193
+                },
+                "quantile_efficiency": {
+                  "mean": 1.765904,
+                  "std": 0.012906,
+                  "ci_lower": 1.735918,
+                  "ci_upper": 1.787605
                 },
                 "singleton_rate": {
                   "mean": 0.411665,
@@ -467,6 +521,12 @@
                   "ci_lower": 1.551766,
                   "ci_upper": 1.60922
                 },
+                "quantile_efficiency": {
+                  "mean": 1.762328,
+                  "std": 0.012613,
+                  "ci_lower": 1.737212,
+                  "ci_upper": 1.784797
+                },
                 "singleton_rate": {
                   "mean": 0.41927,
                   "std": 0.01574,
@@ -534,6 +594,12 @@
                   "std": 0.055923,
                   "ci_lower": 1.404561,
                   "ci_upper": 1.620917
+                },
+                "quantile_efficiency": {
+                  "mean": 1.698544,
+                  "std": 0.024641,
+                  "ci_lower": 1.647184,
+                  "ci_upper": 1.737906
                 },
                 "singleton_rate": {
                   "mean": 0.473174,
@@ -604,6 +670,12 @@
                   "ci_lower": 1.386954,
                   "ci_upper": 1.475674
                 },
+                "quantile_efficiency": {
+                  "mean": 1.640198,
+                  "std": 0.024184,
+                  "ci_lower": 1.600588,
+                  "ci_upper": 1.683253
+                },
                 "singleton_rate": {
                   "mean": 0.56862,
                   "std": 0.023705,
@@ -671,6 +743,12 @@
                   "std": 0.055932,
                   "ci_lower": 1.362824,
                   "ci_upper": 1.578561
+                },
+                "quantile_efficiency": {
+                  "mean": 1.626148,
+                  "std": 0.025964,
+                  "ci_lower": 1.579151,
+                  "ci_upper": 1.674084
                 },
                 "singleton_rate": {
                   "mean": 0.532839,
@@ -741,6 +819,12 @@
                   "ci_lower": 1.416543,
                   "ci_upper": 1.505529
                 },
+                "quantile_efficiency": {
+                  "mean": 1.620328,
+                  "std": 0.027328,
+                  "ci_lower": 1.576517,
+                  "ci_upper": 1.675888
+                },
                 "singleton_rate": {
                   "mean": 0.54025,
                   "std": 0.023485,
@@ -808,6 +892,12 @@
                   "std": 0.060626,
                   "ci_lower": 1.401727,
                   "ci_upper": 1.652012
+                },
+                "quantile_efficiency": {
+                  "mean": 1.705098,
+                  "std": 0.029852,
+                  "ci_lower": 1.643815,
+                  "ci_upper": 1.757258
                 },
                 "singleton_rate": {
                   "mean": 0.462273,
@@ -878,6 +968,12 @@
                   "ci_lower": 1.468809,
                   "ci_upper": 1.581898
                 },
+                "quantile_efficiency": {
+                  "mean": 1.696861,
+                  "std": 0.028646,
+                  "ci_lower": 1.637791,
+                  "ci_upper": 1.747144
+                },
                 "singleton_rate": {
                   "mean": 0.473231,
                   "std": 0.0286,
@@ -945,6 +1041,12 @@
                   "std": 0.043875,
                   "ci_lower": 1.446764,
                   "ci_upper": 1.621491
+                },
+                "quantile_efficiency": {
+                  "mean": 1.71144,
+                  "std": 0.024064,
+                  "ci_lower": 1.668285,
+                  "ci_upper": 1.755287
                 },
                 "singleton_rate": {
                   "mean": 0.464599,
@@ -1015,6 +1117,12 @@
                   "ci_lower": 1.449742,
                   "ci_upper": 1.552941
                 },
+                "quantile_efficiency": {
+                  "mean": 1.695751,
+                  "std": 0.030523,
+                  "ci_lower": 1.637884,
+                  "ci_upper": 1.762842
+                },
                 "singleton_rate": {
                   "mean": 0.496802,
                   "std": 0.025738,
@@ -1070,6 +1178,12 @@
               "ci_lower": 1.544283,
               "ci_upper": 1.582383
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.734542,
+              "std": 0.006245,
+              "ci_lower": 1.722518,
+              "ci_upper": 1.744657
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.439001,
               "std": 0.010241,
@@ -1095,6 +1209,12 @@
               "ci_upper": 0.176985
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.359855,
+              "std": 0.059873,
+              "ci_lower": 0.241568,
+              "ci_upper": 0.481344
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.372012,
               "std": 0.080622,
               "ci_lower": 0.228068,
@@ -1112,6 +1232,12 @@
               "ci_lower": 1.542774,
               "ci_upper": 1.582924
             },
+            "global_overall_efficiency": {
+              "mean": 1.732341,
+              "std": 0.006191,
+              "ci_lower": 1.721128,
+              "ci_upper": 1.742879
+            },
             "global_overall_singleton_rate": {
               "mean": 0.440743,
               "std": 0.010454,
@@ -1125,6 +1251,12 @@
               "ci_upper": 0.142826
             },
             "global_efficiency_gap": {
+              "mean": 0.291182,
+              "std": 0.047964,
+              "ci_lower": 0.203988,
+              "ci_upper": 0.382277
+            },
+            "global_set_size_gap": {
               "mean": 0.258494,
               "std": 0.038609,
               "ci_lower": 0.189482,
@@ -1161,6 +1293,12 @@
                   "std": 0.012611,
                   "ci_lower": 1.530479,
                   "ci_upper": 1.577822
+                },
+                "quantile_efficiency": {
+                  "mean": 1.724001,
+                  "std": 0.007263,
+                  "ci_lower": 1.709676,
+                  "ci_upper": 1.736835
                 },
                 "singleton_rate": {
                   "mean": 0.448296,
@@ -1231,6 +1369,12 @@
                   "ci_lower": 1.539344,
                   "ci_upper": 1.581005
                 },
+                "quantile_efficiency": {
+                  "mean": 1.726901,
+                  "std": 0.007239,
+                  "ci_lower": 1.712316,
+                  "ci_upper": 1.739539
+                },
                 "singleton_rate": {
                   "mean": 0.44216,
                   "std": 0.01104,
@@ -1298,6 +1442,12 @@
                   "std": 0.010952,
                   "ci_lower": 1.572874,
                   "ci_upper": 1.613483
+                },
+                "quantile_efficiency": {
+                  "mean": 1.771067,
+                  "std": 0.007554,
+                  "ci_lower": 1.755164,
+                  "ci_upper": 1.783176
                 },
                 "singleton_rate": {
                   "mean": 0.406123,
@@ -1368,6 +1518,12 @@
                   "ci_lower": 1.600992,
                   "ci_upper": 1.643375
                 },
+                "quantile_efficiency": {
+                  "mean": 1.781841,
+                  "std": 0.008146,
+                  "ci_lower": 1.763418,
+                  "ci_upper": 1.796088
+                },
                 "singleton_rate": {
                   "mean": 0.380661,
                   "std": 0.010479,
@@ -1435,6 +1591,12 @@
                   "std": 0.022463,
                   "ci_lower": 1.577172,
                   "ci_upper": 1.670032
+                },
+                "quantile_efficiency": {
+                  "mean": 1.803833,
+                  "std": 0.010041,
+                  "ci_lower": 1.78579,
+                  "ci_upper": 1.824223
                 },
                 "singleton_rate": {
                   "mean": 0.373914,
@@ -1505,6 +1667,12 @@
                   "ci_lower": 1.590792,
                   "ci_upper": 1.649196
                 },
+                "quantile_efficiency": {
+                  "mean": 1.800487,
+                  "std": 0.010619,
+                  "ci_lower": 1.778793,
+                  "ci_upper": 1.820784
+                },
                 "singleton_rate": {
                   "mean": 0.38201,
                   "std": 0.014557,
@@ -1572,6 +1740,12 @@
                   "std": 0.027118,
                   "ci_lower": 1.510192,
                   "ci_upper": 1.614775
+                },
+                "quantile_efficiency": {
+                  "mean": 1.734571,
+                  "std": 0.015548,
+                  "ci_lower": 1.702895,
+                  "ci_upper": 1.762982
                 },
                 "singleton_rate": {
                   "mean": 0.43797,
@@ -1642,6 +1816,12 @@
                   "ci_lower": 1.524328,
                   "ci_upper": 1.586416
                 },
+                "quantile_efficiency": {
+                  "mean": 1.731806,
+                  "std": 0.017051,
+                  "ci_lower": 1.702361,
+                  "ci_upper": 1.761654
+                },
                 "singleton_rate": {
                   "mean": 0.44259,
                   "std": 0.016626,
@@ -1709,6 +1889,12 @@
                   "std": 0.035537,
                   "ci_lower": 1.500336,
                   "ci_upper": 1.63356
+                },
+                "quantile_efficiency": {
+                  "mean": 1.743779,
+                  "std": 0.016569,
+                  "ci_lower": 1.706902,
+                  "ci_upper": 1.771036
                 },
                 "singleton_rate": {
                   "mean": 0.431609,
@@ -1779,6 +1965,12 @@
                   "ci_lower": 1.500809,
                   "ci_upper": 1.573223
                 },
+                "quantile_efficiency": {
+                  "mean": 1.730433,
+                  "std": 0.01678,
+                  "ci_lower": 1.695827,
+                  "ci_upper": 1.761487
+                },
                 "singleton_rate": {
                   "mean": 0.462817,
                   "std": 0.018651,
@@ -1846,6 +2038,12 @@
                   "std": 0.040137,
                   "ci_lower": 1.441941,
                   "ci_upper": 1.589824
+                },
+                "quantile_efficiency": {
+                  "mean": 1.689124,
+                  "std": 0.019912,
+                  "ci_lower": 1.650507,
+                  "ci_upper": 1.726383
                 },
                 "singleton_rate": {
                   "mean": 0.483254,
@@ -1916,6 +2114,12 @@
                   "ci_lower": 1.478859,
                   "ci_upper": 1.557945
                 },
+                "quantile_efficiency": {
+                  "mean": 1.688142,
+                  "std": 0.01946,
+                  "ci_lower": 1.643513,
+                  "ci_upper": 1.720921
+                },
                 "singleton_rate": {
                   "mean": 0.48396,
                   "std": 0.019551,
@@ -1983,6 +2187,12 @@
                   "std": 0.038871,
                   "ci_lower": 1.441648,
                   "ci_upper": 1.596002
+                },
+                "quantile_efficiency": {
+                  "mean": 1.681515,
+                  "std": 0.020823,
+                  "ci_lower": 1.642673,
+                  "ci_upper": 1.717008
                 },
                 "singleton_rate": {
                   "mean": 0.482458,
@@ -2053,6 +2263,12 @@
                   "ci_lower": 1.426004,
                   "ci_upper": 1.499606
                 },
+                "quantile_efficiency": {
+                  "mean": 1.6506,
+                  "std": 0.021774,
+                  "ci_lower": 1.608164,
+                  "ci_upper": 1.687435
+                },
                 "singleton_rate": {
                   "mean": 0.536134,
                   "std": 0.019947,
@@ -2120,6 +2336,12 @@
                   "std": 0.032034,
                   "ci_lower": 1.552913,
                   "ci_upper": 1.66897
+                },
+                "quantile_efficiency": {
+                  "mean": 1.791418,
+                  "std": 0.014078,
+                  "ci_lower": 1.763133,
+                  "ci_upper": 1.8213
                 },
                 "singleton_rate": {
                   "mean": 0.385399,
@@ -2190,6 +2412,12 @@
                   "ci_lower": 1.567464,
                   "ci_upper": 1.632799
                 },
+                "quantile_efficiency": {
+                  "mean": 1.786066,
+                  "std": 0.017643,
+                  "ci_lower": 1.74955,
+                  "ci_upper": 1.818322
+                },
                 "singleton_rate": {
                   "mean": 0.398636,
                   "std": 0.016799,
@@ -2257,6 +2485,12 @@
                   "std": 0.049328,
                   "ci_lower": 1.424655,
                   "ci_upper": 1.607465
+                },
+                "quantile_efficiency": {
+                  "mean": 1.679677,
+                  "std": 0.024379,
+                  "ci_lower": 1.633325,
+                  "ci_upper": 1.726724
                 },
                 "singleton_rate": {
                   "mean": 0.485048,
@@ -2327,6 +2561,12 @@
                   "ci_lower": 1.441764,
                   "ci_upper": 1.531355
                 },
+                "quantile_efficiency": {
+                  "mean": 1.663383,
+                  "std": 0.02546,
+                  "ci_lower": 1.614512,
+                  "ci_upper": 1.708966
+                },
                 "singleton_rate": {
                   "mean": 0.512578,
                   "std": 0.024236,
@@ -2394,6 +2634,12 @@
                   "std": 0.052774,
                   "ci_lower": 1.368586,
                   "ci_upper": 1.557507
+                },
+                "quantile_efficiency": {
+                  "mean": 1.632566,
+                  "std": 0.033764,
+                  "ci_lower": 1.580352,
+                  "ci_upper": 1.696896
                 },
                 "singleton_rate": {
                   "mean": 0.532697,
@@ -2464,6 +2710,12 @@
                   "ci_lower": 1.420485,
                   "ci_upper": 1.539101
                 },
+                "quantile_efficiency": {
+                  "mean": 1.635076,
+                  "std": 0.033004,
+                  "ci_lower": 1.578568,
+                  "ci_upper": 1.692847
+                },
                 "singleton_rate": {
                   "mean": 0.527763,
                   "std": 0.032178,
@@ -2531,6 +2783,12 @@
                   "std": 0.083192,
                   "ci_lower": 1.198701,
                   "ci_upper": 1.503532
+                },
+                "quantile_efficiency": {
+                  "mean": 1.501958,
+                  "std": 0.059571,
+                  "ci_lower": 1.390711,
+                  "ci_upper": 1.619052
                 },
                 "singleton_rate": {
                   "mean": 0.658092,
@@ -2601,6 +2859,12 @@
                   "ci_lower": 1.324032,
                   "ci_upper": 1.525799
                 },
+                "quantile_efficiency": {
+                  "mean": 1.553683,
+                  "std": 0.0588,
+                  "ci_lower": 1.447224,
+                  "ci_upper": 1.657748
+                },
                 "singleton_rate": {
                   "mean": 0.569433,
                   "std": 0.054583,
@@ -2668,6 +2932,12 @@
                   "std": 0.078367,
                   "ci_lower": 1.42277,
                   "ci_upper": 1.727032
+                },
+                "quantile_efficiency": {
+                  "mean": 1.759077,
+                  "std": 0.038039,
+                  "ci_lower": 1.672718,
+                  "ci_upper": 1.826894
                 },
                 "singleton_rate": {
                   "mean": 0.417833,
@@ -2738,6 +3008,12 @@
                   "ci_lower": 1.400146,
                   "ci_upper": 1.539347
                 },
+                "quantile_efficiency": {
+                  "mean": 1.703926,
+                  "std": 0.045152,
+                  "ci_lower": 1.62071,
+                  "ci_upper": 1.786352
+                },
                 "singleton_rate": {
                   "mean": 0.51676,
                   "std": 0.038595,
@@ -2805,6 +3081,12 @@
                   "std": 0.134087,
                   "ci_lower": 1.258287,
                   "ci_upper": 1.74948
+                },
+                "quantile_efficiency": {
+                  "mean": 1.721423,
+                  "std": 0.044657,
+                  "ci_lower": 1.637977,
+                  "ci_upper": 1.806775
                 },
                 "singleton_rate": {
                   "mean": 0.453847,
@@ -2875,6 +3157,12 @@
                   "ci_lower": 1.295721,
                   "ci_upper": 1.477273
                 },
+                "quantile_efficiency": {
+                  "mean": 1.632947,
+                  "std": 0.070531,
+                  "ci_lower": 1.484918,
+                  "ci_upper": 1.76407
+                },
                 "singleton_rate": {
                   "mean": 0.62177,
                   "std": 0.050768,
@@ -2942,6 +3230,12 @@
                   "std": 0.075758,
                   "ci_lower": 1.287916,
                   "ci_upper": 1.569427
+                },
+                "quantile_efficiency": {
+                  "mean": 1.610578,
+                  "std": 0.038684,
+                  "ci_lower": 1.517577,
+                  "ci_upper": 1.676586
                 },
                 "singleton_rate": {
                   "mean": 0.553151,
@@ -3012,6 +3306,12 @@
                   "ci_lower": 1.393608,
                   "ci_upper": 1.497998
                 },
+                "quantile_efficiency": {
+                  "mean": 1.61544,
+                  "std": 0.029501,
+                  "ci_lower": 1.564299,
+                  "ci_upper": 1.665915
+                },
                 "singleton_rate": {
                   "mean": 0.548214,
                   "std": 0.025836,
@@ -3079,6 +3379,12 @@
                   "std": 0.044612,
                   "ci_lower": 1.493559,
                   "ci_upper": 1.667214
+                },
+                "quantile_efficiency": {
+                  "mean": 1.761975,
+                  "std": 0.019785,
+                  "ci_lower": 1.724018,
+                  "ci_upper": 1.801558
                 },
                 "singleton_rate": {
                   "mean": 0.417296,
@@ -3149,6 +3455,12 @@
                   "ci_lower": 1.501684,
                   "ci_upper": 1.580253
                 },
+                "quantile_efficiency": {
+                  "mean": 1.74275,
+                  "std": 0.022859,
+                  "ci_lower": 1.696847,
+                  "ci_upper": 1.788456
+                },
                 "singleton_rate": {
                   "mean": 0.458606,
                   "std": 0.020416,
@@ -3216,6 +3528,12 @@
                   "std": 0.037849,
                   "ci_lower": 1.59308,
                   "ci_upper": 1.748144
+                },
+                "quantile_efficiency": {
+                  "mean": 1.858604,
+                  "std": 0.021302,
+                  "ci_lower": 1.820469,
+                  "ci_upper": 1.897227
                 },
                 "singleton_rate": {
                   "mean": 0.327959,
@@ -3286,6 +3604,12 @@
                   "ci_lower": 1.541697,
                   "ci_upper": 1.623772
                 },
+                "quantile_efficiency": {
+                  "mean": 1.825504,
+                  "std": 0.026861,
+                  "ci_lower": 1.77842,
+                  "ci_upper": 1.873613
+                },
                 "singleton_rate": {
                   "mean": 0.41805,
                   "std": 0.021946,
@@ -3341,6 +3665,12 @@
               "ci_lower": 1.542761,
               "ci_upper": 1.583062
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.732355,
+              "std": 0.006211,
+              "ci_lower": 1.721163,
+              "ci_upper": 1.742912
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.440708,
               "std": 0.010508,
@@ -3366,6 +3696,12 @@
               "ci_upper": 0.023151
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.011821,
+              "std": 0.009742,
+              "ci_lower": 0.000384,
+              "ci_upper": 0.031623
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.017413,
               "std": 0.014413,
               "ci_lower": 0.000469,
@@ -3383,6 +3719,12 @@
               "ci_lower": 1.542774,
               "ci_upper": 1.582924
             },
+            "global_overall_efficiency": {
+              "mean": 1.732341,
+              "std": 0.006191,
+              "ci_lower": 1.721128,
+              "ci_upper": 1.742879
+            },
             "global_overall_singleton_rate": {
               "mean": 0.440743,
               "std": 0.010454,
@@ -3396,6 +3738,12 @@
               "ci_upper": 0.012376
             },
             "global_efficiency_gap": {
+              "mean": 0.011336,
+              "std": 0.009338,
+              "ci_lower": 0.000126,
+              "ci_upper": 0.029723
+            },
+            "global_set_size_gap": {
               "mean": 0.009753,
               "std": 0.007667,
               "ci_lower": 0.000531,
@@ -3432,6 +3780,12 @@
                   "std": 0.01056,
                   "ci_lower": 1.542486,
                   "ci_upper": 1.584272
+                },
+                "quantile_efficiency": {
+                  "mean": 1.732764,
+                  "std": 0.006207,
+                  "ci_lower": 1.721292,
+                  "ci_upper": 1.742892
                 },
                 "singleton_rate": {
                   "mean": 0.440287,
@@ -3502,6 +3856,12 @@
                   "ci_lower": 1.542855,
                   "ci_upper": 1.583804
                 },
+                "quantile_efficiency": {
+                  "mean": 1.732656,
+                  "std": 0.006198,
+                  "ci_lower": 1.721064,
+                  "ci_upper": 1.742899
+                },
                 "singleton_rate": {
                   "mean": 0.440498,
                   "std": 0.010495,
@@ -3569,6 +3929,12 @@
                   "std": 0.021976,
                   "ci_lower": 1.50524,
                   "ci_upper": 1.585909
+                },
+                "quantile_efficiency": {
+                  "mean": 1.7232,
+                  "std": 0.013302,
+                  "ci_lower": 1.698712,
+                  "ci_upper": 1.745182
                 },
                 "singleton_rate": {
                   "mean": 0.450119,
@@ -3639,6 +4005,12 @@
                   "ci_lower": 1.527698,
                   "ci_upper": 1.580743
                 },
+                "quantile_efficiency": {
+                  "mean": 1.725296,
+                  "std": 0.013836,
+                  "ci_lower": 1.700018,
+                  "ci_upper": 1.752593
+                },
                 "singleton_rate": {
                   "mean": 0.446218,
                   "std": 0.014378,
@@ -3698,6 +4070,12 @@
               "ci_lower": 1.544638,
               "ci_upper": 1.579991
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.735038,
+              "std": 0.006576,
+              "ci_lower": 1.723341,
+              "ci_upper": 1.746336
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.438485,
               "std": 0.01103,
@@ -3723,6 +4101,12 @@
               "ci_upper": 0.066743
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.127439,
+              "std": 0.023146,
+              "ci_lower": 0.083661,
+              "ci_upper": 0.169865
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.147238,
               "std": 0.043616,
               "ci_lower": 0.064609,
@@ -3740,6 +4124,12 @@
               "ci_lower": 1.544029,
               "ci_upper": 1.579669
             },
+            "global_overall_efficiency": {
+              "mean": 1.734005,
+              "std": 0.006426,
+              "ci_lower": 1.722612,
+              "ci_upper": 1.74493
+            },
             "global_overall_singleton_rate": {
               "mean": 0.439135,
               "std": 0.010722,
@@ -3753,6 +4143,12 @@
               "ci_upper": 0.049398
             },
             "global_efficiency_gap": {
+              "mean": 0.147014,
+              "std": 0.021102,
+              "ci_lower": 0.112274,
+              "ci_upper": 0.193121
+            },
+            "global_set_size_gap": {
               "mean": 0.154194,
               "std": 0.01945,
               "ci_lower": 0.124954,
@@ -3789,6 +4185,12 @@
                   "std": 0.010888,
                   "ci_lower": 1.558108,
                   "ci_upper": 1.599124
+                },
+                "quantile_efficiency": {
+                  "mean": 1.754112,
+                  "std": 0.006945,
+                  "ci_lower": 1.740817,
+                  "ci_upper": 1.766286
                 },
                 "singleton_rate": {
                   "mean": 0.421381,
@@ -3859,6 +4261,12 @@
                   "ci_lower": 1.572551,
                   "ci_upper": 1.609532
                 },
+                "quantile_efficiency": {
+                  "mean": 1.759315,
+                  "std": 0.007505,
+                  "ci_lower": 1.745023,
+                  "ci_upper": 1.773109
+                },
                 "singleton_rate": {
                   "mean": 0.410429,
                   "std": 0.0106,
@@ -3926,6 +4334,12 @@
                   "std": 0.019778,
                   "ci_lower": 1.502956,
                   "ci_upper": 1.574614
+                },
+                "quantile_efficiency": {
+                  "mean": 1.707364,
+                  "std": 0.011974,
+                  "ci_lower": 1.683531,
+                  "ci_upper": 1.727649
                 },
                 "singleton_rate": {
                   "mean": 0.462441,
@@ -3996,6 +4410,12 @@
                   "ci_lower": 1.507264,
                   "ci_upper": 1.55624
                 },
+                "quantile_efficiency": {
+                  "mean": 1.704346,
+                  "std": 0.011806,
+                  "ci_lower": 1.68032,
+                  "ci_upper": 1.727883
+                },
                 "singleton_rate": {
                   "mean": 0.46838,
                   "std": 0.014239,
@@ -4063,6 +4483,12 @@
                   "std": 0.025678,
                   "ci_lower": 1.540745,
                   "ci_upper": 1.632529
+                },
+                "quantile_efficiency": {
+                  "mean": 1.76226,
+                  "std": 0.013188,
+                  "ci_lower": 1.735486,
+                  "ci_upper": 1.783357
                 },
                 "singleton_rate": {
                   "mean": 0.415859,
@@ -4133,6 +4559,12 @@
                   "ci_lower": 1.548354,
                   "ci_upper": 1.605821
                 },
+                "quantile_efficiency": {
+                  "mean": 1.758672,
+                  "std": 0.013029,
+                  "ci_lower": 1.731784,
+                  "ci_upper": 1.780742
+                },
                 "singleton_rate": {
                   "mean": 0.422587,
                   "std": 0.015841,
@@ -4200,6 +4632,12 @@
                   "std": 0.059689,
                   "ci_lower": 1.39198,
                   "ci_upper": 1.606152
+                },
+                "quantile_efficiency": {
+                  "mean": 1.690641,
+                  "std": 0.026853,
+                  "ci_lower": 1.62879,
+                  "ci_upper": 1.731808
                 },
                 "singleton_rate": {
                   "mean": 0.48067,
@@ -4270,6 +4708,12 @@
                   "ci_lower": 1.388491,
                   "ci_upper": 1.487045
                 },
+                "quantile_efficiency": {
+                  "mean": 1.64243,
+                  "std": 0.02365,
+                  "ci_lower": 1.60537,
+                  "ci_upper": 1.684327
+                },
                 "singleton_rate": {
                   "mean": 0.559441,
                   "std": 0.024905,
@@ -4337,6 +4781,12 @@
                   "std": 0.056745,
                   "ci_lower": 1.366321,
                   "ci_upper": 1.589514
+                },
+                "quantile_efficiency": {
+                  "mean": 1.640121,
+                  "std": 0.024783,
+                  "ci_lower": 1.59428,
+                  "ci_upper": 1.690935
                 },
                 "singleton_rate": {
                   "mean": 0.519248,
@@ -4407,6 +4857,12 @@
                   "ci_lower": 1.418455,
                   "ci_upper": 1.504256
                 },
+                "quantile_efficiency": {
+                  "mean": 1.627285,
+                  "std": 0.026922,
+                  "ci_lower": 1.577676,
+                  "ci_upper": 1.67825
+                },
                 "singleton_rate": {
                   "mean": 0.538256,
                   "std": 0.022189,
@@ -4474,6 +4930,12 @@
                   "std": 0.057822,
                   "ci_lower": 1.415494,
                   "ci_upper": 1.64739
+                },
+                "quantile_efficiency": {
+                  "mean": 1.703383,
+                  "std": 0.027489,
+                  "ci_lower": 1.645498,
+                  "ci_upper": 1.752142
                 },
                 "singleton_rate": {
                   "mean": 0.464422,
@@ -4544,6 +5006,12 @@
                   "ci_lower": 1.471684,
                   "ci_upper": 1.574199
                 },
+                "quantile_efficiency": {
+                  "mean": 1.696134,
+                  "std": 0.027203,
+                  "ci_lower": 1.646417,
+                  "ci_upper": 1.745937
+                },
                 "singleton_rate": {
                   "mean": 0.473176,
                   "std": 0.025138,
@@ -4611,6 +5079,12 @@
                   "std": 0.046767,
                   "ci_lower": 1.440216,
                   "ci_upper": 1.614457
+                },
+                "quantile_efficiency": {
+                  "mean": 1.697114,
+                  "std": 0.026707,
+                  "ci_lower": 1.649901,
+                  "ci_upper": 1.742256
                 },
                 "singleton_rate": {
                   "mean": 0.476514,
@@ -4681,6 +5155,12 @@
                   "ci_lower": 1.451976,
                   "ci_upper": 1.553512
                 },
+                "quantile_efficiency": {
+                  "mean": 1.687212,
+                  "std": 0.029526,
+                  "ci_lower": 1.63281,
+                  "ci_upper": 1.742088
+                },
                 "singleton_rate": {
                   "mean": 0.494847,
                   "std": 0.025986,
@@ -4736,6 +5216,12 @@
               "ci_lower": 1.544177,
               "ci_upper": 1.579876
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.73629,
+              "std": 0.006514,
+              "ci_lower": 1.72412,
+              "ci_upper": 1.747781
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.437431,
               "std": 0.010707,
@@ -4761,6 +5247,12 @@
               "ci_upper": 0.167468
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.349804,
+              "std": 0.05582,
+              "ci_lower": 0.264475,
+              "ci_upper": 0.461238
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.367872,
               "std": 0.073366,
               "ci_lower": 0.232986,
@@ -4778,6 +5270,12 @@
               "ci_lower": 1.544029,
               "ci_upper": 1.579669
             },
+            "global_overall_efficiency": {
+              "mean": 1.734005,
+              "std": 0.006426,
+              "ci_lower": 1.722612,
+              "ci_upper": 1.74493
+            },
             "global_overall_singleton_rate": {
               "mean": 0.439135,
               "std": 0.010722,
@@ -4791,6 +5289,12 @@
               "ci_upper": 0.102339
             },
             "global_efficiency_gap": {
+              "mean": 0.325775,
+              "std": 0.049996,
+              "ci_lower": 0.244798,
+              "ci_upper": 0.41883
+            },
+            "global_set_size_gap": {
               "mean": 0.269623,
               "std": 0.049361,
               "ci_lower": 0.189531,
@@ -4827,6 +5331,12 @@
                   "std": 0.012734,
                   "ci_lower": 1.530831,
                   "ci_upper": 1.576641
+                },
+                "quantile_efficiency": {
+                  "mean": 1.726038,
+                  "std": 0.007501,
+                  "ci_lower": 1.712549,
+                  "ci_upper": 1.739597
                 },
                 "singleton_rate": {
                   "mean": 0.446433,
@@ -4897,6 +5407,12 @@
                   "ci_lower": 1.54205,
                   "ci_upper": 1.579584
                 },
+                "quantile_efficiency": {
+                  "mean": 1.729969,
+                  "std": 0.007605,
+                  "ci_lower": 1.713983,
+                  "ci_upper": 1.743204
+                },
                 "singleton_rate": {
                   "mean": 0.438726,
                   "std": 0.011162,
@@ -4964,6 +5480,12 @@
                   "std": 0.011076,
                   "ci_lower": 1.572157,
                   "ci_upper": 1.610441
+                },
+                "quantile_efficiency": {
+                  "mean": 1.76992,
+                  "std": 0.007424,
+                  "ci_lower": 1.753471,
+                  "ci_upper": 1.782768
                 },
                 "singleton_rate": {
                   "mean": 0.407256,
@@ -5034,6 +5556,12 @@
                   "ci_lower": 1.591896,
                   "ci_upper": 1.627772
                 },
+                "quantile_efficiency": {
+                  "mean": 1.77703,
+                  "std": 0.007763,
+                  "ci_lower": 1.760375,
+                  "ci_upper": 1.79033
+                },
                 "singleton_rate": {
                   "mean": 0.390783,
                   "std": 0.010222,
@@ -5101,6 +5629,12 @@
                   "std": 0.024885,
                   "ci_lower": 1.588171,
                   "ci_upper": 1.67991
+                },
+                "quantile_efficiency": {
+                  "mean": 1.810993,
+                  "std": 0.010748,
+                  "ci_lower": 1.791013,
+                  "ci_upper": 1.83034
                 },
                 "singleton_rate": {
                   "mean": 0.365334,
@@ -5171,6 +5705,12 @@
                   "ci_lower": 1.587676,
                   "ci_upper": 1.643594
                 },
+                "quantile_efficiency": {
+                  "mean": 1.80175,
+                  "std": 0.01156,
+                  "ci_lower": 1.777909,
+                  "ci_upper": 1.821541
+                },
                 "singleton_rate": {
                   "mean": 0.3848,
                   "std": 0.014542,
@@ -5238,6 +5778,12 @@
                   "std": 0.028024,
                   "ci_lower": 1.520854,
                   "ci_upper": 1.61136
+                },
+                "quantile_efficiency": {
+                  "mean": 1.736393,
+                  "std": 0.015123,
+                  "ci_lower": 1.70658,
+                  "ci_upper": 1.764803
                 },
                 "singleton_rate": {
                   "mean": 0.435295,
@@ -5308,6 +5854,12 @@
                   "ci_lower": 1.537737,
                   "ci_upper": 1.597755
                 },
+                "quantile_efficiency": {
+                  "mean": 1.739376,
+                  "std": 0.016358,
+                  "ci_lower": 1.705099,
+                  "ci_upper": 1.766442
+                },
                 "singleton_rate": {
                   "mean": 0.429208,
                   "std": 0.01698,
@@ -5375,6 +5927,12 @@
                   "std": 0.036127,
                   "ci_lower": 1.498535,
                   "ci_upper": 1.638775
+                },
+                "quantile_efficiency": {
+                  "mean": 1.742402,
+                  "std": 0.016244,
+                  "ci_lower": 1.711024,
+                  "ci_upper": 1.771054
                 },
                 "singleton_rate": {
                   "mean": 0.433502,
@@ -5445,6 +6003,12 @@
                   "ci_lower": 1.514422,
                   "ci_upper": 1.580867
                 },
+                "quantile_efficiency": {
+                  "mean": 1.732296,
+                  "std": 0.016611,
+                  "ci_lower": 1.702718,
+                  "ci_upper": 1.764996
+                },
                 "singleton_rate": {
                   "mean": 0.454317,
                   "std": 0.018063,
@@ -5512,6 +6076,12 @@
                   "std": 0.046596,
                   "ci_lower": 1.436067,
                   "ci_upper": 1.611497
+                },
+                "quantile_efficiency": {
+                  "mean": 1.695529,
+                  "std": 0.02264,
+                  "ci_lower": 1.649953,
+                  "ci_upper": 1.736969
                 },
                 "singleton_rate": {
                   "mean": 0.477857,
@@ -5582,6 +6152,12 @@
                   "ci_lower": 1.478427,
                   "ci_upper": 1.556535
                 },
+                "quantile_efficiency": {
+                  "mean": 1.695182,
+                  "std": 0.019293,
+                  "ci_lower": 1.649218,
+                  "ci_upper": 1.728361
+                },
                 "singleton_rate": {
                   "mean": 0.479521,
                   "std": 0.019596,
@@ -5649,6 +6225,12 @@
                   "std": 0.037506,
                   "ci_lower": 1.456294,
                   "ci_upper": 1.594314
+                },
+                "quantile_efficiency": {
+                  "mean": 1.689101,
+                  "std": 0.020178,
+                  "ci_lower": 1.653726,
+                  "ci_upper": 1.727669
                 },
                 "singleton_rate": {
                   "mean": 0.47607,
@@ -5719,6 +6301,12 @@
                   "ci_lower": 1.443997,
                   "ci_upper": 1.526518
                 },
+                "quantile_efficiency": {
+                  "mean": 1.668389,
+                  "std": 0.021804,
+                  "ci_lower": 1.625816,
+                  "ci_upper": 1.706189
+                },
                 "singleton_rate": {
                   "mean": 0.516036,
                   "std": 0.021034,
@@ -5786,6 +6374,12 @@
                   "std": 0.038869,
                   "ci_lower": 1.546998,
                   "ci_upper": 1.687962
+                },
+                "quantile_efficiency": {
+                  "mean": 1.803346,
+                  "std": 0.014098,
+                  "ci_lower": 1.771415,
+                  "ci_upper": 1.826599
                 },
                 "singleton_rate": {
                   "mean": 0.375336,
@@ -5856,6 +6450,12 @@
                   "ci_lower": 1.567696,
                   "ci_upper": 1.630501
                 },
+                "quantile_efficiency": {
+                  "mean": 1.790155,
+                  "std": 0.017047,
+                  "ci_lower": 1.756174,
+                  "ci_upper": 1.820898
+                },
                 "singleton_rate": {
                   "mean": 0.397301,
                   "std": 0.016751,
@@ -5923,6 +6523,12 @@
                   "std": 0.048367,
                   "ci_lower": 1.442404,
                   "ci_upper": 1.608244
+                },
+                "quantile_efficiency": {
+                  "mean": 1.690102,
+                  "std": 0.022984,
+                  "ci_lower": 1.643837,
+                  "ci_upper": 1.733136
                 },
                 "singleton_rate": {
                   "mean": 0.476194,
@@ -5993,6 +6599,12 @@
                   "ci_lower": 1.447169,
                   "ci_upper": 1.540128
                 },
+                "quantile_efficiency": {
+                  "mean": 1.672225,
+                  "std": 0.024594,
+                  "ci_lower": 1.626755,
+                  "ci_upper": 1.720962
+                },
                 "singleton_rate": {
                   "mean": 0.504991,
                   "std": 0.023654,
@@ -6060,6 +6672,12 @@
                   "std": 0.048918,
                   "ci_lower": 1.374947,
                   "ci_upper": 1.56019
+                },
+                "quantile_efficiency": {
+                  "mean": 1.625693,
+                  "std": 0.031511,
+                  "ci_lower": 1.57314,
+                  "ci_upper": 1.699788
                 },
                 "singleton_rate": {
                   "mean": 0.538483,
@@ -6130,6 +6748,12 @@
                   "ci_lower": 1.400251,
                   "ci_upper": 1.52394
                 },
+                "quantile_efficiency": {
+                  "mean": 1.62214,
+                  "std": 0.032363,
+                  "ci_lower": 1.564631,
+                  "ci_upper": 1.691321
+                },
                 "singleton_rate": {
                   "mean": 0.545106,
                   "std": 0.030984,
@@ -6197,6 +6821,12 @@
                   "std": 0.079891,
                   "ci_lower": 1.214509,
                   "ci_upper": 1.512962
+                },
+                "quantile_efficiency": {
+                  "mean": 1.518179,
+                  "std": 0.058154,
+                  "ci_lower": 1.411707,
+                  "ci_upper": 1.620086
                 },
                 "singleton_rate": {
                   "mean": 0.645459,
@@ -6267,6 +6897,12 @@
                   "ci_lower": 1.313004,
                   "ci_upper": 1.521106
                 },
+                "quantile_efficiency": {
+                  "mean": 1.553187,
+                  "std": 0.0605,
+                  "ci_lower": 1.440613,
+                  "ci_upper": 1.658355
+                },
                 "singleton_rate": {
                   "mean": 0.574018,
                   "std": 0.056326,
@@ -6334,6 +6970,12 @@
                   "std": 0.078592,
                   "ci_lower": 1.393089,
                   "ci_upper": 1.708946
+                },
+                "quantile_efficiency": {
+                  "mean": 1.740548,
+                  "std": 0.040534,
+                  "ci_lower": 1.657749,
+                  "ci_upper": 1.811776
                 },
                 "singleton_rate": {
                   "mean": 0.435765,
@@ -6404,6 +7046,12 @@
                   "ci_lower": 1.40385,
                   "ci_upper": 1.553285
                 },
+                "quantile_efficiency": {
+                  "mean": 1.705936,
+                  "std": 0.04667,
+                  "ci_lower": 1.624514,
+                  "ci_upper": 1.790872
+                },
                 "singleton_rate": {
                   "mean": 0.506276,
                   "std": 0.042943,
@@ -6471,6 +7119,12 @@
                   "std": 0.157593,
                   "ci_lower": 1.238573,
                   "ci_upper": 1.761236
+                },
+                "quantile_efficiency": {
+                  "mean": 1.699518,
+                  "std": 0.063649,
+                  "ci_lower": 1.586056,
+                  "ci_upper": 1.824284
                 },
                 "singleton_rate": {
                   "mean": 0.480759,
@@ -6541,6 +7195,12 @@
                   "ci_lower": 1.294262,
                   "ci_upper": 1.48175
                 },
+                "quantile_efficiency": {
+                  "mean": 1.604918,
+                  "std": 0.060064,
+                  "ci_lower": 1.470748,
+                  "ci_upper": 1.704451
+                },
                 "singleton_rate": {
                   "mean": 0.608571,
                   "std": 0.055412,
@@ -6608,6 +7268,12 @@
                   "std": 0.055568,
                   "ci_lower": 1.301698,
                   "ci_upper": 1.529151
+                },
+                "quantile_efficiency": {
+                  "mean": 1.589283,
+                  "std": 0.027713,
+                  "ci_lower": 1.530844,
+                  "ci_upper": 1.645447
                 },
                 "singleton_rate": {
                   "mean": 0.574315,
@@ -6678,6 +7344,12 @@
                   "ci_lower": 1.409576,
                   "ci_upper": 1.515323
                 },
+                "quantile_efficiency": {
+                  "mean": 1.606128,
+                  "std": 0.02938,
+                  "ci_lower": 1.5535,
+                  "ci_upper": 1.6583
+                },
                 "singleton_rate": {
                   "mean": 0.540579,
                   "std": 0.027005,
@@ -6745,6 +7417,12 @@
                   "std": 0.053535,
                   "ci_lower": 1.495631,
                   "ci_upper": 1.682306
+                },
+                "quantile_efficiency": {
+                  "mean": 1.772085,
+                  "std": 0.023184,
+                  "ci_lower": 1.726818,
+                  "ci_upper": 1.812503
                 },
                 "singleton_rate": {
                   "mean": 0.406761,
@@ -6815,6 +7493,12 @@
                   "ci_lower": 1.495621,
                   "ci_upper": 1.579981
                 },
+                "quantile_efficiency": {
+                  "mean": 1.747878,
+                  "std": 0.0231,
+                  "ci_lower": 1.704513,
+                  "ci_upper": 1.795219
+                },
                 "singleton_rate": {
                   "mean": 0.458001,
                   "std": 0.023457,
@@ -6882,6 +7566,12 @@
                   "std": 0.037082,
                   "ci_lower": 1.61352,
                   "ci_upper": 1.748223
+                },
+                "quantile_efficiency": {
+                  "mean": 1.86272,
+                  "std": 0.024497,
+                  "ci_lower": 1.81303,
+                  "ci_upper": 1.902692
                 },
                 "singleton_rate": {
                   "mean": 0.321587,
@@ -6952,6 +7642,12 @@
                   "ci_lower": 1.595868,
                   "ci_upper": 1.679892
                 },
+                "quantile_efficiency": {
+                  "mean": 1.857458,
+                  "std": 0.026261,
+                  "ci_lower": 1.806935,
+                  "ci_upper": 1.899738
+                },
                 "singleton_rate": {
                   "mean": 0.361588,
                   "std": 0.022981,
@@ -7007,6 +7703,12 @@
               "ci_lower": 1.54397,
               "ci_upper": 1.579496
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.733963,
+              "std": 0.006412,
+              "ci_lower": 1.722432,
+              "ci_upper": 1.74494
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.439186,
               "std": 0.010704,
@@ -7032,6 +7734,12 @@
               "ci_upper": 0.019784
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.012207,
+              "std": 0.009205,
+              "ci_lower": 0.000891,
+              "ci_upper": 0.029401
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.017285,
               "std": 0.012339,
               "ci_lower": 0.001312,
@@ -7049,6 +7757,12 @@
               "ci_lower": 1.544029,
               "ci_upper": 1.579669
             },
+            "global_overall_efficiency": {
+              "mean": 1.734005,
+              "std": 0.006426,
+              "ci_lower": 1.722612,
+              "ci_upper": 1.74493
+            },
             "global_overall_singleton_rate": {
               "mean": 0.439135,
               "std": 0.010722,
@@ -7062,6 +7776,12 @@
               "ci_upper": 0.01348
             },
             "global_efficiency_gap": {
+              "mean": 0.010174,
+              "std": 0.008718,
+              "ci_lower": 0.00073,
+              "ci_upper": 0.032212
+            },
+            "global_set_size_gap": {
               "mean": 0.008935,
               "std": 0.006245,
               "ci_lower": 0.000493,
@@ -7098,6 +7818,12 @@
                   "std": 0.010692,
                   "ci_lower": 1.544592,
                   "ci_upper": 1.580345
+                },
+                "quantile_efficiency": {
+                  "mean": 1.734398,
+                  "std": 0.006353,
+                  "ci_lower": 1.722919,
+                  "ci_upper": 1.744978
                 },
                 "singleton_rate": {
                   "mean": 0.43877,
@@ -7168,6 +7894,12 @@
                   "ci_lower": 1.543895,
                   "ci_upper": 1.579729
                 },
+                "quantile_efficiency": {
+                  "mean": 1.73416,
+                  "std": 0.006397,
+                  "ci_lower": 1.722329,
+                  "ci_upper": 1.744854
+                },
                 "singleton_rate": {
                   "mean": 0.439278,
                   "std": 0.010723,
@@ -7235,6 +7967,12 @@
                   "std": 0.021486,
                   "ci_lower": 1.51389,
                   "ci_upper": 1.5924
+                },
+                "quantile_efficiency": {
+                  "mean": 1.724205,
+                  "std": 0.013508,
+                  "ci_lower": 1.701687,
+                  "ci_upper": 1.747146
                 },
                 "singleton_rate": {
                   "mean": 0.448493,
@@ -7305,6 +8043,12 @@
                   "ci_lower": 1.535857,
                   "ci_upper": 1.591066
                 },
+                "quantile_efficiency": {
+                  "mean": 1.730555,
+                  "std": 0.014469,
+                  "ci_lower": 1.701959,
+                  "ci_upper": 1.760129
+                },
                 "singleton_rate": {
                   "mean": 0.435969,
                   "std": 0.014759,
@@ -7364,6 +8108,12 @@
               "ci_lower": 1.581925,
               "ci_upper": 1.626222
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.77965,
+              "std": 0.006097,
+              "ci_lower": 1.768368,
+              "ci_upper": 1.789829
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.398666,
               "std": 0.011644,
@@ -7389,6 +8139,12 @@
               "ci_upper": 0.061964
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.137459,
+              "std": 0.025079,
+              "ci_lower": 0.088462,
+              "ci_upper": 0.180571
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.156621,
               "std": 0.045518,
               "ci_lower": 0.076952,
@@ -7406,6 +8162,12 @@
               "ci_lower": 1.581602,
               "ci_upper": 1.625687
             },
+            "global_overall_efficiency": {
+              "mean": 1.778942,
+              "std": 0.005899,
+              "ci_lower": 1.767967,
+              "ci_upper": 1.788489
+            },
             "global_overall_singleton_rate": {
               "mean": 0.399194,
               "std": 0.011351,
@@ -7419,6 +8181,12 @@
               "ci_upper": 0.05491
             },
             "global_efficiency_gap": {
+              "mean": 0.146601,
+              "std": 0.023629,
+              "ci_lower": 0.104272,
+              "ci_upper": 0.196322
+            },
+            "global_set_size_gap": {
               "mean": 0.166979,
               "std": 0.016326,
               "ci_lower": 0.138173,
@@ -7455,6 +8223,12 @@
                   "std": 0.013377,
                   "ci_lower": 1.592267,
                   "ci_upper": 1.644591
+                },
+                "quantile_efficiency": {
+                  "mean": 1.795193,
+                  "std": 0.006963,
+                  "ci_lower": 1.782553,
+                  "ci_upper": 1.807948
                 },
                 "singleton_rate": {
                   "mean": 0.384965,
@@ -7525,6 +8299,12 @@
                   "ci_lower": 1.616473,
                   "ci_upper": 1.661825
                 },
+                "quantile_efficiency": {
+                  "mean": 1.805401,
+                  "std": 0.007139,
+                  "ci_lower": 1.789958,
+                  "ci_upper": 1.81975
+                },
                 "singleton_rate": {
                   "mean": 0.362453,
                   "std": 0.011925,
@@ -7592,6 +8372,12 @@
                   "std": 0.01831,
                   "ci_lower": 1.54992,
                   "ci_upper": 1.622048
+                },
+                "quantile_efficiency": {
+                  "mean": 1.754951,
+                  "std": 0.011324,
+                  "ci_lower": 1.731953,
+                  "ci_upper": 1.77621
                 },
                 "singleton_rate": {
                   "mean": 0.419939,
@@ -7662,6 +8448,12 @@
                   "ci_lower": 1.537628,
                   "ci_upper": 1.596611
                 },
+                "quantile_efficiency": {
+                  "mean": 1.747193,
+                  "std": 0.011519,
+                  "ci_lower": 1.722772,
+                  "ci_upper": 1.769248
+                },
                 "singleton_rate": {
                   "mean": 0.436317,
                   "std": 0.014588,
@@ -7729,6 +8521,12 @@
                   "std": 0.026471,
                   "ci_lower": 1.581727,
                   "ci_upper": 1.685859
+                },
+                "quantile_efficiency": {
+                  "mean": 1.816612,
+                  "std": 0.01169,
+                  "ci_lower": 1.791941,
+                  "ci_upper": 1.83711
                 },
                 "singleton_rate": {
                   "mean": 0.364633,
@@ -7799,6 +8597,12 @@
                   "ci_lower": 1.571081,
                   "ci_upper": 1.633988
                 },
+                "quantile_efficiency": {
+                  "mean": 1.802707,
+                  "std": 0.011294,
+                  "ci_lower": 1.780737,
+                  "ci_upper": 1.82488
+                },
                 "singleton_rate": {
                   "mean": 0.396961,
                   "std": 0.015507,
@@ -7866,6 +8670,12 @@
                   "std": 0.052342,
                   "ci_lower": 1.468386,
                   "ci_upper": 1.657682
+                },
+                "quantile_efficiency": {
+                  "mean": 1.746025,
+                  "std": 0.019427,
+                  "ci_lower": 1.711016,
+                  "ci_upper": 1.781788
                 },
                 "singleton_rate": {
                   "mean": 0.430637,
@@ -7936,6 +8746,12 @@
                   "ci_lower": 1.443589,
                   "ci_upper": 1.516424
                 },
+                "quantile_efficiency": {
+                  "mean": 1.695673,
+                  "std": 0.01995,
+                  "ci_lower": 1.658816,
+                  "ci_upper": 1.73291
+                },
                 "singleton_rate": {
                   "mean": 0.523039,
                   "std": 0.02048,
@@ -8003,6 +8819,12 @@
                   "std": 0.056571,
                   "ci_lower": 1.412463,
                   "ci_upper": 1.610156
+                },
+                "quantile_efficiency": {
+                  "mean": 1.681003,
+                  "std": 0.025777,
+                  "ci_lower": 1.636221,
+                  "ci_upper": 1.728
                 },
                 "singleton_rate": {
                   "mean": 0.487218,
@@ -8073,6 +8895,12 @@
                   "ci_lower": 1.439346,
                   "ci_upper": 1.538455
                 },
+                "quantile_efficiency": {
+                  "mean": 1.66673,
+                  "std": 0.026995,
+                  "ci_lower": 1.616124,
+                  "ci_upper": 1.715668
+                },
                 "singleton_rate": {
                   "mean": 0.512545,
                   "std": 0.02635,
@@ -8140,6 +8968,12 @@
                   "std": 0.055063,
                   "ci_lower": 1.470314,
                   "ci_upper": 1.672563
+                },
+                "quantile_efficiency": {
+                  "mean": 1.739362,
+                  "std": 0.028851,
+                  "ci_lower": 1.684889,
+                  "ci_upper": 1.79738
                 },
                 "singleton_rate": {
                   "mean": 0.432974,
@@ -8210,6 +9044,12 @@
                   "ci_lower": 1.495622,
                   "ci_upper": 1.596235
                 },
+                "quantile_efficiency": {
+                  "mean": 1.726047,
+                  "std": 0.028524,
+                  "ci_lower": 1.658625,
+                  "ci_upper": 1.776161
+                },
                 "singleton_rate": {
                   "mean": 0.453439,
                   "std": 0.026516,
@@ -8277,6 +9117,12 @@
                   "std": 0.053293,
                   "ci_lower": 1.489532,
                   "ci_upper": 1.669819
+                },
+                "quantile_efficiency": {
+                  "mean": 1.752302,
+                  "std": 0.029487,
+                  "ci_lower": 1.701119,
+                  "ci_upper": 1.809858
                 },
                 "singleton_rate": {
                   "mean": 0.427858,
@@ -8347,6 +9193,12 @@
                   "ci_lower": 1.508368,
                   "ci_upper": 1.600646
                 },
+                "quantile_efficiency": {
+                  "mean": 1.735243,
+                  "std": 0.029941,
+                  "ci_lower": 1.675897,
+                  "ci_upper": 1.79738
+                },
                 "singleton_rate": {
                   "mean": 0.450154,
                   "std": 0.025316,
@@ -8402,6 +9254,12 @@
               "ci_lower": 1.580752,
               "ci_upper": 1.626151
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.779235,
+              "std": 0.006003,
+              "ci_lower": 1.767535,
+              "ci_upper": 1.788753
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.399226,
               "std": 0.011375,
@@ -8427,6 +9285,12 @@
               "ci_upper": 0.149091
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.297174,
+              "std": 0.067107,
+              "ci_lower": 0.180125,
+              "ci_upper": 0.42904
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.327854,
               "std": 0.07756,
               "ci_lower": 0.195617,
@@ -8444,6 +9308,12 @@
               "ci_lower": 1.581602,
               "ci_upper": 1.625687
             },
+            "global_overall_efficiency": {
+              "mean": 1.778942,
+              "std": 0.005899,
+              "ci_lower": 1.767967,
+              "ci_upper": 1.788489
+            },
             "global_overall_singleton_rate": {
               "mean": 0.399194,
               "std": 0.011351,
@@ -8457,6 +9327,12 @@
               "ci_upper": 0.116488
             },
             "global_efficiency_gap": {
+              "mean": 0.248761,
+              "std": 0.049058,
+              "ci_lower": 0.172783,
+              "ci_upper": 0.347022
+            },
+            "global_set_size_gap": {
               "mean": 0.238739,
               "std": 0.033977,
               "ci_lower": 0.182887,
@@ -8493,6 +9369,12 @@
                   "std": 0.014767,
                   "ci_lower": 1.565114,
                   "ci_upper": 1.619977
+                },
+                "quantile_efficiency": {
+                  "mean": 1.767813,
+                  "std": 0.00733,
+                  "ci_lower": 1.75301,
+                  "ci_upper": 1.78065
                 },
                 "singleton_rate": {
                   "mean": 0.40909,
@@ -8563,6 +9445,12 @@
                   "ci_lower": 1.582345,
                   "ci_upper": 1.625901
                 },
+                "quantile_efficiency": {
+                  "mean": 1.773432,
+                  "std": 0.006829,
+                  "ci_lower": 1.758255,
+                  "ci_upper": 1.784645
+                },
                 "singleton_rate": {
                   "mean": 0.397348,
                   "std": 0.012119,
@@ -8630,6 +9518,12 @@
                   "std": 0.013811,
                   "ci_lower": 1.606653,
                   "ci_upper": 1.661131
+                },
+                "quantile_efficiency": {
+                  "mean": 1.818456,
+                  "std": 0.00715,
+                  "ci_lower": 1.804655,
+                  "ci_upper": 1.830143
                 },
                 "singleton_rate": {
                   "mean": 0.364317,
@@ -8700,6 +9594,12 @@
                   "ci_lower": 1.648531,
                   "ci_upper": 1.691952
                 },
+                "quantile_efficiency": {
+                  "mean": 1.831805,
+                  "std": 0.007525,
+                  "ci_lower": 1.816069,
+                  "ci_upper": 1.844482
+                },
                 "singleton_rate": {
                   "mean": 0.331875,
                   "std": 0.012034,
@@ -8767,6 +9667,12 @@
                   "std": 0.022745,
                   "ci_lower": 1.613005,
                   "ci_upper": 1.702721
+                },
+                "quantile_efficiency": {
+                  "mean": 1.848309,
+                  "std": 0.009372,
+                  "ci_lower": 1.830874,
+                  "ci_upper": 1.864632
                 },
                 "singleton_rate": {
                   "mean": 0.335525,
@@ -8837,6 +9743,12 @@
                   "ci_lower": 1.590503,
                   "ci_upper": 1.640223
                 },
+                "quantile_efficiency": {
+                  "mean": 1.834439,
+                  "std": 0.010362,
+                  "ci_lower": 1.816349,
+                  "ci_upper": 1.854704
+                },
                 "singleton_rate": {
                   "mean": 0.382033,
                   "std": 0.013878,
@@ -8904,6 +9816,12 @@
                   "std": 0.025149,
                   "ci_lower": 1.563932,
                   "ci_upper": 1.657223
+                },
+                "quantile_efficiency": {
+                  "mean": 1.787096,
+                  "std": 0.014663,
+                  "ci_lower": 1.756085,
+                  "ci_upper": 1.808072
                 },
                 "singleton_rate": {
                   "mean": 0.391511,
@@ -8974,6 +9892,12 @@
                   "ci_lower": 1.551838,
                   "ci_upper": 1.62512
                 },
+                "quantile_efficiency": {
+                  "mean": 1.779128,
+                  "std": 0.016251,
+                  "ci_lower": 1.749707,
+                  "ci_upper": 1.80877
+                },
                 "singleton_rate": {
                   "mean": 0.412933,
                   "std": 0.01747,
@@ -9041,6 +9965,12 @@
                   "std": 0.037122,
                   "ci_lower": 1.539809,
                   "ci_upper": 1.673233
+                },
+                "quantile_efficiency": {
+                  "mean": 1.790491,
+                  "std": 0.01682,
+                  "ci_lower": 1.748745,
+                  "ci_upper": 1.822203
                 },
                 "singleton_rate": {
                   "mean": 0.387905,
@@ -9111,6 +10041,12 @@
                   "ci_lower": 1.536229,
                   "ci_upper": 1.608437
                 },
+                "quantile_efficiency": {
+                  "mean": 1.774958,
+                  "std": 0.014522,
+                  "ci_lower": 1.743312,
+                  "ci_upper": 1.801585
+                },
                 "singleton_rate": {
                   "mean": 0.422061,
                   "std": 0.018774,
@@ -9178,6 +10114,12 @@
                   "std": 0.037795,
                   "ci_lower": 1.459003,
                   "ci_upper": 1.620506
+                },
+                "quantile_efficiency": {
+                  "mean": 1.723261,
+                  "std": 0.019095,
+                  "ci_lower": 1.689263,
+                  "ci_upper": 1.760144
                 },
                 "singleton_rate": {
                   "mean": 0.452548,
@@ -9248,6 +10190,12 @@
                   "ci_lower": 1.525541,
                   "ci_upper": 1.610226
                 },
+                "quantile_efficiency": {
+                  "mean": 1.732589,
+                  "std": 0.017357,
+                  "ci_lower": 1.697502,
+                  "ci_upper": 1.765512
+                },
                 "singleton_rate": {
                   "mean": 0.434417,
                   "std": 0.020663,
@@ -9315,6 +10263,12 @@
                   "std": 0.035005,
                   "ci_lower": 1.475607,
                   "ci_upper": 1.605991
+                },
+                "quantile_efficiency": {
+                  "mean": 1.709094,
+                  "std": 0.019311,
+                  "ci_lower": 1.672704,
+                  "ci_upper": 1.748099
                 },
                 "singleton_rate": {
                   "mean": 0.45987,
@@ -9385,6 +10339,12 @@
                   "ci_lower": 1.476352,
                   "ci_upper": 1.549207
                 },
+                "quantile_efficiency": {
+                  "mean": 1.695554,
+                  "std": 0.021521,
+                  "ci_lower": 1.65336,
+                  "ci_upper": 1.736654
+                },
                 "singleton_rate": {
                   "mean": 0.487262,
                   "std": 0.019979,
@@ -9452,6 +10412,12 @@
                   "std": 0.03601,
                   "ci_lower": 1.583157,
                   "ci_upper": 1.712408
+                },
+                "quantile_efficiency": {
+                  "mean": 1.827925,
+                  "std": 0.014404,
+                  "ci_lower": 1.799925,
+                  "ci_upper": 1.856947
                 },
                 "singleton_rate": {
                   "mean": 0.35277,
@@ -9522,6 +10488,12 @@
                   "ci_lower": 1.61913,
                   "ci_upper": 1.68759
                 },
+                "quantile_efficiency": {
+                  "mean": 1.827854,
+                  "std": 0.017332,
+                  "ci_lower": 1.797956,
+                  "ci_upper": 1.863728
+                },
                 "singleton_rate": {
                   "mean": 0.352693,
                   "std": 0.016685,
@@ -9589,6 +10561,12 @@
                   "std": 0.038784,
                   "ci_lower": 1.478358,
                   "ci_upper": 1.625925
+                },
+                "quantile_efficiency": {
+                  "mean": 1.727263,
+                  "std": 0.02153,
+                  "ci_lower": 1.681966,
+                  "ci_upper": 1.767371
                 },
                 "singleton_rate": {
                   "mean": 0.440669,
@@ -9659,6 +10637,12 @@
                   "ci_lower": 1.506308,
                   "ci_upper": 1.591832
                 },
+                "quantile_efficiency": {
+                  "mean": 1.723255,
+                  "std": 0.024157,
+                  "ci_lower": 1.677695,
+                  "ci_upper": 1.771041
+                },
                 "singleton_rate": {
                   "mean": 0.450688,
                   "std": 0.023598,
@@ -9726,6 +10710,12 @@
                   "std": 0.050966,
                   "ci_lower": 1.402419,
                   "ci_upper": 1.600645
+                },
+                "quantile_efficiency": {
+                  "mean": 1.683387,
+                  "std": 0.032337,
+                  "ci_lower": 1.617826,
+                  "ci_upper": 1.738826
                 },
                 "singleton_rate": {
                   "mean": 0.490149,
@@ -9796,6 +10786,12 @@
                   "ci_lower": 1.454189,
                   "ci_upper": 1.572618
                 },
+                "quantile_efficiency": {
+                  "mean": 1.682648,
+                  "std": 0.032331,
+                  "ci_lower": 1.621309,
+                  "ci_upper": 1.738804
+                },
                 "singleton_rate": {
                   "mean": 0.486059,
                   "std": 0.031721,
@@ -9863,6 +10859,12 @@
                   "std": 0.092521,
                   "ci_lower": 1.255853,
                   "ci_upper": 1.611922
+                },
+                "quantile_efficiency": {
+                  "mean": 1.562188,
+                  "std": 0.068887,
+                  "ci_lower": 1.440302,
+                  "ci_upper": 1.69214
                 },
                 "singleton_rate": {
                   "mean": 0.596963,
@@ -9933,6 +10935,12 @@
                   "ci_lower": 1.350724,
                   "ci_upper": 1.574072
                 },
+                "quantile_efficiency": {
+                  "mean": 1.612416,
+                  "std": 0.062962,
+                  "ci_lower": 1.501125,
+                  "ci_upper": 1.720808
+                },
                 "singleton_rate": {
                   "mean": 0.526609,
                   "std": 0.062175,
@@ -10000,6 +11008,12 @@
                   "std": 0.095152,
                   "ci_lower": 1.461333,
                   "ci_upper": 1.774831
+                },
+                "quantile_efficiency": {
+                  "mean": 1.797491,
+                  "std": 0.03678,
+                  "ci_lower": 1.725053,
+                  "ci_upper": 1.856186
                 },
                 "singleton_rate": {
                   "mean": 0.391204,
@@ -10070,6 +11084,12 @@
                   "ci_lower": 1.41891,
                   "ci_upper": 1.56089
                 },
+                "quantile_efficiency": {
+                  "mean": 1.725625,
+                  "std": 0.04774,
+                  "ci_lower": 1.640291,
+                  "ci_upper": 1.820237
+                },
                 "singleton_rate": {
                   "mean": 0.518012,
                   "std": 0.038188,
@@ -10137,6 +11157,12 @@
                   "std": 0.107542,
                   "ci_lower": 1.369085,
                   "ci_upper": 1.789883
+                },
+                "quantile_efficiency": {
+                  "mean": 1.799804,
+                  "std": 0.035676,
+                  "ci_lower": 1.735763,
+                  "ci_upper": 1.869114
                 },
                 "singleton_rate": {
                   "mean": 0.390774,
@@ -10207,6 +11233,12 @@
                   "ci_lower": 1.403668,
                   "ci_upper": 1.561956
                 },
+                "quantile_efficiency": {
+                  "mean": 1.737173,
+                  "std": 0.06519,
+                  "ci_lower": 1.590387,
+                  "ci_upper": 1.866136
+                },
                 "singleton_rate": {
                   "mean": 0.520256,
                   "std": 0.040433,
@@ -10274,6 +11306,12 @@
                   "std": 0.070464,
                   "ci_lower": 1.374269,
                   "ci_upper": 1.641402
+                },
+                "quantile_efficiency": {
+                  "mean": 1.688418,
+                  "std": 0.035194,
+                  "ci_lower": 1.619142,
+                  "ci_upper": 1.750036
                 },
                 "singleton_rate": {
                   "mean": 0.485658,
@@ -10344,6 +11382,12 @@
                   "ci_lower": 1.417219,
                   "ci_upper": 1.530867
                 },
+                "quantile_efficiency": {
+                  "mean": 1.661786,
+                  "std": 0.032331,
+                  "ci_lower": 1.59797,
+                  "ci_upper": 1.716565
+                },
                 "singleton_rate": {
                   "mean": 0.529831,
                   "std": 0.03289,
@@ -10411,6 +11455,12 @@
                   "std": 0.045516,
                   "ci_lower": 1.503328,
                   "ci_upper": 1.690234
+                },
+                "quantile_efficiency": {
+                  "mean": 1.794995,
+                  "std": 0.021334,
+                  "ci_lower": 1.750723,
+                  "ci_upper": 1.838284
                 },
                 "singleton_rate": {
                   "mean": 0.389356,
@@ -10481,6 +11531,12 @@
                   "ci_lower": 1.52488,
                   "ci_upper": 1.612871
                 },
+                "quantile_efficiency": {
+                  "mean": 1.773935,
+                  "std": 0.024212,
+                  "ci_lower": 1.730431,
+                  "ci_upper": 1.819129
+                },
                 "singleton_rate": {
                   "mean": 0.424462,
                   "std": 0.020669,
@@ -10548,6 +11604,12 @@
                   "std": 0.035283,
                   "ci_lower": 1.594266,
                   "ci_upper": 1.72972
+                },
+                "quantile_efficiency": {
+                  "mean": 1.843545,
+                  "std": 0.023103,
+                  "ci_lower": 1.799773,
+                  "ci_upper": 1.882477
                 },
                 "singleton_rate": {
                   "mean": 0.34035,
@@ -10618,6 +11680,12 @@
                   "ci_lower": 1.510765,
                   "ci_upper": 1.598232
                 },
+                "quantile_efficiency": {
+                  "mean": 1.820315,
+                  "std": 0.026,
+                  "ci_lower": 1.772079,
+                  "ci_upper": 1.863623
+                },
                 "singleton_rate": {
                   "mean": 0.447784,
                   "std": 0.023215,
@@ -10673,6 +11741,12 @@
               "ci_lower": 1.581784,
               "ci_upper": 1.625493
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.778944,
+              "std": 0.005898,
+              "ci_lower": 1.76785,
+              "ci_upper": 1.788558
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.399201,
               "std": 0.011383,
@@ -10698,6 +11772,12 @@
               "ci_upper": 0.024616
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.01451,
+              "std": 0.009284,
+              "ci_lower": 0.002207,
+              "ci_upper": 0.03307
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.021256,
               "std": 0.016903,
               "ci_lower": 0.001197,
@@ -10715,6 +11795,12 @@
               "ci_lower": 1.581602,
               "ci_upper": 1.625687
             },
+            "global_overall_efficiency": {
+              "mean": 1.778942,
+              "std": 0.005899,
+              "ci_lower": 1.767967,
+              "ci_upper": 1.788489
+            },
             "global_overall_singleton_rate": {
               "mean": 0.399194,
               "std": 0.011351,
@@ -10728,6 +11814,12 @@
               "ci_upper": 0.026989
             },
             "global_efficiency_gap": {
+              "mean": 0.031731,
+              "std": 0.011647,
+              "ci_lower": 0.007147,
+              "ci_upper": 0.053535
+            },
+            "global_set_size_gap": {
               "mean": 0.054564,
               "std": 0.010203,
               "ci_lower": 0.037727,
@@ -10764,6 +11856,12 @@
                   "std": 0.011449,
                   "ci_lower": 1.582159,
                   "ci_upper": 1.626016
+                },
+                "quantile_efficiency": {
+                  "mean": 1.779539,
+                  "std": 0.005923,
+                  "ci_lower": 1.768076,
+                  "ci_upper": 1.789214
                 },
                 "singleton_rate": {
                   "mean": 0.398516,
@@ -10834,6 +11932,12 @@
                   "ci_lower": 1.5839,
                   "ci_upper": 1.627547
                 },
+                "quantile_efficiency": {
+                  "mean": 1.780283,
+                  "std": 0.005919,
+                  "ci_lower": 1.769167,
+                  "ci_upper": 1.789585
+                },
                 "singleton_rate": {
                   "mean": 0.396851,
                   "std": 0.011366,
@@ -10901,6 +12005,12 @@
                   "std": 0.023664,
                   "ci_lower": 1.538457,
                   "ci_upper": 1.626456
+                },
+                "quantile_efficiency": {
+                  "mean": 1.765619,
+                  "std": 0.011266,
+                  "ci_lower": 1.742928,
+                  "ci_upper": 1.785931
                 },
                 "singleton_rate": {
                   "mean": 0.414454,
@@ -10971,6 +12081,12 @@
                   "ci_lower": 1.519322,
                   "ci_upper": 1.579263
                 },
+                "quantile_efficiency": {
+                  "mean": 1.748553,
+                  "std": 0.012623,
+                  "ci_lower": 1.724713,
+                  "ci_upper": 1.774891
+                },
                 "singleton_rate": {
                   "mean": 0.451416,
                   "std": 0.014847,
@@ -11030,6 +12146,12 @@
               "ci_lower": 1.573827,
               "ci_upper": 1.617578
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.771768,
+              "std": 0.006511,
+              "ci_lower": 1.758703,
+              "ci_upper": 1.783276
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.405788,
               "std": 0.011293,
@@ -11055,6 +12177,12 @@
               "ci_upper": 0.062139
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.112438,
+              "std": 0.019164,
+              "ci_lower": 0.080344,
+              "ci_upper": 0.149395
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.147164,
               "std": 0.037476,
               "ci_lower": 0.073127,
@@ -11072,6 +12200,12 @@
               "ci_lower": 1.573056,
               "ci_upper": 1.616732
             },
+            "global_overall_efficiency": {
+              "mean": 1.77044,
+              "std": 0.006581,
+              "ci_lower": 1.757013,
+              "ci_upper": 1.782626
+            },
             "global_overall_singleton_rate": {
               "mean": 0.406889,
               "std": 0.011455,
@@ -11085,6 +12219,12 @@
               "ci_upper": 0.056367
             },
             "global_efficiency_gap": {
+              "mean": 0.157139,
+              "std": 0.020316,
+              "ci_lower": 0.119618,
+              "ci_upper": 0.197398
+            },
+            "global_set_size_gap": {
               "mean": 0.198336,
               "std": 0.018403,
               "ci_lower": 0.161564,
@@ -11121,6 +12261,12 @@
                   "std": 0.013291,
                   "ci_lower": 1.582643,
                   "ci_upper": 1.638278
+                },
+                "quantile_efficiency": {
+                  "mean": 1.787877,
+                  "std": 0.007163,
+                  "ci_lower": 1.772171,
+                  "ci_upper": 1.802803
                 },
                 "singleton_rate": {
                   "mean": 0.391906,
@@ -11191,6 +12337,12 @@
                   "ci_lower": 1.604382,
                   "ci_upper": 1.652922
                 },
+                "quantile_efficiency": {
+                  "mean": 1.796601,
+                  "std": 0.007486,
+                  "ci_lower": 1.77942,
+                  "ci_upper": 1.813214
+                },
                 "singleton_rate": {
                   "mean": 0.373302,
                   "std": 0.012127,
@@ -11258,6 +12410,12 @@
                   "std": 0.019898,
                   "ci_lower": 1.538431,
                   "ci_upper": 1.610778
+                },
+                "quantile_efficiency": {
+                  "mean": 1.749357,
+                  "std": 0.012224,
+                  "ci_lower": 1.721248,
+                  "ci_upper": 1.772192
                 },
                 "singleton_rate": {
                   "mean": 0.423754,
@@ -11328,6 +12486,12 @@
                   "ci_lower": 1.534785,
                   "ci_upper": 1.590516
                 },
+                "quantile_efficiency": {
+                  "mean": 1.743335,
+                  "std": 0.01192,
+                  "ci_lower": 1.717009,
+                  "ci_upper": 1.766767
+                },
                 "singleton_rate": {
                   "mean": 0.436133,
                   "std": 0.014647,
@@ -11395,6 +12559,12 @@
                   "std": 0.023173,
                   "ci_lower": 1.57422,
                   "ci_upper": 1.658572
+                },
+                "quantile_efficiency": {
+                  "mean": 1.797361,
+                  "std": 0.01256,
+                  "ci_lower": 1.774185,
+                  "ci_upper": 1.821043
                 },
                 "singleton_rate": {
                   "mean": 0.382342,
@@ -11465,6 +12635,12 @@
                   "ci_lower": 1.580664,
                   "ci_upper": 1.635148
                 },
+                "quantile_efficiency": {
+                  "mean": 1.792628,
+                  "std": 0.011882,
+                  "ci_lower": 1.770063,
+                  "ci_upper": 1.812541
+                },
                 "singleton_rate": {
                   "mean": 0.391929,
                   "std": 0.014776,
@@ -11532,6 +12708,12 @@
                   "std": 0.05624,
                   "ci_lower": 1.445383,
                   "ci_upper": 1.65829
+                },
+                "quantile_efficiency": {
+                  "mean": 1.733837,
+                  "std": 0.025224,
+                  "ci_lower": 1.685016,
+                  "ci_upper": 1.776598
                 },
                 "singleton_rate": {
                   "mean": 0.436534,
@@ -11602,6 +12784,12 @@
                   "ci_lower": 1.39182,
                   "ci_upper": 1.467135
                 },
+                "quantile_efficiency": {
+                  "mean": 1.647633,
+                  "std": 0.021115,
+                  "ci_lower": 1.607601,
+                  "ci_upper": 1.685434
+                },
                 "singleton_rate": {
                   "mean": 0.569958,
                   "std": 0.021355,
@@ -11669,6 +12857,12 @@
                   "std": 0.053387,
                   "ci_lower": 1.434974,
                   "ci_upper": 1.631097
+                },
+                "quantile_efficiency": {
+                  "mean": 1.710341,
+                  "std": 0.026166,
+                  "ci_lower": 1.658932,
+                  "ci_upper": 1.754048
                 },
                 "singleton_rate": {
                   "mean": 0.466174,
@@ -11739,6 +12933,12 @@
                   "ci_lower": 1.419294,
                   "ci_upper": 1.522136
                 },
+                "quantile_efficiency": {
+                  "mean": 1.679409,
+                  "std": 0.028982,
+                  "ci_lower": 1.620682,
+                  "ci_upper": 1.737677
+                },
                 "singleton_rate": {
                   "mean": 0.530571,
                   "std": 0.027553,
@@ -11806,6 +13006,12 @@
                   "std": 0.050524,
                   "ci_lower": 1.453962,
                   "ci_upper": 1.629843
+                },
+                "quantile_efficiency": {
+                  "mean": 1.711951,
+                  "std": 0.026125,
+                  "ci_lower": 1.658723,
+                  "ci_upper": 1.760671
                 },
                 "singleton_rate": {
                   "mean": 0.463031,
@@ -11876,6 +13082,12 @@
                   "ci_lower": 1.520396,
                   "ci_upper": 1.611507
                 },
+                "quantile_efficiency": {
+                  "mean": 1.726113,
+                  "std": 0.024924,
+                  "ci_lower": 1.680752,
+                  "ci_upper": 1.778276
+                },
                 "singleton_rate": {
                   "mean": 0.433435,
                   "std": 0.025602,
@@ -11943,6 +13155,12 @@
                   "std": 0.050931,
                   "ci_lower": 1.447995,
                   "ci_upper": 1.636132
+                },
+                "quantile_efficiency": {
+                  "mean": 1.715349,
+                  "std": 0.030204,
+                  "ci_lower": 1.66902,
+                  "ci_upper": 1.782098
                 },
                 "singleton_rate": {
                   "mean": 0.459648,
@@ -12013,6 +13231,12 @@
                   "ci_lower": 1.490646,
                   "ci_upper": 1.603454
                 },
+                "quantile_efficiency": {
+                  "mean": 1.717604,
+                  "std": 0.032794,
+                  "ci_lower": 1.666445,
+                  "ci_upper": 1.788481
+                },
                 "singleton_rate": {
                   "mean": 0.461182,
                   "std": 0.027974,
@@ -12068,6 +13292,12 @@
               "ci_lower": 1.572739,
               "ci_upper": 1.618642
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.772111,
+              "std": 0.006449,
+              "ci_lower": 1.758736,
+              "ci_upper": 1.783919
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.405974,
               "std": 0.011271,
@@ -12093,6 +13323,12 @@
               "ci_upper": 0.122464
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.293382,
+              "std": 0.041941,
+              "ci_lower": 0.22649,
+              "ci_upper": 0.384663
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.339946,
               "std": 0.073133,
               "ci_lower": 0.215753,
@@ -12110,6 +13346,12 @@
               "ci_lower": 1.573056,
               "ci_upper": 1.616732
             },
+            "global_overall_efficiency": {
+              "mean": 1.77044,
+              "std": 0.006581,
+              "ci_lower": 1.757013,
+              "ci_upper": 1.782626
+            },
             "global_overall_singleton_rate": {
               "mean": 0.406889,
               "std": 0.011455,
@@ -12123,6 +13365,12 @@
               "ci_upper": 0.122731
             },
             "global_efficiency_gap": {
+              "mean": 0.28111,
+              "std": 0.044181,
+              "ci_lower": 0.201387,
+              "ci_upper": 0.366377
+            },
+            "global_set_size_gap": {
               "mean": 0.305026,
               "std": 0.047422,
               "ci_lower": 0.216372,
@@ -12159,6 +13407,12 @@
                   "std": 0.013917,
                   "ci_lower": 1.552112,
                   "ci_upper": 1.610651
+                },
+                "quantile_efficiency": {
+                  "mean": 1.754798,
+                  "std": 0.007579,
+                  "ci_lower": 1.739601,
+                  "ci_upper": 1.770651
                 },
                 "singleton_rate": {
                   "mean": 0.421428,
@@ -12229,6 +13483,12 @@
                   "ci_lower": 1.570703,
                   "ci_upper": 1.61849
                 },
+                "quantile_efficiency": {
+                  "mean": 1.762145,
+                  "std": 0.007614,
+                  "ci_lower": 1.746816,
+                  "ci_upper": 1.778126
+                },
                 "singleton_rate": {
                   "mean": 0.406527,
                   "std": 0.012048,
@@ -12296,6 +13556,12 @@
                   "std": 0.014098,
                   "ci_lower": 1.60831,
                   "ci_upper": 1.659431
+                },
+                "quantile_efficiency": {
+                  "mean": 1.817537,
+                  "std": 0.007398,
+                  "ci_lower": 1.802065,
+                  "ci_upper": 1.82991
                 },
                 "singleton_rate": {
                   "mean": 0.365424,
@@ -12366,6 +13632,12 @@
                   "ci_lower": 1.63754,
                   "ci_upper": 1.680879
                 },
+                "quantile_efficiency": {
+                  "mean": 1.827449,
+                  "std": 0.007882,
+                  "ci_lower": 1.810979,
+                  "ci_upper": 1.840162
+                },
                 "singleton_rate": {
                   "mean": 0.342408,
                   "std": 0.011602,
@@ -12433,6 +13705,12 @@
                   "std": 0.024077,
                   "ci_lower": 1.620561,
                   "ci_upper": 1.714575
+                },
+                "quantile_efficiency": {
+                  "mean": 1.85256,
+                  "std": 0.0113,
+                  "ci_lower": 1.834789,
+                  "ci_upper": 1.874426
                 },
                 "singleton_rate": {
                   "mean": 0.331694,
@@ -12503,6 +13781,12 @@
                   "ci_lower": 1.612379,
                   "ci_upper": 1.665836
                 },
+                "quantile_efficiency": {
+                  "mean": 1.839007,
+                  "std": 0.012693,
+                  "ci_lower": 1.81202,
+                  "ci_upper": 1.862675
+                },
                 "singleton_rate": {
                   "mean": 0.3619,
                   "std": 0.015135,
@@ -12570,6 +13854,12 @@
                   "std": 0.026531,
                   "ci_lower": 1.539322,
                   "ci_upper": 1.643181
+                },
+                "quantile_efficiency": {
+                  "mean": 1.769196,
+                  "std": 0.01385,
+                  "ci_lower": 1.742426,
+                  "ci_upper": 1.791659
                 },
                 "singleton_rate": {
                   "mean": 0.407155,
@@ -12640,6 +13930,12 @@
                   "ci_lower": 1.554816,
                   "ci_upper": 1.618633
                 },
+                "quantile_efficiency": {
+                  "mean": 1.766835,
+                  "std": 0.014375,
+                  "ci_lower": 1.73812,
+                  "ci_upper": 1.792983
+                },
                 "singleton_rate": {
                   "mean": 0.410906,
                   "std": 0.015357,
@@ -12707,6 +14003,12 @@
                   "std": 0.032816,
                   "ci_lower": 1.528109,
                   "ci_upper": 1.660218
+                },
+                "quantile_efficiency": {
+                  "mean": 1.773436,
+                  "std": 0.016718,
+                  "ci_lower": 1.746125,
+                  "ci_upper": 1.804939
                 },
                 "singleton_rate": {
                   "mean": 0.402426,
@@ -12777,6 +14079,12 @@
                   "ci_lower": 1.559615,
                   "ci_upper": 1.624218
                 },
+                "quantile_efficiency": {
+                  "mean": 1.770852,
+                  "std": 0.015885,
+                  "ci_lower": 1.743643,
+                  "ci_upper": 1.796843
+                },
                 "singleton_rate": {
                   "mean": 0.40715,
                   "std": 0.018397,
@@ -12844,6 +14152,12 @@
                   "std": 0.045572,
                   "ci_lower": 1.467529,
                   "ci_upper": 1.651413
+                },
+                "quantile_efficiency": {
+                  "mean": 1.748432,
+                  "std": 0.02002,
+                  "ci_lower": 1.705622,
+                  "ci_upper": 1.780125
                 },
                 "singleton_rate": {
                   "mean": 0.429295,
@@ -12914,6 +14228,12 @@
                   "ci_lower": 1.525455,
                   "ci_upper": 1.606188
                 },
+                "quantile_efficiency": {
+                  "mean": 1.74691,
+                  "std": 0.018804,
+                  "ci_lower": 1.708375,
+                  "ci_upper": 1.780926
+                },
                 "singleton_rate": {
                   "mean": 0.429616,
                   "std": 0.021456,
@@ -12981,6 +14301,12 @@
                   "std": 0.039362,
                   "ci_lower": 1.493797,
                   "ci_upper": 1.632953
+                },
+                "quantile_efficiency": {
+                  "mean": 1.738308,
+                  "std": 0.02059,
+                  "ci_lower": 1.704951,
+                  "ci_upper": 1.780835
                 },
                 "singleton_rate": {
                   "mean": 0.434273,
@@ -13051,6 +14377,12 @@
                   "ci_lower": 1.485655,
                   "ci_upper": 1.56239
                 },
+                "quantile_efficiency": {
+                  "mean": 1.717967,
+                  "std": 0.022268,
+                  "ci_lower": 1.678078,
+                  "ci_upper": 1.761681
+                },
                 "singleton_rate": {
                   "mean": 0.480403,
                   "std": 0.022211,
@@ -13118,6 +14450,12 @@
                   "std": 0.037451,
                   "ci_lower": 1.583677,
                   "ci_upper": 1.727601
+                },
+                "quantile_efficiency": {
+                  "mean": 1.828611,
+                  "std": 0.014622,
+                  "ci_lower": 1.804255,
+                  "ci_upper": 1.855946
                 },
                 "singleton_rate": {
                   "mean": 0.349866,
@@ -13188,6 +14526,12 @@
                   "ci_lower": 1.611331,
                   "ci_upper": 1.68171
                 },
+                "quantile_efficiency": {
+                  "mean": 1.825092,
+                  "std": 0.015681,
+                  "ci_lower": 1.7987,
+                  "ci_upper": 1.853962
+                },
                 "singleton_rate": {
                   "mean": 0.354904,
                   "std": 0.018808,
@@ -13255,6 +14599,12 @@
                   "std": 0.046435,
                   "ci_lower": 1.492091,
                   "ci_upper": 1.673459
+                },
+                "quantile_efficiency": {
+                  "mean": 1.75723,
+                  "std": 0.022016,
+                  "ci_lower": 1.717678,
+                  "ci_upper": 1.797419
                 },
                 "singleton_rate": {
                   "mean": 0.411591,
@@ -13325,6 +14675,12 @@
                   "ci_lower": 1.502521,
                   "ci_upper": 1.583431
                 },
+                "quantile_efficiency": {
+                  "mean": 1.730331,
+                  "std": 0.025073,
+                  "ci_lower": 1.687375,
+                  "ci_upper": 1.781512
+                },
                 "singleton_rate": {
                   "mean": 0.457992,
                   "std": 0.021496,
@@ -13392,6 +14748,12 @@
                   "std": 0.058254,
                   "ci_lower": 1.393107,
                   "ci_upper": 1.597236
+                },
+                "quantile_efficiency": {
+                  "mean": 1.661636,
+                  "std": 0.034771,
+                  "ci_lower": 1.596285,
+                  "ci_upper": 1.727287
                 },
                 "singleton_rate": {
                   "mean": 0.500914,
@@ -13462,6 +14824,12 @@
                   "ci_lower": 1.456848,
                   "ci_upper": 1.565145
                 },
+                "quantile_efficiency": {
+                  "mean": 1.66829,
+                  "std": 0.031946,
+                  "ci_lower": 1.617728,
+                  "ci_upper": 1.723668
+                },
                 "singleton_rate": {
                   "mean": 0.492885,
                   "std": 0.029719,
@@ -13529,6 +14897,12 @@
                   "std": 0.085631,
                   "ci_lower": 1.254351,
                   "ci_upper": 1.577161
+                },
+                "quantile_efficiency": {
+                  "mean": 1.599524,
+                  "std": 0.050461,
+                  "ci_lower": 1.495873,
+                  "ci_upper": 1.68834
                 },
                 "singleton_rate": {
                   "mean": 0.577619,
@@ -13599,6 +14973,12 @@
                   "ci_lower": 1.350529,
                   "ci_upper": 1.527564
                 },
+                "quantile_efficiency": {
+                  "mean": 1.612267,
+                  "std": 0.054662,
+                  "ci_lower": 1.498718,
+                  "ci_upper": 1.707816
+                },
                 "singleton_rate": {
                   "mean": 0.550083,
                   "std": 0.047143,
@@ -13666,6 +15046,12 @@
                   "std": 0.070288,
                   "ci_lower": 1.40466,
                   "ci_upper": 1.662406
+                },
+                "quantile_efficiency": {
+                  "mean": 1.715114,
+                  "std": 0.035515,
+                  "ci_lower": 1.640508,
+                  "ci_upper": 1.787217
                 },
                 "singleton_rate": {
                   "mean": 0.462561,
@@ -13736,6 +15122,12 @@
                   "ci_lower": 1.392911,
                   "ci_upper": 1.506149
                 },
+                "quantile_efficiency": {
+                  "mean": 1.666799,
+                  "std": 0.043162,
+                  "ci_lower": 1.587849,
+                  "ci_upper": 1.737129
+                },
                 "singleton_rate": {
                   "mean": 0.545193,
                   "std": 0.031501,
@@ -13803,6 +15195,12 @@
                   "std": 0.152722,
                   "ci_lower": 1.308036,
                   "ci_upper": 1.794628
+                },
+                "quantile_efficiency": {
+                  "mean": 1.770412,
+                  "std": 0.063559,
+                  "ci_lower": 1.638369,
+                  "ci_upper": 1.871915
                 },
                 "singleton_rate": {
                   "mean": 0.414125,
@@ -13873,6 +15271,12 @@
                   "ci_lower": 1.26139,
                   "ci_upper": 1.461575
                 },
+                "quantile_efficiency": {
+                  "mean": 1.612021,
+                  "std": 0.054714,
+                  "ci_lower": 1.495693,
+                  "ci_upper": 1.702633
+                },
                 "singleton_rate": {
                   "mean": 0.642641,
                   "std": 0.052963,
@@ -13940,6 +15344,12 @@
                   "std": 0.066047,
                   "ci_lower": 1.339692,
                   "ci_upper": 1.590351
+                },
+                "quantile_efficiency": {
+                  "mean": 1.64527,
+                  "std": 0.034123,
+                  "ci_lower": 1.584711,
+                  "ci_upper": 1.706166
                 },
                 "singleton_rate": {
                   "mean": 0.526824,
@@ -14010,6 +15420,12 @@
                   "ci_lower": 1.415624,
                   "ci_upper": 1.532443
                 },
+                "quantile_efficiency": {
+                  "mean": 1.642378,
+                  "std": 0.03263,
+                  "ci_lower": 1.581291,
+                  "ci_upper": 1.694043
+                },
                 "singleton_rate": {
                   "mean": 0.527676,
                   "std": 0.032552,
@@ -14077,6 +15493,12 @@
                   "std": 0.044806,
                   "ci_lower": 1.519332,
                   "ci_upper": 1.699289
+                },
+                "quantile_efficiency": {
+                  "mean": 1.786184,
+                  "std": 0.021169,
+                  "ci_lower": 1.751494,
+                  "ci_upper": 1.829514
                 },
                 "singleton_rate": {
                   "mean": 0.397073,
@@ -14147,6 +15569,12 @@
                   "ci_lower": 1.495288,
                   "ci_upper": 1.575963
                 },
+                "quantile_efficiency": {
+                  "mean": 1.755259,
+                  "std": 0.025173,
+                  "ci_lower": 1.715017,
+                  "ci_upper": 1.806926
+                },
                 "singleton_rate": {
                   "mean": 0.468117,
                   "std": 0.021543,
@@ -14214,6 +15642,12 @@
                   "std": 0.041669,
                   "ci_lower": 1.619703,
                   "ci_upper": 1.761324
+                },
+                "quantile_efficiency": {
+                  "mean": 1.87982,
+                  "std": 0.021773,
+                  "ci_lower": 1.83572,
+                  "ci_upper": 1.916323
                 },
                 "singleton_rate": {
                   "mean": 0.308904,
@@ -14284,6 +15718,12 @@
                   "ci_lower": 1.541245,
                   "ci_upper": 1.626645
                 },
+                "quantile_efficiency": {
+                  "mean": 1.847547,
+                  "std": 0.028482,
+                  "ci_lower": 1.791217,
+                  "ci_upper": 1.905761
+                },
                 "singleton_rate": {
                   "mean": 0.418989,
                   "std": 0.023363,
@@ -14339,6 +15779,12 @@
               "ci_lower": 1.572818,
               "ci_upper": 1.616769
             },
+            "mondrian_overall_efficiency": {
+              "mean": 1.770429,
+              "std": 0.006572,
+              "ci_lower": 1.757035,
+              "ci_upper": 1.782595
+            },
             "mondrian_overall_singleton_rate": {
               "mean": 0.406915,
               "std": 0.011459,
@@ -14364,6 +15810,12 @@
               "ci_upper": 0.028961
             },
             "mondrian_efficiency_gap": {
+              "mean": 0.035111,
+              "std": 0.010489,
+              "ci_lower": 0.013907,
+              "ci_upper": 0.052321
+            },
+            "mondrian_set_size_gap": {
               "mean": 0.035447,
               "std": 0.020399,
               "ci_lower": 0.005233,
@@ -14381,6 +15833,12 @@
               "ci_lower": 1.573056,
               "ci_upper": 1.616732
             },
+            "global_overall_efficiency": {
+              "mean": 1.77044,
+              "std": 0.006581,
+              "ci_lower": 1.757013,
+              "ci_upper": 1.782626
+            },
             "global_overall_singleton_rate": {
               "mean": 0.406889,
               "std": 0.011455,
@@ -14394,6 +15852,12 @@
               "ci_upper": 0.017365
             },
             "global_efficiency_gap": {
+              "mean": 0.040299,
+              "std": 0.011529,
+              "ci_lower": 0.017444,
+              "ci_upper": 0.06164
+            },
+            "global_set_size_gap": {
               "mean": 0.043821,
               "std": 0.010572,
               "ci_lower": 0.020887,
@@ -14430,6 +15894,12 @@
                   "std": 0.011539,
                   "ci_lower": 1.574468,
                   "ci_upper": 1.618971
+                },
+                "quantile_efficiency": {
+                  "mean": 1.771933,
+                  "std": 0.006519,
+                  "ci_lower": 1.758732,
+                  "ci_upper": 1.78399
                 },
                 "singleton_rate": {
                   "mean": 0.405502,
@@ -14500,6 +15970,12 @@
                   "ci_lower": 1.575462,
                   "ci_upper": 1.618773
                 },
+                "quantile_efficiency": {
+                  "mean": 1.772164,
+                  "std": 0.006513,
+                  "ci_lower": 1.759278,
+                  "ci_upper": 1.7839
+                },
                 "singleton_rate": {
                   "mean": 0.405007,
                   "std": 0.011424,
@@ -14567,6 +16043,12 @@
                   "std": 0.025512,
                   "ci_lower": 1.507096,
                   "ci_upper": 1.607116
+                },
+                "quantile_efficiency": {
+                  "mean": 1.736822,
+                  "std": 0.01277,
+                  "ci_lower": 1.713616,
+                  "ci_upper": 1.763165
                 },
                 "singleton_rate": {
                   "mean": 0.438488,
@@ -14636,6 +16118,12 @@
                   "std": 0.015963,
                   "ci_lower": 1.522753,
                   "ci_upper": 1.581092
+                },
+                "quantile_efficiency": {
+                  "mean": 1.731865,
+                  "std": 0.013787,
+                  "ci_lower": 1.706555,
+                  "ci_upper": 1.759358
                 },
                 "singleton_rate": {
                   "mean": 0.448829,

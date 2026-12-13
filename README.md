@@ -235,7 +235,7 @@ RDS_Project/
 - [x] **Section 4B: Group-Conditional Conformal Quantiles & Uncertainty Efficiency (`alpha = 0.10`)**
   - [x] Implemented Design A (100 user-disjoint 50/50 Cal/Test splits over `191,317` deduplicated OOS pairs spanning `3,714` users) in [`src/models/conformal_audit.py`](src/models/conformal_audit.py).
   - [x] Computed group-conditional (Mondrian) finite-sample conformal quantiles across Languages, Top 16 Primary Genres, and Single vs. Multi-Genre intersectionality for all 4 models (`1st_ensemble`, `1st_lgb`, `1st_nn`, `3rd_place`), verifying ~90% conditional coverage vs. Global conformal under-coverage.
-  - [x] Measured quantile efficiency (mean set size, singleton rate, ambiguity rate) and subgroup AUROC alignment in [`reports/conformal_quantile_efficiency_summary.json`](reports/conformal_quantile_efficiency_summary.json) and executed notebook [`notebooks/05_conformal_quantile_efficiency.ipynb`](notebooks/05_conformal_quantile_efficiency.ipynb).
+  - [x] Measured quantile efficiency (`mean set size / empirical coverage`, alongside singleton rate, ambiguity rate, and subgroup AUROC alignment) in [`reports/conformal_quantile_efficiency_summary.json`](reports/conformal_quantile_efficiency_summary.json) and executed notebook [`notebooks/05_conformal_quantile_efficiency.ipynb`](notebooks/05_conformal_quantile_efficiency.ipynb).
 - [ ] **Section 4C: Fairness Parity Metrics & Mitigation Interventions**
   - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
