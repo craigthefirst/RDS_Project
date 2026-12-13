@@ -64,6 +64,117 @@ def get_default_dtypes() -> dict[str, dict[str, str]]:
     }
 
 
+def get_corrected_dtypes() -> dict[str, dict[str, str]]:
+    """Return strictly typed pandas dtypes fixing inaccurate default inferences per KKBox table.
+
+    Corrects integers stored as floats due to missing values (`songs.language`: `float64 -> Int16`),
+    integer-encoded calendar dates (`registration_init_time`, `expiration_date`: `int64 -> datetime64[ns]`),
+    nominal numeric IDs (`city`, `registered_via`: `int64 -> category`), and derived nullable flags/counts
+    (`isrc_year`, `genre_count`, `song_length`, `is_multigenre`, `genre_*`).
+
+    Returns:
+        dict[str, dict[str, str]]: Nested mapping from table name (`train`, `test`, `songs`,
+            `members`, `song_extra_info`, `merged_sample`) to accurate pandas dtype strings.
+    """
+    return {
+        "train": {
+            "msno": "category",
+            "song_id": "category",
+            "source_system_tab": "category",
+            "source_screen_name": "category",
+            "source_type": "category",
+            "target": "int8",
+        },
+        "test": {
+            "id": "int32",
+            "msno": "category",
+            "song_id": "category",
+            "source_system_tab": "category",
+            "source_screen_name": "category",
+            "source_type": "category",
+        },
+        "songs": {
+            "song_id": "category",
+            "song_length": "int32",
+            "genre_ids": "category",
+            "artist_name": "category",
+            "composer": "category",
+            "lyricist": "category",
+            "language": "Int16",
+        },
+        "members": {
+            "msno": "category",
+            "city": "category",
+            "bd": "int16",
+            "gender": "category",
+            "registered_via": "category",
+            "registration_init_time": "datetime64[ns]",
+            "expiration_date": "datetime64[ns]",
+        },
+        "song_extra_info": {
+            "song_id": "category",
+            "name": "category",
+            "isrc": "category",
+        },
+        "merged_sample": {
+            "msno": "category",
+            "song_id": "category",
+            "source_system_tab": "category",
+            "source_screen_name": "category",
+            "source_type": "category",
+            "target": "int8",
+            "song_length": "Int32",
+            "genre_ids": "category",
+            "artist_name": "category",
+            "composer": "category",
+            "lyricist": "category",
+            "language": "Int16",
+            "genre_count": "Int16",
+            "is_multigenre": "boolean",
+            "primary_genre": "category",
+            "isrc_country": "category",
+            "isrc_year": "Int16",
+        },
+    }
+
+
+def apply_corrected_dtypes(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
+    """Cast columns of an already loaded KKBox DataFrame to their accurate pandas dtypes.
+
+    Handles nullable integers previously stored as floats (`Int8`, `Int16`, `Int32`),
+    nullable booleans (`boolean`), and `YYYYMMDD` integer columns (`datetime64[ns]`).
+
+    Args:
+        df (pd.DataFrame): Input DataFrame for `table_name`.
+        table_name (str): Table key in `get_corrected_dtypes()` (`'train'`, `'test'`, `'songs'`,
+            `'members'`, `'song_extra_info'`, or `'merged_sample'`).
+
+    Returns:
+        pd.DataFrame: Copy of `df` with corrected pandas column dtypes.
+    """
+    spec = get_corrected_dtypes().get(table_name, {}).copy()
+    out = df.copy()
+
+    # Handle dynamic `genre_<id>` binary indicator columns if present
+    for col in out.columns:
+        if col.startswith("genre_") and col not in spec and col != "genre_ids":
+            spec[col] = "Int8"
+
+    for col, target_dtype in spec.items():
+        if col not in out.columns:
+            continue
+        if target_dtype == "datetime64[ns]":
+            out[col] = pd.to_datetime(out[col].astype("Int64").astype(str), format="%Y%m%d", errors="coerce")
+        elif target_dtype in ("Int8", "Int16", "Int32", "Int64", "int8", "int16", "int32", "int64"):
+            out[col] = pd.to_numeric(out[col], errors="coerce").round().astype(target_dtype)
+        elif target_dtype == "boolean":
+            out[col] = out[col].astype("boolean")
+        else:
+            out[col] = out[col].astype(target_dtype)
+
+    return out
+
+
 def load_table(
     table_name: str,
     nrows: Optional[int] = None,
@@ -126,7 +237,7 @@ def parse_isrc_features(df_song_extra: pd.DataFrame) -> pd.DataFrame:
 
     # If YY > 17, it's 1900s, else 2000s
     year = np.where(yy_numeric > 17, 1900 + yy_numeric, 2000 + yy_numeric)
-    df["isrc_year"] = np.where(valid_yy, year, np.nan)
+    df["isrc_year"] = pd.Series(np.where(valid_yy, year, np.nan), index=df.index).astype("Int16")
 
     return df
 

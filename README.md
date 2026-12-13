@@ -172,7 +172,8 @@ RDS_Project/
 │   ├── 04_shap_language_genre_explanations.ipynb # Executed bootstrap TreeSHAP language & genre attribution report
 │   ├── 05_conformal_quantile_efficiency.ipynb # Executed Mondrian conformal prediction & quantile efficiency audit
 │   ├── 06_subpopulation_accuracy_metrics.ipynb # Executed AUROC & Recall audit across languages & genres (both models)
-│   └── 07_fairness_selection_rate_fnr.ipynb   # Executed Selection Rate & False-Negative Rate fairness parity audit
+│   ├── 07_fairness_selection_rate_fnr.ipynb   # Executed Selection Rate & False-Negative Rate fairness parity audit
+│   └── 08_feature_types_and_missingness.ipynb # Feature data type corrections & missing-value audit tables
 ├── reports/
 │   ├── preliminary_exploration_report.md
 │   ├── preliminary_exploration_summary.json
@@ -186,13 +187,16 @@ RDS_Project/
 │   ├── conformal_quantile_efficiency_summary.json # 100-split user-disjoint Mondrian conformal audit (alpha=0.10)
 │   ├── subpopulation_accuracy_summary.json # 40-draw subpopulation AUROC, Recall, Precision & FPR (both models)
 │   ├── fairness_parity_summary.json     # 40-draw Selection Rate, FNR, FPR, Disparate Impact & EO parity gaps
+│   ├── feature_types_and_missingness_report.md   # Markdown tables of feature types, type fixes & missing counts
+│   ├── feature_types_and_missingness_summary.json # Machine-readable schema verification & missing-value stats
 │   ├── semantic_id_mapping.md             # Empirical semantic labels for genre & language IDs
 │   └── semantic_id_mapping.json           # Structured semantic evidence (ISRCs, artists, scripts)
 └── src/
     ├── __init__.py
     ├── download_data.py         # Automated Kaggle dataset download & 7z extraction
-    ├── data_loader.py           # Optimized pandas loaders, ISRC & multi-genre parsers
+    ├── data_loader.py           # Optimized & strictly-typed pandas loaders, ISRC & multi-genre parsers
     ├── explore_data.py          # Preliminary data exploration pipeline
+    ├── feature_schema_audit.py  # Schema verification, float-to-int corrections & missingness audit
     ├── semantics.py             # Genre & language ID semantic decoder and evidence builder
     └── models/
         ├── __init__.py
@@ -245,4 +249,5 @@ RDS_Project/
 - [ ] **Section 4C: Subpopulation Accuracy, Fairness Parity Metrics & Mitigation Interventions**
   - [x] Evaluated subpopulation AUROC, Recall (`t = 0.50`), Precision, Accuracy, and FPR across Languages and Top 16 Primary Genres for both `1st_ensemble` and `3rd_place` over the 40 paired user-grouped bootstrap draws (`204,457` weighted OOS rows) in [`src/models/subpopulation_accuracy_audit.py`](src/models/subpopulation_accuracy_audit.py), [`reports/subpopulation_accuracy_summary.json`](reports/subpopulation_accuracy_summary.json), and executed notebook [`notebooks/06_subpopulation_accuracy_metrics.ipynb`](notebooks/06_subpopulation_accuracy_metrics.ipynb).
   - [x] Evaluated Selection Rate (Demographic Parity ratio vs. 0.80 rule), Selection-to-Base-Rate calibration gaps, and False-Negative Rate (`Equal Opportunity` & `FNR/FPR` disparities) across Languages and Top 16 Primary Genres for both `1st_ensemble` and `3rd_place` in [`src/models/fairness_parity_audit.py`](src/models/fairness_parity_audit.py), [`reports/fairness_parity_summary.json`](reports/fairness_parity_summary.json), and executed notebook [`notebooks/07_fairness_selection_rate_fnr.ipynb`](notebooks/07_fairness_selection_rate_fnr.ipynb).
+  - [x] Audited and corrected inaccurate feature data types (`float64 -> Int16/Int32/Int8`, `int64 -> datetime64[us]` / `category`, `object -> boolean`) and exported full feature type and missing-value tables across all 5 raw CSVs and `train_sample_100k.csv` in [`src/data_loader.py`](src/data_loader.py), [`src/feature_schema_audit.py`](src/feature_schema_audit.py), [`reports/feature_types_and_missingness_report.md`](reports/feature_types_and_missingness_report.md), and [`notebooks/08_feature_types_and_missingness.ipynb`](notebooks/08_feature_types_and_missingness.ipynb).
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).

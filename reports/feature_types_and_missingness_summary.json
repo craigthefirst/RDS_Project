@@ -1,0 +1,1476 @@
+{
+  "metadata": {
+    "raw_tables_audited": [
+      "train",
+      "test",
+      "songs",
+      "members",
+      "song_extra_info"
+    ],
+    "raw_columns_total": 29,
+    "raw_columns_corrected": 29,
+    "merged_columns_total": 27,
+    "merged_columns_corrected": 27,
+    "elapsed_seconds": 38.4
+  },
+  "raw_features": [
+    {
+      "table": "train",
+      "feature": "msno",
+      "total_rows": 7377418,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed User Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 7377418,
+      "unique_non_null": 30755,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "FGtllVqz18RPiwJj/edr2gV78zirAiY/9SmYvia+kCg=",
+        "Xumu+NIjS6QYVxDS4/t3SawvJ7viT9hPKXmf0RtLNx8="
+      ],
+      "sample_corrected": [
+        "FGtllVqz18RPiwJj/edr2gV78zirAiY/9SmYvia+kCg=",
+        "Xumu+NIjS6QYVxDS4/t3SawvJ7viT9hPKXmf0RtLNx8="
+      ]
+    },
+    {
+      "table": "train",
+      "feature": "song_id",
+      "total_rows": 7377418,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed Song Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 7377418,
+      "unique_non_null": 359966,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "BBzumQNXUHKdEBOB7mAJuzok+IJA1c2Ryg/yzTF6tik=",
+        "bhp/MpSNoqoxOIB+/l8WPqu6jldth4DIpCm3ayXnJqM="
+      ],
+      "sample_corrected": [
+        "BBzumQNXUHKdEBOB7mAJuzok+IJA1c2Ryg/yzTF6tik=",
+        "bhp/MpSNoqoxOIB+/l8WPqu6jldth4DIpCm3ayXnJqM="
+      ]
+    },
+    {
+      "table": "train",
+      "feature": "source_system_tab",
+      "total_rows": 7377418,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (App Tab)",
+      "rationale": "String categorical -> category",
+      "missing_count": 24849,
+      "missing_pct": 0.3368,
+      "non_null_count": 7352569,
+      "unique_non_null": 8,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "explore",
+        "my library"
+      ],
+      "sample_corrected": [
+        "explore",
+        "my library"
+      ]
+    },
+    {
+      "table": "train",
+      "feature": "source_screen_name",
+      "total_rows": 7377418,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (UI Screen)",
+      "rationale": "String categorical -> category",
+      "missing_count": 414804,
+      "missing_pct": 5.6226,
+      "non_null_count": 6962614,
+      "unique_non_null": 20,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "Explore",
+        "Local playlist more"
+      ],
+      "sample_corrected": [
+        "Explore",
+        "Local playlist more"
+      ]
+    },
+    {
+      "table": "train",
+      "feature": "source_type",
+      "total_rows": 7377418,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (Playback Source)",
+      "rationale": "String categorical -> category",
+      "missing_count": 21539,
+      "missing_pct": 0.292,
+      "non_null_count": 7355879,
+      "unique_non_null": 12,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "online-playlist",
+        "local-playlist"
+      ],
+      "sample_corrected": [
+        "online-playlist",
+        "local-playlist"
+      ]
+    },
+    {
+      "table": "train",
+      "feature": "target",
+      "total_rows": 7377418,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "int8",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (int64 -> int8)",
+      "semantic_role": "Binary Target Label {0, 1}",
+      "rationale": "Integer binary label -> int8",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 7377418,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "1",
+        "1"
+      ],
+      "sample_corrected": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "table": "test",
+      "feature": "id",
+      "total_rows": 2556790,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "int32",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (int64 -> int32)",
+      "semantic_role": "Sequential Integer Identifier",
+      "rationale": "Accurate as int64 (downcastable to int32)",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 2556790,
+      "unique_non_null": 2556790,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0",
+        "1"
+      ],
+      "sample_corrected": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "table": "test",
+      "feature": "msno",
+      "total_rows": 2556790,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed User Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 2556790,
+      "unique_non_null": 25131,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "V8ruy7SGk7tDm3zA51DPpn6qutt+vmKMBKa21dp54uM=",
+        "V8ruy7SGk7tDm3zA51DPpn6qutt+vmKMBKa21dp54uM="
+      ],
+      "sample_corrected": [
+        "V8ruy7SGk7tDm3zA51DPpn6qutt+vmKMBKa21dp54uM=",
+        "V8ruy7SGk7tDm3zA51DPpn6qutt+vmKMBKa21dp54uM="
+      ]
+    },
+    {
+      "table": "test",
+      "feature": "song_id",
+      "total_rows": 2556790,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed Song Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 2556790,
+      "unique_non_null": 224753,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "WmHKgKMlp1lQMecNdNvDMkvIycZYHnFwDT72I5sIssc=",
+        "y/rsZ9DC7FwK5F2PK2D5mj+aOBUJAjuu3dZ14NgE0vM="
+      ],
+      "sample_corrected": [
+        "WmHKgKMlp1lQMecNdNvDMkvIycZYHnFwDT72I5sIssc=",
+        "y/rsZ9DC7FwK5F2PK2D5mj+aOBUJAjuu3dZ14NgE0vM="
+      ]
+    },
+    {
+      "table": "test",
+      "feature": "source_system_tab",
+      "total_rows": 2556790,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (App Tab)",
+      "rationale": "String categorical -> category",
+      "missing_count": 8442,
+      "missing_pct": 0.3302,
+      "non_null_count": 2548348,
+      "unique_non_null": 8,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "my library",
+        "my library"
+      ],
+      "sample_corrected": [
+        "my library",
+        "my library"
+      ]
+    },
+    {
+      "table": "test",
+      "feature": "source_screen_name",
+      "total_rows": 2556790,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (UI Screen)",
+      "rationale": "String categorical -> category",
+      "missing_count": 162883,
+      "missing_pct": 6.3706,
+      "non_null_count": 2393907,
+      "unique_non_null": 22,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "Local playlist more",
+        "Local playlist more"
+      ],
+      "sample_corrected": [
+        "Local playlist more",
+        "Local playlist more"
+      ]
+    },
+    {
+      "table": "test",
+      "feature": "source_type",
+      "total_rows": 2556790,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (Playback Source)",
+      "rationale": "String categorical -> category",
+      "missing_count": 7297,
+      "missing_pct": 0.2854,
+      "non_null_count": 2549493,
+      "unique_non_null": 12,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "local-library",
+        "local-library"
+      ],
+      "sample_corrected": [
+        "local-library",
+        "local-library"
+      ]
+    },
+    {
+      "table": "songs",
+      "feature": "song_id",
+      "total_rows": 2296320,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed Song Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 2296320,
+      "unique_non_null": 2296320,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "CXoTN1eb7AI+DntdU1vbcwGRV4SCIDxZu+YD8JP8r4E=",
+        "o0kFgae9QtnYgRkVPqLJwa05zIhRlUjfF7O1tDw0ZDU="
+      ],
+      "sample_corrected": [
+        "CXoTN1eb7AI+DntdU1vbcwGRV4SCIDxZu+YD8JP8r4E=",
+        "o0kFgae9QtnYgRkVPqLJwa05zIhRlUjfF7O1tDw0ZDU="
+      ]
+    },
+    {
+      "table": "songs",
+      "feature": "song_length",
+      "total_rows": 2296320,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "int32",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (int64 -> int32)",
+      "semantic_role": "Discrete/Continuous Duration (ms)",
+      "rationale": "Nullable integer after merge (`float64 -> Int32`); int32 in raw `songs.csv`",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 2296320,
+      "unique_non_null": 146534,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "247640",
+        "197328"
+      ],
+      "sample_corrected": [
+        "247640",
+        "197328"
+      ]
+    },
+    {
+      "table": "songs",
+      "feature": "genre_ids",
+      "total_rows": 2296320,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Pipe-Delimited Genre IDs",
+      "rationale": "Multi-label categorical string -> category",
+      "missing_count": 94116,
+      "missing_pct": 4.0986,
+      "non_null_count": 2202204,
+      "unique_non_null": 1045,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "465",
+        "444"
+      ],
+      "sample_corrected": [
+        "465",
+        "444"
+      ]
+    },
+    {
+      "table": "songs",
+      "feature": "artist_name",
+      "total_rows": 2296320,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "High-Cardinality Text / Artist",
+      "rationale": "Categorical/text identifier -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 2296320,
+      "unique_non_null": 222363,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "\u5f35\u4fe1\u54f2 (Jeff Chang)",
+        "BLACKPINK"
+      ],
+      "sample_corrected": [
+        "\u5f35\u4fe1\u54f2 (Jeff Chang)",
+        "BLACKPINK"
+      ]
+    },
+    {
+      "table": "songs",
+      "feature": "composer",
+      "total_rows": 2296320,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "High-Cardinality Text / Composer",
+      "rationale": "Categorical/text identifier -> category",
+      "missing_count": 1071358,
+      "missing_pct": 46.6554,
+      "non_null_count": 1224962,
+      "unique_non_null": 329822,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "\u8463\u8c9e",
+        "TEDDY|  FUTURE BOUNCE|  Bekuh BOOM"
+      ],
+      "sample_corrected": [
+        "\u8463\u8c9e",
+        "TEDDY|  FUTURE BOUNCE|  Bekuh BOOM"
+      ]
+    },
+    {
+      "table": "songs",
+      "feature": "lyricist",
+      "total_rows": 2296320,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "High-Cardinality Text / Lyricist",
+      "rationale": "Categorical/text identifier -> category",
+      "missing_count": 1945306,
+      "missing_pct": 84.7141,
+      "non_null_count": 351014,
+      "unique_non_null": 110924,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "\u4f55\u555f\u5f18",
+        "TEDDY"
+      ],
+      "sample_corrected": [
+        "\u4f55\u555f\u5f18",
+        "TEDDY"
+      ]
+    },
+    {
+      "table": "songs",
+      "feature": "language",
+      "total_rows": 2296320,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int16",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int16)",
+      "semantic_role": "Nominal Integer Code (Anonymized)",
+      "rationale": "Stored as float64 due to 1 NaN -> corrected to nullable `Int16`",
+      "missing_count": 1,
+      "missing_pct": 0.0,
+      "non_null_count": 2296319,
+      "unique_non_null": 10,
+      "sentinel_notes": "`-1` Instrumental / Unspecified: 639,467 (27.85%)",
+      "sample_raw": [
+        "3.0",
+        "31.0"
+      ],
+      "sample_corrected": [
+        "3",
+        "31"
+      ]
+    },
+    {
+      "table": "members",
+      "feature": "msno",
+      "total_rows": 34403,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed User Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 34403,
+      "unique_non_null": 34403,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "XQxgAYj3klVKjR3oxPPXYYFp4soD4TuBghkhMTD4oTw=",
+        "UizsfmJb9mV54qE9hCYyU07Va97c0lCRLEQX3ae+ztM="
+      ],
+      "sample_corrected": [
+        "XQxgAYj3klVKjR3oxPPXYYFp4soD4TuBghkhMTD4oTw=",
+        "UizsfmJb9mV54qE9hCYyU07Va97c0lCRLEQX3ae+ztM="
+      ]
+    },
+    {
+      "table": "members",
+      "feature": "city",
+      "total_rows": 34403,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (int64 -> category)",
+      "semantic_role": "Nominal Integer Code (1..21)",
+      "rationale": "Stored as int64 in raw CSV -> nominal `category`",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 34403,
+      "unique_non_null": 21,
+      "sentinel_notes": "`city == 1` default/unspecified bucket: 19,445 (56.52%)",
+      "sample_raw": [
+        "1",
+        "1"
+      ],
+      "sample_corrected": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "table": "members",
+      "feature": "bd",
+      "total_rows": 34403,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "int16",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (int64 -> int16)",
+      "semantic_role": "Age Integer (with Sentinels)",
+      "rationale": "Integer with sentinel `<=0` / `>100` anomalies -> `int16`",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 34403,
+      "unique_non_null": 95,
+      "sentinel_notes": "`<=0`: 19,934; `>100`: 22 (58.01% invalid/unreported)",
+      "sample_raw": [
+        "0",
+        "0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "members",
+      "feature": "gender",
+      "total_rows": 34403,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (male/female)",
+      "rationale": "String categorical -> category",
+      "missing_count": 19902,
+      "missing_pct": 57.8496,
+      "non_null_count": 14501,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "female",
+        "male"
+      ],
+      "sample_corrected": [
+        "female",
+        "male"
+      ]
+    },
+    {
+      "table": "members",
+      "feature": "registered_via",
+      "total_rows": 34403,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (int64 -> category)",
+      "semantic_role": "Nominal Integer Code (Channel)",
+      "rationale": "Stored as int64 in raw CSV -> nominal `category`",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 34403,
+      "unique_non_null": 6,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "7",
+        "7"
+      ],
+      "sample_corrected": [
+        "7",
+        "7"
+      ]
+    },
+    {
+      "table": "members",
+      "feature": "registration_init_time",
+      "total_rows": 34403,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "datetime64[us]",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (int64 -> datetime64[us])",
+      "semantic_role": "Calendar Date (`YYYYMMDD`)",
+      "rationale": "Stored as int64 (`YYYYMMDD`) -> parsed to `datetime64[ns]`",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 34403,
+      "unique_non_null": 3862,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "20110820",
+        "20150628"
+      ],
+      "sample_corrected": [
+        "2011-08-20",
+        "2015-06-28"
+      ]
+    },
+    {
+      "table": "members",
+      "feature": "expiration_date",
+      "total_rows": 34403,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "datetime64[us]",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (int64 -> datetime64[us])",
+      "semantic_role": "Calendar Date (`YYYYMMDD`)",
+      "rationale": "Stored as int64 (`YYYYMMDD`) -> parsed to `datetime64[ns]`",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 34403,
+      "unique_non_null": 1484,
+      "sentinel_notes": "`19700101` epoch sentinel: 1",
+      "sample_raw": [
+        "20170920",
+        "20170622"
+      ],
+      "sample_corrected": [
+        "2017-09-20",
+        "2017-06-22"
+      ]
+    },
+    {
+      "table": "song_extra_info",
+      "feature": "song_id",
+      "total_rows": 2295971,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed Song Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 2295971,
+      "unique_non_null": 2295971,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "LP7pLJoJFBvyuUwvu+oLzjT+bI+UeBPURCecJsX1jjs=",
+        "ClazTFnk6r0Bnuie44bocdNMM3rdlrq0bCGAsGUWcHE="
+      ],
+      "sample_corrected": [
+        "LP7pLJoJFBvyuUwvu+oLzjT+bI+UeBPURCecJsX1jjs=",
+        "ClazTFnk6r0Bnuie44bocdNMM3rdlrq0bCGAsGUWcHE="
+      ]
+    },
+    {
+      "table": "song_extra_info",
+      "feature": "name",
+      "total_rows": 2295971,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Song Title Text",
+      "rationale": "High-cardinality string -> category",
+      "missing_count": 3,
+      "missing_pct": 0.0001,
+      "non_null_count": 2295968,
+      "unique_non_null": 1168978,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "\u6211\u5011",
+        "Let Me Love You"
+      ],
+      "sample_corrected": [
+        "\u6211\u5011",
+        "Let Me Love You"
+      ]
+    },
+    {
+      "table": "song_extra_info",
+      "feature": "isrc",
+      "total_rows": 2295971,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Structured Alphanumeric Code",
+      "rationale": "12-char ISRC identifier -> category",
+      "missing_count": 136548,
+      "missing_pct": 5.9473,
+      "non_null_count": 2159423,
+      "unique_non_null": 1806825,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "TWUM71200043",
+        "QMZSY1600015"
+      ],
+      "sample_corrected": [
+        "TWUM71200043",
+        "QMZSY1600015"
+      ]
+    }
+  ],
+  "merged_sample_features": [
+    {
+      "table": "merged_sample",
+      "feature": "msno",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed User Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 100000,
+      "unique_non_null": 6197,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "FGtllVqz18RPiwJj/edr2gV78zirAiY/9SmYvia+kCg=",
+        "Xumu+NIjS6QYVxDS4/t3SawvJ7viT9hPKXmf0RtLNx8="
+      ],
+      "sample_corrected": [
+        "FGtllVqz18RPiwJj/edr2gV78zirAiY/9SmYvia+kCg=",
+        "Xumu+NIjS6QYVxDS4/t3SawvJ7viT9hPKXmf0RtLNx8="
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "song_id",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Hashed Song Identifier",
+      "rationale": "Categorical string ID -> category",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 100000,
+      "unique_non_null": 29079,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "BBzumQNXUHKdEBOB7mAJuzok+IJA1c2Ryg/yzTF6tik=",
+        "bhp/MpSNoqoxOIB+/l8WPqu6jldth4DIpCm3ayXnJqM="
+      ],
+      "sample_corrected": [
+        "BBzumQNXUHKdEBOB7mAJuzok+IJA1c2Ryg/yzTF6tik=",
+        "bhp/MpSNoqoxOIB+/l8WPqu6jldth4DIpCm3ayXnJqM="
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "source_system_tab",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (App Tab)",
+      "rationale": "String categorical -> category",
+      "missing_count": 303,
+      "missing_pct": 0.303,
+      "non_null_count": 99697,
+      "unique_non_null": 8,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "explore",
+        "my library"
+      ],
+      "sample_corrected": [
+        "explore",
+        "my library"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "source_screen_name",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (UI Screen)",
+      "rationale": "String categorical -> category",
+      "missing_count": 4273,
+      "missing_pct": 4.273,
+      "non_null_count": 95727,
+      "unique_non_null": 18,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "Explore",
+        "Local playlist more"
+      ],
+      "sample_corrected": [
+        "Explore",
+        "Local playlist more"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "source_type",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Categorical (Playback Source)",
+      "rationale": "String categorical -> category",
+      "missing_count": 195,
+      "missing_pct": 0.195,
+      "non_null_count": 99805,
+      "unique_non_null": 11,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "online-playlist",
+        "local-playlist"
+      ],
+      "sample_corrected": [
+        "online-playlist",
+        "local-playlist"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "target",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "int8",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (int64 -> int8)",
+      "semantic_role": "Binary Target Label {0, 1}",
+      "rationale": "Integer binary label -> int8",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 100000,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "1",
+        "1"
+      ],
+      "sample_corrected": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "song_length",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int32",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int32)",
+      "semantic_role": "Discrete/Continuous Duration (ms)",
+      "rationale": "Nullable integer after merge (`float64 -> Int32`); int32 in raw `songs.csv`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 11808,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "206471.0",
+        "284584.0"
+      ],
+      "sample_corrected": [
+        "206471",
+        "284584"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_ids",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Pipe-Delimited Genre IDs",
+      "rationale": "Multi-label categorical string -> category",
+      "missing_count": 1502,
+      "missing_pct": 1.502,
+      "non_null_count": 98498,
+      "unique_non_null": 200,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "359",
+        "1259"
+      ],
+      "sample_corrected": [
+        "359",
+        "1259"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "artist_name",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "High-Cardinality Text / Artist",
+      "rationale": "Categorical/text identifier -> category",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 5711,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "Bastille",
+        "Various Artists"
+      ],
+      "sample_corrected": [
+        "Bastille",
+        "Various Artists"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "composer",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "High-Cardinality Text / Composer",
+      "rationale": "Categorical/text identifier -> category",
+      "missing_count": 21472,
+      "missing_pct": 21.472,
+      "non_null_count": 78528,
+      "unique_non_null": 10068,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "Dan Smith| Mark Crew",
+        "N. Jones\u3001W. Adams\u3001J. Lordan\u3001D. Ingle"
+      ],
+      "sample_corrected": [
+        "Dan Smith| Mark Crew",
+        "N. Jones\u3001W. Adams\u3001J. Lordan\u3001D. Ingle"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "lyricist",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "High-Cardinality Text / Lyricist",
+      "rationale": "Categorical/text identifier -> category",
+      "missing_count": 40691,
+      "missing_pct": 40.691,
+      "non_null_count": 59309,
+      "unique_non_null": 5743,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "TEDDY| TAEYANG",
+        "\u56b4\u7235"
+      ],
+      "sample_corrected": [
+        "TEDDY| TAEYANG",
+        "\u56b4\u7235"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "language",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int16",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int16)",
+      "semantic_role": "Nominal Integer Code (Anonymized)",
+      "rationale": "Stored as float64 due to 1 NaN -> corrected to nullable `Int16`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 10,
+      "sentinel_notes": "`-1` Instrumental / Unspecified: 3,827 (3.83%)",
+      "sample_raw": [
+        "52.0",
+        "52.0"
+      ],
+      "sample_corrected": [
+        "52",
+        "52"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_count",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int16",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int16)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 7,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "1.0",
+        "1.0"
+      ],
+      "sample_corrected": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "is_multigenre",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "object",
+      "corrected_dtype": "boolean",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> boolean)",
+      "semantic_role": "Binary Boolean Flag",
+      "rationale": "Stored as `object` (mixed types) -> corrected to nullable `boolean`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "False",
+        "False"
+      ],
+      "sample_corrected": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "primary_genre",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal Genre ID String",
+      "rationale": "String categorical -> category",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 92,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "359",
+        "1259"
+      ],
+      "sample_corrected": [
+        "359",
+        "1259"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_465",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_958",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_1609",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_2022",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_2122",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_1259",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "1.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_921",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_1152",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_786",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "genre_139",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int8",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int8)",
+      "semantic_role": "Binary Indicator {0, 1}",
+      "rationale": "Stored as float64 due to left-join NaNs -> corrected to nullable `Int8`",
+      "missing_count": 4,
+      "missing_pct": 0.004,
+      "non_null_count": 99996,
+      "unique_non_null": 2,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "0.0",
+        "0.0"
+      ],
+      "sample_corrected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "isrc_country",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "str",
+      "corrected_dtype": "category",
+      "was_corrected": true,
+      "float_stored_as_int": false,
+      "verified_integer_dtype": false,
+      "correction_status": "Corrected (str/object -> category)",
+      "semantic_role": "Nominal 2-Letter ISO Country",
+      "rationale": "String categorical -> category",
+      "missing_count": 8525,
+      "missing_pct": 8.525,
+      "non_null_count": 91475,
+      "unique_non_null": 63,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "GB",
+        "US"
+      ],
+      "sample_corrected": [
+        "GB",
+        "US"
+      ]
+    },
+    {
+      "table": "merged_sample",
+      "feature": "isrc_year",
+      "total_rows": 100000,
+      "raw_pandas_dtype": "float64",
+      "corrected_dtype": "Int16",
+      "was_corrected": true,
+      "float_stored_as_int": true,
+      "verified_integer_dtype": true,
+      "correction_status": "Corrected (float64 -> Int16)",
+      "semantic_role": "Calendar Recording Year (Integer)",
+      "rationale": "Stored as float64 due to NaNs -> corrected to nullable `Int16`",
+      "missing_count": 8525,
+      "missing_pct": 8.525,
+      "non_null_count": 91475,
+      "unique_non_null": 85,
+      "sentinel_notes": "None",
+      "sample_raw": [
+        "2016.0",
+        "1999.0"
+      ],
+      "sample_corrected": [
+        "2016",
+        "1999"
+      ]
+    }
+  ]
+}
