@@ -67,72 +67,73 @@ def get_default_dtypes() -> dict[str, dict[str, str]]:
 def get_corrected_dtypes() -> dict[str, dict[str, str]]:
     """Return strictly typed pandas dtypes fixing inaccurate default inferences per KKBox table.
 
-    Corrects integers stored as floats due to missing values (`songs.language`: `float64 -> Int16`),
-    integer-encoded calendar dates (`registration_init_time`, `expiration_date`: `int64 -> datetime64[ns]`),
-    nominal numeric IDs (`city`, `registered_via`: `int64 -> category`), and derived nullable flags/counts
-    (`isrc_year`, `genre_count`, `song_length`, `is_multigenre`, `genre_*`).
+    Leaves strings as strings (`str`) and integer-coded categories (`city`, `registered_via`)
+    as integers, while correcting integers stored as floats due to missing values (`songs.language`,
+    `isrc_year`, `genre_count`, merged `song_length`, and `genre_*` binary flags -> nullable `Int*`),
+    integer-encoded calendar dates (`registration_init_time`, `expiration_date` -> `datetime64[ns]`),
+    and mixed-object booleans (`is_multigenre` -> `boolean`).
 
     Returns:
         dict[str, dict[str, str]]: Nested mapping from table name (`train`, `test`, `songs`,
-            `members`, `song_extra_info`, `merged_sample`) to accurate pandas dtype strings.
+            `members`, `song_extra_info`, `merged_sample`) to accurate pandas dtype specs.
     """
     return {
         "train": {
-            "msno": "category",
-            "song_id": "category",
-            "source_system_tab": "category",
-            "source_screen_name": "category",
-            "source_type": "category",
+            "msno": "str",
+            "song_id": "str",
+            "source_system_tab": "str",
+            "source_screen_name": "str",
+            "source_type": "str",
             "target": "int8",
         },
         "test": {
             "id": "int32",
-            "msno": "category",
-            "song_id": "category",
-            "source_system_tab": "category",
-            "source_screen_name": "category",
-            "source_type": "category",
+            "msno": "str",
+            "song_id": "str",
+            "source_system_tab": "str",
+            "source_screen_name": "str",
+            "source_type": "str",
         },
         "songs": {
-            "song_id": "category",
+            "song_id": "str",
             "song_length": "int32",
-            "genre_ids": "category",
-            "artist_name": "category",
-            "composer": "category",
-            "lyricist": "category",
+            "genre_ids": "str",
+            "artist_name": "str",
+            "composer": "str",
+            "lyricist": "str",
             "language": "Int16",
         },
         "members": {
-            "msno": "category",
-            "city": "category",
+            "msno": "str",
+            "city": "int16",
             "bd": "int16",
-            "gender": "category",
-            "registered_via": "category",
+            "gender": "str",
+            "registered_via": "int16",
             "registration_init_time": "datetime64[ns]",
             "expiration_date": "datetime64[ns]",
         },
         "song_extra_info": {
-            "song_id": "category",
-            "name": "category",
-            "isrc": "category",
+            "song_id": "str",
+            "name": "str",
+            "isrc": "str",
         },
         "merged_sample": {
-            "msno": "category",
-            "song_id": "category",
-            "source_system_tab": "category",
-            "source_screen_name": "category",
-            "source_type": "category",
+            "msno": "str",
+            "song_id": "str",
+            "source_system_tab": "str",
+            "source_screen_name": "str",
+            "source_type": "str",
             "target": "int8",
             "song_length": "Int32",
-            "genre_ids": "category",
-            "artist_name": "category",
-            "composer": "category",
-            "lyricist": "category",
+            "genre_ids": "str",
+            "artist_name": "str",
+            "composer": "str",
+            "lyricist": "str",
             "language": "Int16",
             "genre_count": "Int16",
             "is_multigenre": "boolean",
-            "primary_genre": "category",
-            "isrc_country": "category",
+            "primary_genre": "str",
+            "isrc_country": "str",
             "isrc_year": "Int16",
         },
     }
@@ -169,6 +170,9 @@ def apply_corrected_dtypes(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
             out[col] = pd.to_numeric(out[col], errors="coerce").round().astype(target_dtype)
         elif target_dtype == "boolean":
             out[col] = out[col].astype("boolean")
+        elif target_dtype in ("str", "string"):
+            if not pd.api.types.is_string_dtype(out[col]):
+                out[col] = out[col].astype("string")
         else:
             out[col] = out[col].astype(target_dtype)
 
