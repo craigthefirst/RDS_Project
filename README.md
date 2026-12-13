@@ -169,7 +169,8 @@ RDS_Project/
 │   ├── 01_preliminary_exploration.ipynb    # Interactive exploratory analysis notebook
 │   ├── 02_third_place_bootstrap_audit.ipynb # 3rd place bootstrap fairness audit notebook
 │   ├── 03_first_vs_third_place_fairness.ipynb # 1st vs. 3rd place comparative audit notebook
-│   └── 04_shap_language_genre_explanations.ipynb # Executed bootstrap TreeSHAP language & genre attribution report
+│   ├── 04_shap_language_genre_explanations.ipynb # Executed bootstrap TreeSHAP language & genre attribution report
+│   └── 05_conformal_quantile_efficiency.ipynb # Executed Mondrian conformal prediction & quantile efficiency audit
 ├── reports/
 │   ├── preliminary_exploration_report.md
 │   ├── preliminary_exploration_summary.json
@@ -180,6 +181,7 @@ RDS_Project/
 │   ├── paired_test_predictions.csv.gz     # 204,457 row-level paired test predictions (12.62 MB)
 │   ├── shap_test_explainability_summary.json      # Unlabeled test.csv TreeSHAP sums (100k rows)
 │   ├── shap_bootstrap_explainability_summary.json # 40-draw AUROC-aligned TreeSHAP + 95% CIs (204,457 rows)
+│   ├── conformal_quantile_efficiency_summary.json # 100-split user-disjoint Mondrian conformal audit (alpha=0.10)
 │   ├── semantic_id_mapping.md             # Empirical semantic labels for genre & language IDs
 │   └── semantic_id_mapping.json           # Structured semantic evidence (ISRCs, artists, scripts)
 └── src/
@@ -194,7 +196,8 @@ RDS_Project/
         ├── first_place_audit.py    # Paired 1st vs. 3rd place user-grouped bootstrap audit
         ├── third_place_pipeline.py # 3rd place feature extraction & GBDT training
         ├── bootstrap_audit.py      # User-grouped bootstrap resampling & subgroup fairness
-        └── shap_explainability.py  # Exact TreeSHAP attributions grouped by semantic language & genre
+        ├── shap_explainability.py  # Exact TreeSHAP attributions grouped by semantic language & genre
+        └── conformal_audit.py      # Group-conditional split conformal quantiles & efficiency metrics
 ```
 
 ---
@@ -229,6 +232,10 @@ RDS_Project/
   - [x] Persisted all 40 bootstrap draws' model weights (`models/bootstrap_draws/round_01..40/` for `1st_lgb`, `1st_nn`, `3rd_place`) and featurized test sets (`data/processed/bootstrap_test_set/round_01..40/`) to eliminate cold-start retraining.
   - [x] Verified exact Shapley additivity (`max_additivity_error <= 2.93e-14`), checkpoint reload parity (`<= 5.9e-8`), and 95% bootstrap confidence intervals across semantic languages and genres.
   - [x] Converted all primary SHAP visualizations (triptychs, `1st_lgb` vs. `3rd_place` model comparisons, component decompositions, intersectionality, scatter alignment, and global feature swings) directly into Option 3 probability units (percentage points & cumulative expected repeat-listen shifts) in executed notebook [`notebooks/04_shap_language_genre_explanations.ipynb`](notebooks/04_shap_language_genre_explanations.ipynb).
-- [ ] **Section 4B: Fairness Parity Metrics & Mitigation Interventions**
+- [x] **Section 4B: Group-Conditional Conformal Quantiles & Uncertainty Efficiency (`alpha = 0.10`)**
+  - [x] Implemented Design A (100 user-disjoint 50/50 Cal/Test splits over `191,317` deduplicated OOS pairs spanning `3,714` users) in [`src/models/conformal_audit.py`](src/models/conformal_audit.py).
+  - [x] Computed group-conditional (Mondrian) finite-sample conformal quantiles across Languages, Top 16 Primary Genres, and Single vs. Multi-Genre intersectionality for all 4 models (`1st_ensemble`, `1st_lgb`, `1st_nn`, `3rd_place`), verifying ~90% conditional coverage vs. Global conformal under-coverage.
+  - [x] Measured quantile efficiency (mean set size, singleton rate, ambiguity rate) and subgroup AUROC alignment in [`reports/conformal_quantile_efficiency_summary.json`](reports/conformal_quantile_efficiency_summary.json) and executed notebook [`notebooks/05_conformal_quantile_efficiency.ipynb`](notebooks/05_conformal_quantile_efficiency.ipynb).
+- [ ] **Section 4C: Fairness Parity Metrics & Mitigation Interventions**
   - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
