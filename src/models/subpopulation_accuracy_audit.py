@@ -71,8 +71,8 @@ def compute_weighted_accuracy_metrics(
         threshold (float, optional): Decision cutoff for hard predictions. Defaults to 0.50.
 
     Returns:
-        dict[str, float]: Dictionary with `auroc`, `recall`, `precision`, `accuracy`, `fpr`,
-            `f1`, `base_rate`, `pred_pos_rate`, and `mean_pred_prob`.
+        dict[str, float]: Dictionary with `auroc`, `recall`, `fnr`, `precision`, `accuracy`,
+            `fpr`, `f1`, `base_rate`, `pred_pos_rate`, `selection_rate`, and `mean_pred_prob`.
     """
     if len(y_true) == 0 or np.sum(sample_weight) <= 0:
         return {}
@@ -83,6 +83,7 @@ def compute_weighted_accuracy_metrics(
 
     auroc = float(roc_auc_score(y_true, y_prob, sample_weight=sample_weight)) if len(np.unique(y_true)) > 1 else float("nan")
     recall = float(recall_score(y_true, y_pred, sample_weight=sample_weight, zero_division=0)) if pos_w > 0 else float("nan")
+    fnr = float(1.0 - recall) if np.isfinite(recall) else float("nan")
     precision = float(precision_score(y_true, y_pred, sample_weight=sample_weight, zero_division=0))
     accuracy = float(accuracy_score(y_true, y_pred, sample_weight=sample_weight))
     f1 = float(f1_score(y_true, y_pred, sample_weight=sample_weight, zero_division=0))
@@ -100,12 +101,14 @@ def compute_weighted_accuracy_metrics(
     return {
         "auroc": auroc,
         "recall": recall,
+        "fnr": fnr,
         "precision": precision,
         "accuracy": accuracy,
         "fpr": fpr,
         "f1": f1,
         "base_rate": base_rate,
         "pred_pos_rate": pred_pos_rate,
+        "selection_rate": pred_pos_rate,
         "mean_pred_prob": mean_pred_prob,
     }
 

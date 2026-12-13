@@ -171,7 +171,8 @@ RDS_Project/
 │   ├── 03_first_vs_third_place_fairness.ipynb # 1st vs. 3rd place comparative audit notebook
 │   ├── 04_shap_language_genre_explanations.ipynb # Executed bootstrap TreeSHAP language & genre attribution report
 │   ├── 05_conformal_quantile_efficiency.ipynb # Executed Mondrian conformal prediction & quantile efficiency audit
-│   └── 06_subpopulation_accuracy_metrics.ipynb # Executed AUROC & Recall audit across languages & genres (both models)
+│   ├── 06_subpopulation_accuracy_metrics.ipynb # Executed AUROC & Recall audit across languages & genres (both models)
+│   └── 07_fairness_selection_rate_fnr.ipynb   # Executed Selection Rate & False-Negative Rate fairness parity audit
 ├── reports/
 │   ├── preliminary_exploration_report.md
 │   ├── preliminary_exploration_summary.json
@@ -184,6 +185,7 @@ RDS_Project/
 │   ├── shap_bootstrap_explainability_summary.json # 40-draw AUROC-aligned TreeSHAP + 95% CIs (204,457 rows)
 │   ├── conformal_quantile_efficiency_summary.json # 100-split user-disjoint Mondrian conformal audit (alpha=0.10)
 │   ├── subpopulation_accuracy_summary.json # 40-draw subpopulation AUROC, Recall, Precision & FPR (both models)
+│   ├── fairness_parity_summary.json     # 40-draw Selection Rate, FNR, FPR, Disparate Impact & EO parity gaps
 │   ├── semantic_id_mapping.md             # Empirical semantic labels for genre & language IDs
 │   └── semantic_id_mapping.json           # Structured semantic evidence (ISRCs, artists, scripts)
 └── src/
@@ -200,7 +202,8 @@ RDS_Project/
         ├── bootstrap_audit.py      # User-grouped bootstrap resampling & subgroup fairness
         ├── shap_explainability.py  # Exact TreeSHAP attributions grouped by semantic language & genre
         ├── conformal_audit.py      # Group-conditional split conformal quantiles & efficiency metrics
-        └── subpopulation_accuracy_audit.py # Subpopulation AUROC, Recall, Precision, Accuracy & FPR audit
+        ├── subpopulation_accuracy_audit.py # Subpopulation AUROC, Recall, Precision, Accuracy & FPR audit
+        └── fairness_parity_audit.py # Selection Rate (Demographic Parity) & FNR (Equal Opportunity) audit
 ```
 
 ---
@@ -241,5 +244,5 @@ RDS_Project/
   - [x] Measured quantile efficiency (`mean set size / empirical coverage`, alongside singleton rate, ambiguity rate, and subgroup AUROC alignment) in [`reports/conformal_quantile_efficiency_summary.json`](reports/conformal_quantile_efficiency_summary.json) and executed notebook [`notebooks/05_conformal_quantile_efficiency.ipynb`](notebooks/05_conformal_quantile_efficiency.ipynb).
 - [ ] **Section 4C: Subpopulation Accuracy, Fairness Parity Metrics & Mitigation Interventions**
   - [x] Evaluated subpopulation AUROC, Recall (`t = 0.50`), Precision, Accuracy, and FPR across Languages and Top 16 Primary Genres for both `1st_ensemble` and `3rd_place` over the 40 paired user-grouped bootstrap draws (`204,457` weighted OOS rows) in [`src/models/subpopulation_accuracy_audit.py`](src/models/subpopulation_accuracy_audit.py), [`reports/subpopulation_accuracy_summary.json`](reports/subpopulation_accuracy_summary.json), and executed notebook [`notebooks/06_subpopulation_accuracy_metrics.ipynb`](notebooks/06_subpopulation_accuracy_metrics.ipynb).
-  - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
+  - [x] Evaluated Selection Rate (Demographic Parity ratio vs. 0.80 rule), Selection-to-Base-Rate calibration gaps, and False-Negative Rate (`Equal Opportunity` & `FNR/FPR` disparities) across Languages and Top 16 Primary Genres for both `1st_ensemble` and `3rd_place` in [`src/models/fairness_parity_audit.py`](src/models/fairness_parity_audit.py), [`reports/fairness_parity_summary.json`](reports/fairness_parity_summary.json), and executed notebook [`notebooks/07_fairness_selection_rate_fnr.ipynb`](notebooks/07_fairness_selection_rate_fnr.ipynb).
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
