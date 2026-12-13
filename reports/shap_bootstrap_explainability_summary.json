@@ -1455,9 +1455,22 @@
       "mean_expected_value_log_odds": 0.278187,
       "max_additivity_error": 2.4868995751603507e-14,
       "feature_groups": {
+        "lang_direct": [
+          "mean_language"
+        ],
+        "lang_history": [
+          "mean_msno_language"
+        ],
         "lang_all": [
           "mean_language",
           "mean_msno_language"
+        ],
+        "genre_direct": [
+          "mean_genre_ids",
+          "count_genre_ids"
+        ],
+        "genre_history": [
+          "mean_msno_genre_ids"
         ],
         "genre_all": [
           "mean_genre_ids",
@@ -1488,7 +1501,15 @@
           "y_true_repeat_rate": 0.415395,
           "weighted_y_true_repeat_rate": 0.415711,
           "weighted_mean_pred_prob": 0.470113,
-          "pooled_subgroup_auroc": 0.693513
+          "pooled_subgroup_auroc": 0.693513,
+          "sum_direct_signed": -1588.800681,
+          "sum_direct_abs": 2594.093984,
+          "mean_direct_signed": -0.014321,
+          "weighted_mean_direct_signed": -0.014295,
+          "sum_history_signed": 3101.237107,
+          "sum_history_abs": 18959.70535,
+          "mean_history_signed": 0.027953,
+          "weighted_mean_history_signed": 0.028259
         },
         {
           "semantic_label": "English (52.0)",
@@ -1512,7 +1533,15 @@
           "y_true_repeat_rate": 0.361031,
           "weighted_y_true_repeat_rate": 0.360883,
           "weighted_mean_pred_prob": 0.416713,
-          "pooled_subgroup_auroc": 0.6912
+          "pooled_subgroup_auroc": 0.6912,
+          "sum_direct_signed": 206.063789,
+          "sum_direct_abs": 1557.845727,
+          "mean_direct_signed": 0.004095,
+          "weighted_mean_direct_signed": 0.00407,
+          "sum_history_signed": -1029.197046,
+          "sum_history_abs": 11065.693872,
+          "mean_history_signed": -0.020454,
+          "weighted_mean_history_signed": -0.020708
         },
         {
           "semantic_label": "Korean (31.0)",
@@ -1536,7 +1565,15 @@
           "y_true_repeat_rate": 0.431192,
           "weighted_y_true_repeat_rate": 0.430766,
           "weighted_mean_pred_prob": 0.453049,
-          "pooled_subgroup_auroc": 0.685362
+          "pooled_subgroup_auroc": 0.685362,
+          "sum_direct_signed": 516.335104,
+          "sum_direct_abs": 1080.173978,
+          "mean_direct_signed": 0.025736,
+          "weighted_mean_direct_signed": 0.025476,
+          "sum_history_signed": -46.900946,
+          "sum_history_abs": 5058.173589,
+          "mean_history_signed": -0.002338,
+          "weighted_mean_history_signed": -0.002175
         },
         {
           "semantic_label": "Instrumental / Unspecified (-1.0)",
@@ -1560,7 +1597,15 @@
           "y_true_repeat_rate": 0.345348,
           "weighted_y_true_repeat_rate": 0.345186,
           "weighted_mean_pred_prob": 0.342011,
-          "pooled_subgroup_auroc": 0.688438
+          "pooled_subgroup_auroc": 0.688438,
+          "sum_direct_signed": 355.29924,
+          "sum_direct_abs": 555.917709,
+          "mean_direct_signed": 0.040657,
+          "weighted_mean_direct_signed": 0.040595,
+          "sum_history_signed": -1279.759188,
+          "sum_history_abs": 2826.512667,
+          "mean_history_signed": -0.146442,
+          "weighted_mean_history_signed": -0.146864
         },
         {
           "semantic_label": "Japanese (17.0)",
@@ -1584,7 +1629,15 @@
           "y_true_repeat_rate": 0.303406,
           "weighted_y_true_repeat_rate": 0.303726,
           "weighted_mean_pred_prob": 0.359187,
-          "pooled_subgroup_auroc": 0.681593
+          "pooled_subgroup_auroc": 0.681593,
+          "sum_direct_signed": 306.333534,
+          "sum_direct_abs": 531.528478,
+          "mean_direct_signed": 0.045762,
+          "weighted_mean_direct_signed": 0.045496,
+          "sum_history_signed": -1016.365621,
+          "sum_history_abs": 2481.569827,
+          "mean_history_signed": -0.151832,
+          "weighted_mean_history_signed": -0.150755
         },
         {
           "semantic_label": "Taiwanese Hokkien (10.0)",
@@ -1608,7 +1661,15 @@
           "y_true_repeat_rate": 0.335958,
           "weighted_y_true_repeat_rate": 0.335705,
           "weighted_mean_pred_prob": 0.401003,
-          "pooled_subgroup_auroc": 0.703832
+          "pooled_subgroup_auroc": 0.703832,
+          "sum_direct_signed": 208.046447,
+          "sum_direct_abs": 360.342778,
+          "mean_direct_signed": 0.039004,
+          "weighted_mean_direct_signed": 0.038948,
+          "sum_history_signed": -494.339891,
+          "sum_history_abs": 1743.977065,
+          "mean_history_signed": -0.092677,
+          "weighted_mean_history_signed": -0.092677
         },
         {
           "semantic_label": "Cantonese (24.0)",
@@ -1632,7 +1693,15 @@
           "y_true_repeat_rate": 0.375642,
           "weighted_y_true_repeat_rate": 0.375231,
           "weighted_mean_pred_prob": 0.386665,
-          "pooled_subgroup_auroc": 0.724324
+          "pooled_subgroup_auroc": 0.724324,
+          "sum_direct_signed": 55.813004,
+          "sum_direct_abs": 125.445549,
+          "mean_direct_signed": 0.026044,
+          "weighted_mean_direct_signed": 0.025384,
+          "sum_history_signed": -314.568305,
+          "sum_history_abs": 763.196702,
+          "mean_history_signed": -0.146789,
+          "weighted_mean_history_signed": -0.148898
         },
         {
           "semantic_label": "SEA Regional Chinese (59.0)",
@@ -1656,7 +1725,15 @@
           "y_true_repeat_rate": 0.445122,
           "weighted_y_true_repeat_rate": 0.448485,
           "weighted_mean_pred_prob": 0.408653,
-          "pooled_subgroup_auroc": 0.787125
+          "pooled_subgroup_auroc": 0.787125,
+          "sum_direct_signed": 17.462566,
+          "sum_direct_abs": 23.357815,
+          "mean_direct_signed": 0.106479,
+          "weighted_mean_direct_signed": 0.10533,
+          "sum_history_signed": -38.000455,
+          "sum_history_abs": 70.756937,
+          "mean_history_signed": -0.23171,
+          "weighted_mean_history_signed": -0.233116
         },
         {
           "semantic_label": "Thai (45.0)",
@@ -1680,7 +1757,15 @@
           "y_true_repeat_rate": 0.509091,
           "weighted_y_true_repeat_rate": 0.509091,
           "weighted_mean_pred_prob": 0.453031,
-          "pooled_subgroup_auroc": 0.689815
+          "pooled_subgroup_auroc": 0.689815,
+          "sum_direct_signed": 9.964503,
+          "sum_direct_abs": 10.218004,
+          "mean_direct_signed": 0.181173,
+          "weighted_mean_direct_signed": 0.181173,
+          "sum_history_signed": -13.097377,
+          "sum_history_abs": 13.318119,
+          "mean_history_signed": -0.238134,
+          "weighted_mean_history_signed": -0.238134
         },
         {
           "semantic_label": "Unknown",
@@ -1704,7 +1789,15 @@
           "y_true_repeat_rate": 0.0,
           "weighted_y_true_repeat_rate": 0.0,
           "weighted_mean_pred_prob": 0.321077,
-          "pooled_subgroup_auroc": null
+          "pooled_subgroup_auroc": null,
+          "sum_direct_signed": 0.181415,
+          "sum_direct_abs": 0.271759,
+          "mean_direct_signed": 0.090708,
+          "weighted_mean_direct_signed": 0.090708,
+          "sum_history_signed": -0.971583,
+          "sum_history_abs": 0.971583,
+          "mean_history_signed": -0.485792,
+          "weighted_mean_history_signed": -0.485792
         },
         {
           "semantic_label": "Hindi / Indian (38.0)",
@@ -1728,7 +1821,15 @@
           "y_true_repeat_rate": 1.0,
           "weighted_y_true_repeat_rate": 1.0,
           "weighted_mean_pred_prob": 0.236476,
-          "pooled_subgroup_auroc": null
+          "pooled_subgroup_auroc": null,
+          "sum_direct_signed": 0.207373,
+          "sum_direct_abs": 0.207373,
+          "mean_direct_signed": 0.207373,
+          "weighted_mean_direct_signed": 0.207373,
+          "sum_history_signed": 0.30981,
+          "sum_history_abs": 0.30981,
+          "mean_history_signed": 0.30981,
+          "weighted_mean_history_signed": 0.30981
         }
       ],
       "primary_genre_shap": [
@@ -1754,7 +1855,15 @@
           "y_true_repeat_rate": 0.387239,
           "weighted_y_true_repeat_rate": 0.387362,
           "weighted_mean_pred_prob": 0.446793,
-          "pooled_subgroup_auroc": 0.704708
+          "pooled_subgroup_auroc": 0.704708,
+          "sum_direct_signed": -1916.618785,
+          "sum_direct_abs": 4745.200768,
+          "mean_direct_signed": -0.019173,
+          "weighted_mean_direct_signed": -0.019187,
+          "sum_history_signed": 628.739532,
+          "sum_history_abs": 11240.499342,
+          "mean_history_signed": 0.00629,
+          "weighted_mean_history_signed": 0.006294
         },
         {
           "semantic_label": "Mandopop (458)",
@@ -1778,7 +1887,15 @@
           "y_true_repeat_rate": 0.446339,
           "weighted_y_true_repeat_rate": 0.446751,
           "weighted_mean_pred_prob": 0.496373,
-          "pooled_subgroup_auroc": 0.678472
+          "pooled_subgroup_auroc": 0.678472,
+          "sum_direct_signed": -407.312739,
+          "sum_direct_abs": 1677.299994,
+          "mean_direct_signed": -0.01122,
+          "weighted_mean_direct_signed": -0.011215,
+          "sum_history_signed": 1963.297729,
+          "sum_history_abs": 4707.491834,
+          "mean_history_signed": 0.054082,
+          "weighted_mean_history_signed": 0.054506
         },
         {
           "semantic_label": "Soundtrack / OST (921)",
@@ -1802,7 +1919,15 @@
           "y_true_repeat_rate": 0.44674,
           "weighted_y_true_repeat_rate": 0.447096,
           "weighted_mean_pred_prob": 0.438983,
-          "pooled_subgroup_auroc": 0.645203
+          "pooled_subgroup_auroc": 0.645203,
+          "sum_direct_signed": 519.905288,
+          "sum_direct_abs": 884.791679,
+          "mean_direct_signed": 0.039642,
+          "weighted_mean_direct_signed": 0.039528,
+          "sum_history_signed": 64.807799,
+          "sum_history_abs": 2208.695297,
+          "mean_history_signed": 0.004942,
+          "weighted_mean_history_signed": 0.00481
         },
         {
           "semantic_label": "Electronic / Dance (1609)",
@@ -1826,7 +1951,15 @@
           "y_true_repeat_rate": 0.371624,
           "weighted_y_true_repeat_rate": 0.371417,
           "weighted_mean_pred_prob": 0.429581,
-          "pooled_subgroup_auroc": 0.6913
+          "pooled_subgroup_auroc": 0.6913,
+          "sum_direct_signed": 158.89526,
+          "sum_direct_abs": 582.623599,
+          "mean_direct_signed": 0.016761,
+          "weighted_mean_direct_signed": 0.016731,
+          "sum_history_signed": 63.518531,
+          "sum_history_abs": 1514.054699,
+          "mean_history_signed": 0.0067,
+          "weighted_mean_history_signed": 0.006578
         },
         {
           "semantic_label": "K-Pop (444)",
@@ -1850,7 +1983,15 @@
           "y_true_repeat_rate": 0.417644,
           "weighted_y_true_repeat_rate": 0.416807,
           "weighted_mean_pred_prob": 0.452488,
-          "pooled_subgroup_auroc": 0.705154
+          "pooled_subgroup_auroc": 0.705154,
+          "sum_direct_signed": 233.910162,
+          "sum_direct_abs": 627.384221,
+          "mean_direct_signed": 0.028267,
+          "weighted_mean_direct_signed": 0.02813,
+          "sum_history_signed": -28.027821,
+          "sum_history_abs": 1558.7636,
+          "mean_history_signed": -0.003387,
+          "weighted_mean_history_signed": -0.004201
         },
         {
           "semantic_label": "Hip-Hop / Rap (1259)",
@@ -1874,7 +2015,15 @@
           "y_true_repeat_rate": 0.348373,
           "weighted_y_true_repeat_rate": 0.348485,
           "weighted_mean_pred_prob": 0.418371,
-          "pooled_subgroup_auroc": 0.690662
+          "pooled_subgroup_auroc": 0.690662,
+          "sum_direct_signed": 96.190334,
+          "sum_direct_abs": 402.438572,
+          "mean_direct_signed": 0.016565,
+          "weighted_mean_direct_signed": 0.016575,
+          "sum_history_signed": -84.242022,
+          "sum_history_abs": 1044.492089,
+          "mean_history_signed": -0.014507,
+          "weighted_mean_history_signed": -0.014514
         },
         {
           "semantic_label": "Rock (2022)",
@@ -1898,7 +2047,15 @@
           "y_true_repeat_rate": 0.356779,
           "weighted_y_true_repeat_rate": 0.356765,
           "weighted_mean_pred_prob": 0.379413,
-          "pooled_subgroup_auroc": 0.688085
+          "pooled_subgroup_auroc": 0.688085,
+          "sum_direct_signed": 93.777594,
+          "sum_direct_abs": 435.965523,
+          "mean_direct_signed": 0.018373,
+          "weighted_mean_direct_signed": 0.018291,
+          "sum_history_signed": -305.55063,
+          "sum_history_abs": 973.789017,
+          "mean_history_signed": -0.059865,
+          "weighted_mean_history_signed": -0.060087
         },
         {
           "semantic_label": "Unknown / Unassigned",
@@ -1922,7 +2079,15 @@
           "y_true_repeat_rate": 0.401867,
           "weighted_y_true_repeat_rate": 0.401864,
           "weighted_mean_pred_prob": 0.460411,
-          "pooled_subgroup_auroc": 0.654987
+          "pooled_subgroup_auroc": 0.654987,
+          "sum_direct_signed": -11.118359,
+          "sum_direct_abs": 250.59714,
+          "mean_direct_signed": -0.003052,
+          "weighted_mean_direct_signed": -0.003121,
+          "sum_history_signed": 8.376703,
+          "sum_history_abs": 626.006524,
+          "mean_history_signed": 0.002299,
+          "weighted_mean_history_signed": 0.002234
         },
         {
           "semantic_label": "Alternative / Indie (359)",
@@ -1946,7 +2111,15 @@
           "y_true_repeat_rate": 0.31856,
           "weighted_y_true_repeat_rate": 0.318776,
           "weighted_mean_pred_prob": 0.414917,
-          "pooled_subgroup_auroc": 0.691816
+          "pooled_subgroup_auroc": 0.691816,
+          "sum_direct_signed": 26.896914,
+          "sum_direct_abs": 223.971118,
+          "mean_direct_signed": 0.008,
+          "weighted_mean_direct_signed": 0.007962,
+          "sum_history_signed": 2.148168,
+          "sum_history_abs": 630.176869,
+          "mean_history_signed": 0.000639,
+          "weighted_mean_history_signed": 0.000608
         },
         {
           "semantic_label": "R&B / Soul (139)",
@@ -1970,7 +2143,15 @@
           "y_true_repeat_rate": 0.304575,
           "weighted_y_true_repeat_rate": 0.304731,
           "weighted_mean_pred_prob": 0.355726,
-          "pooled_subgroup_auroc": 0.702044
+          "pooled_subgroup_auroc": 0.702044,
+          "sum_direct_signed": 11.917685,
+          "sum_direct_abs": 246.681193,
+          "mean_direct_signed": 0.004782,
+          "weighted_mean_direct_signed": 0.004803,
+          "sum_history_signed": -218.128937,
+          "sum_history_abs": 514.217834,
+          "mean_history_signed": -0.087532,
+          "weighted_mean_history_signed": -0.087568
         },
         {
           "semantic_label": "Jazz / Easy Listening (2122)",
@@ -1994,7 +2175,15 @@
           "y_true_repeat_rate": 0.231608,
           "weighted_y_true_repeat_rate": 0.231536,
           "weighted_mean_pred_prob": 0.325244,
-          "pooled_subgroup_auroc": 0.704247
+          "pooled_subgroup_auroc": 0.704247,
+          "sum_direct_signed": 75.15724,
+          "sum_direct_abs": 201.373427,
+          "mean_direct_signed": 0.034131,
+          "weighted_mean_direct_signed": 0.03377,
+          "sum_history_signed": -155.558409,
+          "sum_history_abs": 462.162493,
+          "mean_history_signed": -0.070644,
+          "weighted_mean_history_signed": -0.071914
         },
         {
           "semantic_label": "New Age / Instrumental (786)",
@@ -2018,7 +2207,15 @@
           "y_true_repeat_rate": 0.368646,
           "weighted_y_true_repeat_rate": 0.368056,
           "weighted_mean_pred_prob": 0.354668,
-          "pooled_subgroup_auroc": 0.69758
+          "pooled_subgroup_auroc": 0.69758,
+          "sum_direct_signed": 35.604539,
+          "sum_direct_abs": 297.786328,
+          "mean_direct_signed": 0.01905,
+          "weighted_mean_direct_signed": 0.019333,
+          "sum_history_signed": -294.389488,
+          "sum_history_abs": 492.375345,
+          "mean_history_signed": -0.157512,
+          "weighted_mean_history_signed": -0.158175
         },
         {
           "semantic_label": "J-Pop (437)",
@@ -2042,7 +2239,15 @@
           "y_true_repeat_rate": 0.302928,
           "weighted_y_true_repeat_rate": 0.30213,
           "weighted_mean_pred_prob": 0.331211,
-          "pooled_subgroup_auroc": 0.708187
+          "pooled_subgroup_auroc": 0.708187,
+          "sum_direct_signed": 28.811511,
+          "sum_direct_abs": 182.06983,
+          "mean_direct_signed": 0.016223,
+          "weighted_mean_direct_signed": 0.016026,
+          "sum_history_signed": -174.812896,
+          "sum_history_abs": 361.041166,
+          "mean_history_signed": -0.098431,
+          "weighted_mean_history_signed": -0.099874
         },
         {
           "semantic_label": "Classical (958)",
@@ -2066,7 +2271,15 @@
           "y_true_repeat_rate": 0.340883,
           "weighted_y_true_repeat_rate": 0.340883,
           "weighted_mean_pred_prob": 0.289091,
-          "pooled_subgroup_auroc": 0.678488
+          "pooled_subgroup_auroc": 0.678488,
+          "sum_direct_signed": -10.379123,
+          "sum_direct_abs": 215.222609,
+          "mean_direct_signed": -0.005877,
+          "weighted_mean_direct_signed": -0.005877,
+          "sum_history_signed": -278.445851,
+          "sum_history_abs": 398.069167,
+          "mean_history_signed": -0.15767,
+          "weighted_mean_history_signed": -0.15767
         },
         {
           "semantic_label": "Cantopop (451)",
@@ -2090,7 +2303,15 @@
           "y_true_repeat_rate": 0.418875,
           "weighted_y_true_repeat_rate": 0.417795,
           "weighted_mean_pred_prob": 0.454854,
-          "pooled_subgroup_auroc": 0.697357
+          "pooled_subgroup_auroc": 0.697357,
+          "sum_direct_signed": 77.145077,
+          "sum_direct_abs": 128.704313,
+          "mean_direct_signed": 0.049868,
+          "weighted_mean_direct_signed": 0.050601,
+          "sum_history_signed": -50.363946,
+          "sum_history_abs": 302.195855,
+          "mean_history_signed": -0.032556,
+          "weighted_mean_history_signed": -0.033215
         },
         {
           "semantic_label": "Dance-Pop / Tropical House (1616)",
@@ -2114,7 +2335,15 @@
           "y_true_repeat_rate": 0.433798,
           "weighted_y_true_repeat_rate": 0.433043,
           "weighted_mean_pred_prob": 0.492801,
-          "pooled_subgroup_auroc": 0.636656
+          "pooled_subgroup_auroc": 0.636656,
+          "sum_direct_signed": 66.156042,
+          "sum_direct_abs": 159.521348,
+          "mean_direct_signed": 0.057627,
+          "weighted_mean_direct_signed": 0.057923,
+          "sum_history_signed": -27.022371,
+          "sum_history_abs": 264.879651,
+          "mean_history_signed": -0.023539,
+          "weighted_mean_history_signed": -0.022921
         },
         {
           "semantic_label": "Taiwanese Hokkien Pop (2157)",
@@ -2138,7 +2367,15 @@
           "y_true_repeat_rate": 0.335922,
           "weighted_y_true_repeat_rate": 0.336566,
           "weighted_mean_pred_prob": 0.367038,
-          "pooled_subgroup_auroc": 0.647336
+          "pooled_subgroup_auroc": 0.647336,
+          "sum_direct_signed": 23.933528,
+          "sum_direct_abs": 96.853897,
+          "mean_direct_signed": 0.023236,
+          "weighted_mean_direct_signed": 0.023254,
+          "sum_history_signed": -73.453475,
+          "sum_history_abs": 189.024632,
+          "mean_history_signed": -0.071314,
+          "weighted_mean_history_signed": -0.0711
         },
         {
           "semantic_label": "Country (1011)",
@@ -2162,7 +2399,15 @@
           "y_true_repeat_rate": 0.262295,
           "weighted_y_true_repeat_rate": 0.262295,
           "weighted_mean_pred_prob": 0.380335,
-          "pooled_subgroup_auroc": 0.679056
+          "pooled_subgroup_auroc": 0.679056,
+          "sum_direct_signed": 30.850489,
+          "sum_direct_abs": 87.03226,
+          "mean_direct_signed": 0.038904,
+          "weighted_mean_direct_signed": 0.038904,
+          "sum_history_signed": -77.405476,
+          "sum_history_abs": 199.529445,
+          "mean_history_signed": -0.097611,
+          "weighted_mean_history_signed": -0.097611
         },
         {
           "semantic_label": "Genre 726",
@@ -2186,7 +2431,15 @@
           "y_true_repeat_rate": 0.366197,
           "weighted_y_true_repeat_rate": 0.364273,
           "weighted_mean_pred_prob": 0.345419,
-          "pooled_subgroup_auroc": 0.671223
+          "pooled_subgroup_auroc": 0.671223,
+          "sum_direct_signed": -12.858681,
+          "sum_direct_abs": 99.223854,
+          "mean_direct_signed": -0.022639,
+          "weighted_mean_direct_signed": -0.022701,
+          "sum_history_signed": -57.124931,
+          "sum_history_abs": 112.632159,
+          "mean_history_signed": -0.100572,
+          "weighted_mean_history_signed": -0.102305
         },
         {
           "semantic_label": "Piano / Ambient (947)",
@@ -2210,7 +2463,15 @@
           "y_true_repeat_rate": 0.417989,
           "weighted_y_true_repeat_rate": 0.417989,
           "weighted_mean_pred_prob": 0.377426,
-          "pooled_subgroup_auroc": 0.777388
+          "pooled_subgroup_auroc": 0.777388,
+          "sum_direct_signed": 55.192889,
+          "sum_direct_abs": 79.801048,
+          "mean_direct_signed": 0.146013,
+          "weighted_mean_direct_signed": 0.146013,
+          "sum_history_signed": -54.025258,
+          "sum_history_abs": 101.867389,
+          "mean_history_signed": -0.142924,
+          "weighted_mean_history_signed": -0.142924
         }
       ],
       "multigenre_flag_shap": [
@@ -2236,7 +2497,15 @@
           "y_true_repeat_rate": 0.395504,
           "weighted_y_true_repeat_rate": 0.395588,
           "weighted_mean_pred_prob": 0.443836,
-          "pooled_subgroup_auroc": 0.694455
+          "pooled_subgroup_auroc": 0.694455,
+          "sum_direct_signed": -956.384218,
+          "sum_direct_abs": 11059.857063,
+          "mean_direct_signed": -0.004887,
+          "weighted_mean_direct_signed": -0.00491,
+          "sum_history_signed": 1058.982804,
+          "sum_history_abs": 26860.12121,
+          "mean_history_signed": 0.005411,
+          "weighted_mean_history_signed": 0.005379
         },
         {
           "semantic_label": "Multi-Genre (>=2)",
@@ -2260,7 +2529,15 @@
           "y_true_repeat_rate": 0.371233,
           "weighted_y_true_repeat_rate": 0.371536,
           "weighted_mean_pred_prob": 0.434985,
-          "pooled_subgroup_auroc": 0.702886
+          "pooled_subgroup_auroc": 0.702886,
+          "sum_direct_signed": 403.213712,
+          "sum_direct_abs": 1289.590573,
+          "mean_direct_signed": 0.046029,
+          "weighted_mean_direct_signed": 0.046132,
+          "sum_history_signed": -839.750386,
+          "sum_history_abs": 2079.217273,
+          "mean_history_signed": -0.095862,
+          "weighted_mean_history_signed": -0.095779
         }
       ],
       "global_top_features": [

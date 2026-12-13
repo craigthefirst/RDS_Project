@@ -69,7 +69,11 @@ FIRST_PLACE_GROUPS: dict[str, list[str]] = {
 }
 
 THIRD_PLACE_GROUPS: dict[str, list[str]] = {
+    "lang_direct": ["mean_language"],
+    "lang_history": ["mean_msno_language"],
     "lang_all": ["mean_language", "mean_msno_language"],
+    "genre_direct": ["mean_genre_ids", "count_genre_ids"],
+    "genre_history": ["mean_msno_genre_ids"],
     "genre_all": ["mean_genre_ids", "mean_msno_genre_ids", "count_genre_ids"],
 }
 
@@ -1061,7 +1065,12 @@ def run_bootstrap_shap_and_save_artifacts(
     g1_gen_his = shap_1st_df[FIRST_PLACE_GROUPS["genre_history"]].sum(axis=1).to_numpy(dtype=np.float64)
 
     g3_lang_all = shap_3rd_df[THIRD_PLACE_GROUPS["lang_all"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_lang_dir = shap_3rd_df[THIRD_PLACE_GROUPS["lang_direct"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_lang_his = shap_3rd_df[THIRD_PLACE_GROUPS["lang_history"]].sum(axis=1).to_numpy(dtype=np.float64)
+
     g3_gen_all = shap_3rd_df[THIRD_PLACE_GROUPS["genre_all"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_gen_dir = shap_3rd_df[THIRD_PLACE_GROUPS["genre_direct"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_gen_his = shap_3rd_df[THIRD_PLACE_GROUPS["genre_history"]].sum(axis=1).to_numpy(dtype=np.float64)
 
     manifest_path = test_data_dir / "bootstrap_manifest.json"
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1109,13 +1118,16 @@ def run_bootstrap_shap_and_save_artifacts(
                 "max_additivity_error": float(np.max(pool_err_3rd)),
                 "feature_groups": THIRD_PLACE_GROUPS,
                 "language_shap": _summarize_bootstrap_subgroup_with_cis(
-                    g3_lang_all, all_weights, all_y, probs_3rd_all, all_langs, all_rounds, n_rounds=n_rounds,
+                    g3_lang_all, all_weights, all_y, probs_3rd_all, all_langs, all_rounds,
+                    direct_vals=g3_lang_dir, history_vals=g3_lang_his, n_rounds=n_rounds,
                 ),
                 "primary_genre_shap": _summarize_bootstrap_subgroup_with_cis(
-                    g3_gen_all, all_weights, all_y, probs_3rd_all, all_genres, all_rounds, n_rounds=n_rounds, top_n=20,
+                    g3_gen_all, all_weights, all_y, probs_3rd_all, all_genres, all_rounds,
+                    direct_vals=g3_gen_dir, history_vals=g3_gen_his, n_rounds=n_rounds, top_n=20,
                 ),
                 "multigenre_flag_shap": _summarize_bootstrap_subgroup_with_cis(
-                    g3_gen_all, all_weights, all_y, probs_3rd_all, all_multi, all_rounds, n_rounds=n_rounds,
+                    g3_gen_all, all_weights, all_y, probs_3rd_all, all_multi, all_rounds,
+                    direct_vals=g3_gen_dir, history_vals=g3_gen_his, n_rounds=n_rounds,
                 ),
                 "global_top_features": summarize_global_feature_importance(shap_3rd_df, top_n=20),
             },
@@ -1127,6 +1139,102 @@ def run_bootstrap_shap_and_save_artifacts(
     output_json_path.parent.mkdir(parents=True, exist_ok=True)
     output_json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"Saved 40-draw bootstrap SHAP summary to {output_json_path} (total elapsed: {time.time() - t0:.1f}s)")
+    return payload
+
+
+def enrich_third_place_summary_from_saved_draws(
+    n_rounds: int = 40,
+    models_dir: Path = DEFAULT_MODELS_DIR,
+    test_data_dir: Path = DEFAULT_BOOTSTRAP_TEST_DIR,
+    summary_json_path: Optional[Path] = None,
+) -> dict[str, Any]:
+    """Recompute 3rd-place TreeSHAP component decompositions directly from saved weights and test sets.
+
+    Demonstrates zero-cold-start artifact reuse across all 40 saved draws to populate
+    global-prior (`mean_language`, `mean_genre_ids + count_genre_ids`) vs. personalized
+    user-affinity (`mean_msno_language`, `mean_msno_genre_ids`) SHAP breakdowns.
+
+    Args:
+        n_rounds (int, optional): Number of saved bootstrap draws. Defaults to 40.
+        models_dir (Path, optional): Directory containing saved draw weights.
+        test_data_dir (Path, optional): Directory containing saved test matrices and metadata.
+        summary_json_path (Path, optional): Existing bootstrap SHAP summary JSON to update.
+
+    Returns:
+        dict[str, Any]: Updated bootstrap SHAP payload.
+    """
+    if summary_json_path is None:
+        summary_json_path = REPORTS_DIR / "shap_bootstrap_explainability_summary.json"
+    payload = json.loads(summary_json_path.read_text(encoding="utf-8"))
+
+    pool_rounds, pool_weights, pool_y = [], [], []
+    pool_langs, pool_genres, pool_multi = [], [], []
+    pool_shap_3rd, pool_probs_3rd, pool_ev_3rd, pool_err_3rd = [], [], [], []
+    cols_3rd: Optional[list[str]] = None
+
+    for b in range(1, n_rounds + 1):
+        lgb_3rd = joblib.load(models_dir / f"round_{b:02d}" / "lgb_3rd.joblib")
+        t_dir = test_data_dir / f"round_{b:02d}"
+        X_va_3rd = pd.read_pickle(t_dir / "X_test_3rd.pkl.gz", compression="gzip")
+        meta = pd.read_csv(t_dir / "meta_test.csv.gz", low_memory=False)
+
+        shap_arr, ev, probs, err = compute_tree_shap_values(lgb_3rd, X_va_3rd)
+        if cols_3rd is None:
+            cols_3rd = list(X_va_3rd.columns)
+
+        pool_rounds.append(meta["round"].to_numpy(dtype=np.int16))
+        pool_weights.append(meta["val_weight"].to_numpy(dtype=np.float64))
+        pool_y.append(meta["y_true"].to_numpy(dtype=np.int8))
+        pool_langs.append(meta["language_name"].to_numpy())
+        pool_genres.append(meta["primary_genre_name"].to_numpy())
+        pool_multi.append(
+            meta["is_multigenre"].map({False: "Single-Genre", True: "Multi-Genre (>=2)"}).to_numpy()
+        )
+        pool_shap_3rd.append(shap_arr)
+        pool_probs_3rd.append(probs)
+        pool_ev_3rd.append(ev)
+        pool_err_3rd.append(err)
+
+    all_rounds = np.concatenate(pool_rounds)
+    all_weights = np.concatenate(pool_weights)
+    all_y = np.concatenate(pool_y)
+    all_langs = np.concatenate(pool_langs)
+    all_genres = np.concatenate(pool_genres)
+    all_multi = np.concatenate(pool_multi)
+
+    shap_3rd_df = pd.DataFrame(np.vstack(pool_shap_3rd), columns=cols_3rd)
+    probs_3rd_all = np.concatenate(pool_probs_3rd)
+
+    g3_lang_all = shap_3rd_df[THIRD_PLACE_GROUPS["lang_all"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_lang_dir = shap_3rd_df[THIRD_PLACE_GROUPS["lang_direct"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_lang_his = shap_3rd_df[THIRD_PLACE_GROUPS["lang_history"]].sum(axis=1).to_numpy(dtype=np.float64)
+
+    g3_gen_all = shap_3rd_df[THIRD_PLACE_GROUPS["genre_all"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_gen_dir = shap_3rd_df[THIRD_PLACE_GROUPS["genre_direct"]].sum(axis=1).to_numpy(dtype=np.float64)
+    g3_gen_his = shap_3rd_df[THIRD_PLACE_GROUPS["genre_history"]].sum(axis=1).to_numpy(dtype=np.float64)
+
+    payload["models"]["3rd_place"] = {
+        "pooled_overall_auroc": round(float(roc_auc_score(all_y, probs_3rd_all, sample_weight=all_weights)), 6),
+        "mean_expected_value_log_odds": round(float(np.mean(pool_ev_3rd)), 6),
+        "max_additivity_error": float(np.max(pool_err_3rd)),
+        "feature_groups": THIRD_PLACE_GROUPS,
+        "language_shap": _summarize_bootstrap_subgroup_with_cis(
+            g3_lang_all, all_weights, all_y, probs_3rd_all, all_langs, all_rounds,
+            direct_vals=g3_lang_dir, history_vals=g3_lang_his, n_rounds=n_rounds,
+        ),
+        "primary_genre_shap": _summarize_bootstrap_subgroup_with_cis(
+            g3_gen_all, all_weights, all_y, probs_3rd_all, all_genres, all_rounds,
+            direct_vals=g3_gen_dir, history_vals=g3_gen_his, n_rounds=n_rounds, top_n=20,
+        ),
+        "multigenre_flag_shap": _summarize_bootstrap_subgroup_with_cis(
+            g3_gen_all, all_weights, all_y, probs_3rd_all, all_multi, all_rounds,
+            direct_vals=g3_gen_dir, history_vals=g3_gen_his, n_rounds=n_rounds,
+        ),
+        "global_top_features": summarize_global_feature_importance(shap_3rd_df, top_n=20),
+    }
+
+    summary_json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"Updated 3rd_place decomposition in {summary_json_path}")
     return payload
 
 
