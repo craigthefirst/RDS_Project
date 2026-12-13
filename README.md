@@ -170,7 +170,8 @@ RDS_Project/
 │   ├── 02_third_place_bootstrap_audit.ipynb # 3rd place bootstrap fairness audit notebook
 │   ├── 03_first_vs_third_place_fairness.ipynb # 1st vs. 3rd place comparative audit notebook
 │   ├── 04_shap_language_genre_explanations.ipynb # Executed bootstrap TreeSHAP language & genre attribution report
-│   └── 05_conformal_quantile_efficiency.ipynb # Executed Mondrian conformal prediction & quantile efficiency audit
+│   ├── 05_conformal_quantile_efficiency.ipynb # Executed Mondrian conformal prediction & quantile efficiency audit
+│   └── 06_subpopulation_accuracy_metrics.ipynb # Executed AUROC & Recall audit across languages & genres (both models)
 ├── reports/
 │   ├── preliminary_exploration_report.md
 │   ├── preliminary_exploration_summary.json
@@ -182,6 +183,7 @@ RDS_Project/
 │   ├── shap_test_explainability_summary.json      # Unlabeled test.csv TreeSHAP sums (100k rows)
 │   ├── shap_bootstrap_explainability_summary.json # 40-draw AUROC-aligned TreeSHAP + 95% CIs (204,457 rows)
 │   ├── conformal_quantile_efficiency_summary.json # 100-split user-disjoint Mondrian conformal audit (alpha=0.10)
+│   ├── subpopulation_accuracy_summary.json # 40-draw subpopulation AUROC, Recall, Precision & FPR (both models)
 │   ├── semantic_id_mapping.md             # Empirical semantic labels for genre & language IDs
 │   └── semantic_id_mapping.json           # Structured semantic evidence (ISRCs, artists, scripts)
 └── src/
@@ -197,7 +199,8 @@ RDS_Project/
         ├── third_place_pipeline.py # 3rd place feature extraction & GBDT training
         ├── bootstrap_audit.py      # User-grouped bootstrap resampling & subgroup fairness
         ├── shap_explainability.py  # Exact TreeSHAP attributions grouped by semantic language & genre
-        └── conformal_audit.py      # Group-conditional split conformal quantiles & efficiency metrics
+        ├── conformal_audit.py      # Group-conditional split conformal quantiles & efficiency metrics
+        └── subpopulation_accuracy_audit.py # Subpopulation AUROC, Recall, Precision, Accuracy & FPR audit
 ```
 
 ---
@@ -236,6 +239,7 @@ RDS_Project/
   - [x] Implemented Design A (100 user-disjoint 50/50 Cal/Test splits over `191,317` deduplicated OOS pairs spanning `3,714` users) in [`src/models/conformal_audit.py`](src/models/conformal_audit.py).
   - [x] Computed group-conditional (Mondrian) finite-sample conformal quantiles across Languages, Top 16 Primary Genres, and Single vs. Multi-Genre intersectionality for all 4 models (`1st_ensemble`, `1st_lgb`, `1st_nn`, `3rd_place`), verifying ~90% conditional coverage vs. Global conformal under-coverage.
   - [x] Measured quantile efficiency (`mean set size / empirical coverage`, alongside singleton rate, ambiguity rate, and subgroup AUROC alignment) in [`reports/conformal_quantile_efficiency_summary.json`](reports/conformal_quantile_efficiency_summary.json) and executed notebook [`notebooks/05_conformal_quantile_efficiency.ipynb`](notebooks/05_conformal_quantile_efficiency.ipynb).
-- [ ] **Section 4C: Fairness Parity Metrics & Mitigation Interventions**
+- [ ] **Section 4C: Subpopulation Accuracy, Fairness Parity Metrics & Mitigation Interventions**
+  - [x] Evaluated subpopulation AUROC, Recall (`t = 0.50`), Precision, Accuracy, and FPR across Languages and Top 16 Primary Genres for both `1st_ensemble` and `3rd_place` over the 40 paired user-grouped bootstrap draws (`204,457` weighted OOS rows) in [`src/models/subpopulation_accuracy_audit.py`](src/models/subpopulation_accuracy_audit.py), [`reports/subpopulation_accuracy_summary.json`](reports/subpopulation_accuracy_summary.json), and executed notebook [`notebooks/06_subpopulation_accuracy_metrics.ipynb`](notebooks/06_subpopulation_accuracy_metrics.ipynb).
   - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
