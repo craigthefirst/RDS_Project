@@ -228,7 +228,7 @@ RDS_Project/
   - [x] Implemented exact TreeSHAP explainability pipeline (`src/models/shap_explainability.py`) across both unlabeled `test.csv` (`100k` rows) and the exact **40-draw user-grouped AUROC bootstrap** (`seed=42`, `204,457` OOS rows).
   - [x] Persisted all 40 bootstrap draws' model weights (`models/bootstrap_draws/round_01..40/` for `1st_lgb`, `1st_nn`, `3rd_place`) and featurized test sets (`data/processed/bootstrap_test_set/round_01..40/`) to eliminate cold-start retraining.
   - [x] Verified exact Shapley additivity (`max_additivity_error <= 2.93e-14`), checkpoint reload parity (`<= 5.9e-8`), and 95% bootstrap confidence intervals across semantic languages and genres.
-  - [x] Reported mirrored 1st-place (`1st_lgb`) vs. 3rd-place (`3rd_place`) summed/mean SHAP triptychs, global-prior vs. user-affinity decompositions, multi-genre breakdowns, and AUROC alignment in executed notebook [`notebooks/04_shap_language_genre_explanations.ipynb`](notebooks/04_shap_language_genre_explanations.ipynb).
+  - [x] Reported mirrored 1st-place (`1st_lgb`) vs. 3rd-place (`3rd_place`) summed/mean SHAP triptychs, global-prior vs. user-affinity decompositions, multi-genre breakdowns, AUROC alignment, and Option 3 probability-space (percentage-point & expected-listen shift) visualizations in executed notebook [`notebooks/04_shap_language_genre_explanations.ipynb`](notebooks/04_shap_language_genre_explanations.ipynb).
 - [ ] **Section 4B: Fairness Parity Metrics & Mitigation Interventions**
   - [ ] Evaluate calibration, selection rate parity, and Equalized Odds (FPR/FNR gaps) across song genres and languages.
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
