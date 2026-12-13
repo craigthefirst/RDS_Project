@@ -174,37 +174,26 @@ def profile_dataframe_schema_and_missingness(
 
 def consolidate_unique_features(
     raw_records: list[dict[str, Any]],
-    merged_records: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Consolidate schema and missing-value statistics into one deduplicated row per unique feature.
+    """Consolidate schema and missing-value statistics into one deduplicated row per unique original feature.
 
     Args:
-        raw_records (list[dict[str, Any]]): Schema & missingness records across all 5 raw CSVs.
-        merged_records (list[dict[str, Any]]): Schema & missingness records for `train_sample_100k.csv`.
+        raw_records (list[dict[str, Any]]): Schema & missingness records across all 5 original raw CSVs.
 
     Returns:
-        list[dict[str, Any]]: Deduplicated feature schema and missingness entries across raw + derived columns.
+        list[dict[str, Any]]: Deduplicated feature schema and missingness entries across the 5 original tables.
     """
-    merged_by_name = {r["feature"]: r for r in merged_records}
     raw_by_name: dict[str, list[dict[str, Any]]] = {}
     for r in raw_records:
         raw_by_name.setdefault(r["feature"], []).append(r)
 
     consolidated: list[dict[str, Any]] = []
 
-    # Ordered unique raw features across all 5 KKBox CSVs
     for feat, recs in raw_by_name.items():
         tables_str = ", ".join(r["table"] for r in recs)
-        m_rec = merged_by_name.get(feat)
-
         raw_dtype = recs[0]["raw_pandas_dtype"]
         corr_dtype = recs[0]["corrected_dtype"]
-        if m_rec and m_rec["float_stored_as_int"] and not recs[0]["float_stored_as_int"]:
-            # Highlight left-join integer-as-float behavior (e.g. song_length)
-            raw_dtype = f"{raw_dtype} / float64 (merged)"
-            corr_dtype = m_rec["corrected_dtype"]
 
-        # Human-readable raw type description
         if all(r["missing_count"] == 0 for r in recs):
             miss_summary = "0 (0.00%)"
         elif len(recs) == 1:
@@ -217,7 +206,7 @@ def consolidate_unique_features(
         sentinels = [r["sentinel_notes"] for r in recs if r["sentinel_notes"] != "None"]
         sentinel_str = "; ".join(sentinels) if sentinels else "None"
 
-        was_fixed = any(r["was_corrected"] for r in recs) or bool(m_rec and m_rec["float_stored_as_int"])
+        was_fixed = any(r["was_corrected"] for r in recs)
         consolidated.append(
             {
                 "feature": feat,
@@ -228,39 +217,6 @@ def consolidate_unique_features(
                 "missing_summary": miss_summary,
                 "sentinel_notes": sentinel_str,
                 "semantic_role": recs[0]["semantic_role"],
-            }
-        )
-
-    # Append derived features from train_sample_100k.csv not in raw CSVs
-    derived_extras = [r for r in merged_records if r["feature"] not in raw_by_name and not (r["feature"].startswith("genre_") and r["feature"] != "genre_count")]
-    for r in derived_extras:
-        consolidated.append(
-            {
-                "feature": r["feature"],
-                "source_tables": "derived (100k)",
-                "raw_pandas_dtype": r["raw_pandas_dtype"],
-                "corrected_dtype": r["corrected_dtype"],
-                "was_corrected": r["was_corrected"],
-                "missing_summary": f"{r['missing_count']:,} ({r['missing_pct']:.2f}%)",
-                "sentinel_notes": "None",
-                "semantic_role": r["semantic_role"],
-            }
-        )
-
-    # Collapse the 10 identical binary genre_<id> flag columns into one clean row
-    genre_flags = [r for r in merged_records if r["feature"].startswith("genre_") and r["feature"] not in ("genre_ids", "genre_count")]
-    if genre_flags:
-        r0 = genre_flags[0]
-        consolidated.append(
-            {
-                "feature": f"genre_<id> ({len(genre_flags)} cols)",
-                "source_tables": "derived (100k)",
-                "raw_pandas_dtype": r0["raw_pandas_dtype"],
-                "corrected_dtype": r0["corrected_dtype"],
-                "was_corrected": True,
-                "missing_summary": f"{r0['missing_count']:,} ({r0['missing_pct']:.2f}%)",
-                "sentinel_notes": "Each binary flag indicates membership in one of top 10 genre IDs",
-                "semantic_role": "Binary Indicator {0, 1}",
             }
         )
 
@@ -299,7 +255,7 @@ def export_overleaf_latex_table(
         "% Requires \\usepackage{booktabs,graphicx} in Overleaf preamble",
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Consolidated KKBox Feature Schema, Data Type Corrections, and Missing Values Across Raw and Derived Exploration Tables (Deduplicated Features).}",
+        r"\caption{Consolidated KKBox Original Feature Schema, Data Type Corrections, and Missing Values Across All Five Original CSV Tables (Deduplicated Features).}",
         r"\label{tab:kkbox_feature_schema_missingness}",
         r"\resizebox{\linewidth}{!}{%",
         r"\begin{tabular}{lllll}",
@@ -311,7 +267,7 @@ def export_overleaf_latex_table(
         feat_tex = r"\texttt{" + _tex_escape(r["feature"]) + "}"
         tbl_tex = _tex_escape(r["source_tables"])
         raw_tex = r"\texttt{" + _tex_escape(r["raw_pandas_dtype"]) + "}"
-        is_semantic_fix = r["corrected_dtype"] in ("Int8", "Int16", "Int32", "boolean", "datetime64[us]")
+        is_semantic_fix = r["corrected_dtype"] in ("Int16", "Int32", "datetime64[us]")
         corr_tex = r"\textbf{\texttt{" + _tex_escape(r["corrected_dtype"]) + "}}" if is_semantic_fix else r"\texttt{" + _tex_escape(r["corrected_dtype"]) + "}"
         miss_tex = _tex_escape(r["missing_summary"])
         tex_lines.append(f"{feat_tex} & {tbl_tex} & {raw_tex} & {corr_tex} & {miss_tex} \\\\")
@@ -321,7 +277,7 @@ def export_overleaf_latex_table(
         r"\end{tabular}%",
         r"}",
         r"\vspace{4pt}",
-        r"\parbox{\linewidth}{\footnotesize \textit{Notes:} Strings remain \texttt{str} and integer category codes (\texttt{city}, \texttt{registered\_via}) remain integers. Type corrections fix integers stored as floats due to \texttt{NaN}s (\texttt{language}, \texttt{isrc\_year}, \texttt{genre\_count}, merged \texttt{song\_length}, and 10 binary \texttt{genre\_$<$id$>$} indicators), mixed-object booleans (\texttt{is\_multigenre}), and \texttt{YYYYMMDD} date integers (\texttt{registration\_init\_time}, \texttt{expiration\_date}). Implicit sentinel values: \texttt{members.bd} has 19,956 out-of-range ages ($\le 0$ or $>100$, 58.01\%); \texttt{songs.language} has 639,467 \texttt{-1} codes (27.85\%).}",
+        r"\parbox{\linewidth}{\footnotesize \textit{Notes:} All 21 unique original features from \texttt{train.csv} (7,377,418 rows), \texttt{test.csv} (2,556,790 rows), \texttt{songs.csv} (2,296,320 rows), \texttt{members.csv} (34,403 rows), and \texttt{song\_extra\_info.csv} (2,295,971 rows). Strings remain \texttt{str} and integer category codes (\texttt{city}, \texttt{registered\_via}) remain integers. Type corrections fix \texttt{songs.language} (stored as \texttt{float64} due to 1 \texttt{NaN} $\rightarrow$ \texttt{Int16}) and \texttt{YYYYMMDD} integer dates (\texttt{registration\_init\_time}, \texttt{expiration\_date} $\rightarrow$ \texttt{datetime64[us]}). Implicit sentinel values: \texttt{members.bd} has 19,956 out-of-range ages ($\le 0$ or $>100$, 58.01\%); \texttt{songs.language} has 639,467 \texttt{-1} codes (27.85\%).}",
         r"\end{table}",
     ])
     tex_str = "\n".join(tex_lines) + "\n"
@@ -350,8 +306,7 @@ def export_markdown_tables(
     lines = [
         "# Consolidated Feature Data Types, Corrections & Missing Values",
         "",
-        "Deduplicated across all **5 raw KKBox CSV tables** (`train.csv`, `test.csv`, `songs.csv`, `members.csv`, `song_extra_info.csv`) "
-        "and the **derived columns in `train_sample_100k.csv`**. Strings remain `str` and integer category codes (`city`, `registered_via`) remain integers.",
+        "Deduplicated across all **5 original KKBox CSV tables** (`train.csv`, `test.csv`, `songs.csv`, `members.csv`, `song_extra_info.csv`). Strings remain `str` and integer category codes (`city`, `registered_via`) remain integers.",
         "",
         "## 1. Consolidated Deduplicated Table (Feature Types & Missing Values)",
         "",
@@ -420,7 +375,7 @@ def run_feature_schema_audit(
     out_md = output_md_path or (REPORTS_DIR / "feature_types_and_missingness_report.md")
     out_tex = out_md.parent / "feature_types_and_missingness_overleaf.tex"
 
-    consolidated = consolidate_unique_features(raw_records, merged_records)
+    consolidated = consolidate_unique_features(raw_records)
     overleaf_tex = export_overleaf_latex_table(consolidated, out_tex)
 
     payload: dict[str, Any] = {

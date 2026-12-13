@@ -1,6 +1,6 @@
 # Consolidated Feature Data Types, Corrections & Missing Values
 
-Deduplicated across all **5 raw KKBox CSV tables** (`train.csv`, `test.csv`, `songs.csv`, `members.csv`, `song_extra_info.csv`) and the **derived columns in `train_sample_100k.csv`**. Strings remain `str` and integer category codes (`city`, `registered_via`) remain integers.
+Deduplicated across all **5 original KKBox CSV tables** (`train.csv`, `test.csv`, `songs.csv`, `members.csv`, `song_extra_info.csv`). Strings remain `str` and integer category codes (`city`, `registered_via`) remain integers.
 
 ## 1. Consolidated Deduplicated Table (Feature Types & Missing Values)
 
@@ -13,7 +13,7 @@ Deduplicated across all **5 raw KKBox CSV tables** (`train.csv`, `test.csv`, `so
 | `source_type` | `train, test` | `str` | `str` | train: 21,539 (0.29%) / test: 7,297 (0.29%) | None |
 | `target` | `train` | `int64` | **`int8`** | 0 (0.00%) | None |
 | `id` | `test` | `int64` | **`int32`** | 0 (0.00%) | None |
-| `song_length` | `songs` | `int64 / float64 (merged)` | **`Int32`** | 0 (0.00%) | None |
+| `song_length` | `songs` | `int64` | **`int32`** | 0 (0.00%) | None |
 | `genre_ids` | `songs` | `str` | `str` | 94,116 (4.10%) | None |
 | `artist_name` | `songs` | `str` | `str` | 0 (0.00%) | None |
 | `composer` | `songs` | `str` | `str` | 1,071,358 (46.66%) | None |
@@ -27,12 +27,6 @@ Deduplicated across all **5 raw KKBox CSV tables** (`train.csv`, `test.csv`, `so
 | `expiration_date` | `members` | `int64` | **`datetime64[us]`** | 0 (0.00%) | `19700101` epoch sentinel: 1 |
 | `name` | `song_extra_info` | `str` | `str` | 3 (0.00%) | None |
 | `isrc` | `song_extra_info` | `str` | `str` | 136,548 (5.95%) | None |
-| `genre_count` | `derived (100k)` | `float64` | **`Int16`** | 4 (0.00%) | None |
-| `is_multigenre` | `derived (100k)` | `object` | **`boolean`** | 4 (0.00%) | None |
-| `primary_genre` | `derived (100k)` | `str` | `str` | 4 (0.00%) | None |
-| `isrc_country` | `derived (100k)` | `str` | `str` | 8,525 (8.53%) | None |
-| `isrc_year` | `derived (100k)` | `float64` | **`Int16`** | 8,525 (8.53%) | None |
-| `genre_<id> (10 cols)` | `derived (100k)` | `float64` | **`Int8`** | 4 (0.00%) | Each binary flag indicates membership in one of top 10 genre IDs |
 
 ---
 
@@ -42,7 +36,7 @@ Deduplicated across all **5 raw KKBox CSV tables** (`train.csv`, `test.csv`, `so
 % Requires \usepackage{booktabs,graphicx} in Overleaf preamble
 \begin{table}[htbp]
 \centering
-\caption{Consolidated KKBox Feature Schema, Data Type Corrections, and Missing Values Across Raw and Derived Exploration Tables (Deduplicated Features).}
+\caption{Consolidated KKBox Original Feature Schema, Data Type Corrections, and Missing Values Across All Five Original CSV Tables (Deduplicated Features).}
 \label{tab:kkbox_feature_schema_missingness}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lllll}
@@ -56,7 +50,7 @@ Deduplicated across all **5 raw KKBox CSV tables** (`train.csv`, `test.csv`, `so
 \texttt{source\_type} & train, test & \texttt{str} & \texttt{str} & train: 21,539 (0.29\%) / test: 7,297 (0.29\%) \\
 \texttt{target} & train & \texttt{int64} & \texttt{int8} & 0 (0.00\%) \\
 \texttt{id} & test & \texttt{int64} & \texttt{int32} & 0 (0.00\%) \\
-\texttt{song\_length} & songs & \texttt{int64 / float64 (merged)} & \textbf{\texttt{Int32}} & 0 (0.00\%) \\
+\texttt{song\_length} & songs & \texttt{int64} & \texttt{int32} & 0 (0.00\%) \\
 \texttt{genre\_ids} & songs & \texttt{str} & \texttt{str} & 94,116 (4.10\%) \\
 \texttt{artist\_name} & songs & \texttt{str} & \texttt{str} & 0 (0.00\%) \\
 \texttt{composer} & songs & \texttt{str} & \texttt{str} & 1,071,358 (46.66\%) \\
@@ -70,16 +64,10 @@ Deduplicated across all **5 raw KKBox CSV tables** (`train.csv`, `test.csv`, `so
 \texttt{expiration\_date} & members & \texttt{int64} & \textbf{\texttt{datetime64[us]}} & 0 (0.00\%) \\
 \texttt{name} & song\_extra\_info & \texttt{str} & \texttt{str} & 3 (0.00\%) \\
 \texttt{isrc} & song\_extra\_info & \texttt{str} & \texttt{str} & 136,548 (5.95\%) \\
-\texttt{genre\_count} & derived (100k) & \texttt{float64} & \textbf{\texttt{Int16}} & 4 (0.00\%) \\
-\texttt{is\_multigenre} & derived (100k) & \texttt{object} & \textbf{\texttt{boolean}} & 4 (0.00\%) \\
-\texttt{primary\_genre} & derived (100k) & \texttt{str} & \texttt{str} & 4 (0.00\%) \\
-\texttt{isrc\_country} & derived (100k) & \texttt{str} & \texttt{str} & 8,525 (8.53\%) \\
-\texttt{isrc\_year} & derived (100k) & \texttt{float64} & \textbf{\texttt{Int16}} & 8,525 (8.53\%) \\
-\texttt{genre\_$<$id$>$ (10 cols)} & derived (100k) & \texttt{float64} & \textbf{\texttt{Int8}} & 4 (0.00\%) \\
 \bottomrule
 \end{tabular}%
 }
 \vspace{4pt}
-\parbox{\linewidth}{\footnotesize \textit{Notes:} Strings remain \texttt{str} and integer category codes (\texttt{city}, \texttt{registered\_via}) remain integers. Type corrections fix integers stored as floats due to \texttt{NaN}s (\texttt{language}, \texttt{isrc\_year}, \texttt{genre\_count}, merged \texttt{song\_length}, and 10 binary \texttt{genre\_$<$id$>$} indicators), mixed-object booleans (\texttt{is\_multigenre}), and \texttt{YYYYMMDD} date integers (\texttt{registration\_init\_time}, \texttt{expiration\_date}). Implicit sentinel values: \texttt{members.bd} has 19,956 out-of-range ages ($\le 0$ or $>100$, 58.01\%); \texttt{songs.language} has 639,467 \texttt{-1} codes (27.85\%).}
+\parbox{\linewidth}{\footnotesize \textit{Notes:} All 21 unique original features from \texttt{train.csv} (7,377,418 rows), \texttt{test.csv} (2,556,790 rows), \texttt{songs.csv} (2,296,320 rows), \texttt{members.csv} (34,403 rows), and \texttt{song\_extra\_info.csv} (2,295,971 rows). Strings remain \texttt{str} and integer category codes (\texttt{city}, \texttt{registered\_via}) remain integers. Type corrections fix \texttt{songs.language} (stored as \texttt{float64} due to 1 \texttt{NaN} $\rightarrow$ \texttt{Int16}) and \texttt{YYYYMMDD} integer dates (\texttt{registration\_init\_time}, \texttt{expiration\_date} $\rightarrow$ \texttt{datetime64[us]}). Implicit sentinel values: \texttt{members.bd} has 19,956 out-of-range ages ($\le 0$ or $>100$, 58.01\%); \texttt{songs.language} has 639,467 \texttt{-1} codes (27.85\%).}
 \end{table}
 ```

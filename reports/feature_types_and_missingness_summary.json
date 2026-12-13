@@ -8,11 +8,11 @@
       "song_extra_info"
     ],
     "raw_columns_total": 29,
-    "consolidated_unique_features": 27,
+    "consolidated_unique_features": 21,
     "raw_columns_corrected": 9,
     "merged_columns_total": 27,
     "merged_columns_corrected": 16,
-    "elapsed_seconds": 21.27
+    "elapsed_seconds": 21.67
   },
   "consolidated_features": [
     {
@@ -88,8 +88,8 @@
     {
       "feature": "song_length",
       "source_tables": "songs",
-      "raw_pandas_dtype": "int64 / float64 (merged)",
-      "corrected_dtype": "Int32",
+      "raw_pandas_dtype": "int64",
+      "corrected_dtype": "int32",
       "was_corrected": true,
       "missing_summary": "0 (0.00%)",
       "sentinel_notes": "None",
@@ -224,66 +224,6 @@
       "missing_summary": "136,548 (5.95%)",
       "sentinel_notes": "None",
       "semantic_role": "Structured Alphanumeric Code"
-    },
-    {
-      "feature": "genre_count",
-      "source_tables": "derived (100k)",
-      "raw_pandas_dtype": "float64",
-      "corrected_dtype": "Int16",
-      "was_corrected": true,
-      "missing_summary": "4 (0.00%)",
-      "sentinel_notes": "None",
-      "semantic_role": "Binary Indicator {0, 1}"
-    },
-    {
-      "feature": "is_multigenre",
-      "source_tables": "derived (100k)",
-      "raw_pandas_dtype": "object",
-      "corrected_dtype": "boolean",
-      "was_corrected": true,
-      "missing_summary": "4 (0.00%)",
-      "sentinel_notes": "None",
-      "semantic_role": "Binary Boolean Flag"
-    },
-    {
-      "feature": "primary_genre",
-      "source_tables": "derived (100k)",
-      "raw_pandas_dtype": "str",
-      "corrected_dtype": "str",
-      "was_corrected": false,
-      "missing_summary": "4 (0.00%)",
-      "sentinel_notes": "None",
-      "semantic_role": "Primary Genre ID String"
-    },
-    {
-      "feature": "isrc_country",
-      "source_tables": "derived (100k)",
-      "raw_pandas_dtype": "str",
-      "corrected_dtype": "str",
-      "was_corrected": false,
-      "missing_summary": "8,525 (8.53%)",
-      "sentinel_notes": "None",
-      "semantic_role": "2-Letter ISO Country String"
-    },
-    {
-      "feature": "isrc_year",
-      "source_tables": "derived (100k)",
-      "raw_pandas_dtype": "float64",
-      "corrected_dtype": "Int16",
-      "was_corrected": true,
-      "missing_summary": "8,525 (8.53%)",
-      "sentinel_notes": "None",
-      "semantic_role": "Calendar Recording Year (Integer)"
-    },
-    {
-      "feature": "genre_<id> (10 cols)",
-      "source_tables": "derived (100k)",
-      "raw_pandas_dtype": "float64",
-      "corrected_dtype": "Int8",
-      "was_corrected": true,
-      "missing_summary": "4 (0.00%)",
-      "sentinel_notes": "Each binary flag indicates membership in one of top 10 genre IDs",
-      "semantic_role": "Binary Indicator {0, 1}"
     }
   ],
   "raw_features": [
