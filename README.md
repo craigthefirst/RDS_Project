@@ -173,7 +173,8 @@ RDS_Project/
 │   ├── 05_conformal_quantile_efficiency.ipynb # Executed Mondrian conformal prediction & quantile efficiency audit
 │   ├── 06_subpopulation_accuracy_metrics.ipynb # Executed AUROC & Recall audit across languages & genres (both models)
 │   ├── 07_fairness_selection_rate_fnr.ipynb   # Executed Selection Rate & False-Negative Rate fairness parity audit
-│   └── 08_feature_types_and_missingness.ipynb # Feature data type corrections & missing-value audit tables
+│   ├── 08_feature_types_and_missingness.ipynb # Feature data type corrections & missing-value audit tables
+│   └── 09_final_report_deliverables.ipynb    # Consolidated notebook generating ONLY Table 1 & Figures 1–9 from the Final Report
 ├── reports/
 │   ├── preliminary_exploration_report.md
 │   ├── preliminary_exploration_summary.json
@@ -251,4 +252,5 @@ RDS_Project/
   - [x] Evaluated subpopulation AUROC, Recall (`t = 0.50`), Precision, Accuracy, and FPR across Languages and Top 16 Primary Genres for both `1st_ensemble` and `3rd_place` over the 40 paired user-grouped bootstrap draws (`204,457` weighted OOS rows) in [`src/models/subpopulation_accuracy_audit.py`](src/models/subpopulation_accuracy_audit.py), [`reports/subpopulation_accuracy_summary.json`](reports/subpopulation_accuracy_summary.json), and executed notebook [`notebooks/06_subpopulation_accuracy_metrics.ipynb`](notebooks/06_subpopulation_accuracy_metrics.ipynb).
   - [x] Evaluated Selection Rate (Demographic Parity ratio vs. 0.80 rule), Selection-to-Base-Rate calibration gaps, and False-Negative Rate (`Equal Opportunity` & `FNR/FPR` disparities) across Languages and Top 16 Primary Genres for both `1st_ensemble` and `3rd_place` in [`src/models/fairness_parity_audit.py`](src/models/fairness_parity_audit.py), [`reports/fairness_parity_summary.json`](reports/fairness_parity_summary.json), and executed notebook [`notebooks/07_fairness_selection_rate_fnr.ipynb`](notebooks/07_fairness_selection_rate_fnr.ipynb).
   - [x] Audited and corrected inaccurate feature data types (`float64 -> Int16/Int32/Int8`, `int64 -> datetime64[us]`, `object -> boolean`, leaving strings as `str` and integer category codes as integers) and exported deduplicated feature type/missingness tables + Overleaf LaTeX output in [`src/data_loader.py`](src/data_loader.py), [`src/feature_schema_audit.py`](src/feature_schema_audit.py), [`reports/feature_types_and_missingness_overleaf.tex`](reports/feature_types_and_missingness_overleaf.tex), and [`notebooks/08_feature_types_and_missingness.ipynb`](notebooks/08_feature_types_and_missingness.ipynb).
+  - [x] Compiled standalone executed final deliverables notebook [`notebooks/09_final_report_deliverables.ipynb`](notebooks/09_final_report_deliverables.ipynb) reproducing exclusively `Figure 1`, `Table 1`, and `Figures 2–9` of the RDS Final Report.
   - [ ] Propose and benchmark fairness-aware mitigation interventions (re-weighting, threshold adjustment).
